@@ -1,21 +1,21 @@
 {
-  "updatedAt": "2026-12-09T05:55:00.000Z",
+  "updatedAt": "2026-12-09T05:56:07.102Z",
   "source": "youtube.com/watch — 공식 예고편 페이지의 실제 좋아요 수",
   "titles": {
     "cross2": {
       "videoId": "bAygxXqKlLk",
       "likes": 547,
-      "updatedAt": "2026-12-09T04:50:44.019Z"
+      "updatedAt": "2026-12-09T05:55:47.223Z"
     },
     "tantara": {
       "videoId": "S-RAaQZHpws",
-      "likes": 3695,
-      "updatedAt": "2026-12-09T04:50:45.686Z"
+      "likes": 3702,
+      "updatedAt": "2026-12-09T05:55:49.062Z"
     },
     "blueroad": {
       "videoId": "KR4FSCGPtLM",
       "likes": 4498,
-      "updatedAt": "2026-12-09T04:50:47.345Z"
+      "updatedAt": "2026-12-09T05:55:51.055Z"
     },
     "hon": {
       "videoId": null,
@@ -25,42 +25,42 @@
     "cliff": {
       "videoId": "RjEZaUBbUvU",
       "likes": 75062,
-      "updatedAt": "2026-12-09T04:50:49.032Z"
+      "updatedAt": "2026-12-09T05:55:52.758Z"
     },
     "raygunn": {
       "videoId": "VL-xjzQFWsY",
-      "likes": 161766,
-      "updatedAt": "2026-12-09T04:50:50.670Z"
+      "likes": 161772,
+      "updatedAt": "2026-12-09T05:55:54.697Z"
     },
     "pride": {
       "videoId": "KuRYRhP6kag",
-      "likes": 25899,
-      "updatedAt": "2026-12-09T05:55:00.000Z"
+      "likes": 25900,
+      "updatedAt": "2026-12-09T05:55:56.571Z"
     },
     "jonbenet": {
       "videoId": "3cSNBmJxHhg",
       "likes": 8943,
-      "updatedAt": "2026-12-09T05:55:00.000Z"
+      "updatedAt": "2026-12-09T05:55:58.424Z"
     },
     "quiztopia": {
       "videoId": "PwhKysOKphA",
       "likes": 1830,
-      "updatedAt": "2026-12-09T05:55:00.000Z"
+      "updatedAt": "2026-12-09T05:56:00.318Z"
     },
     "thetake": {
       "videoId": "XR0zx5NUu-I",
-      "likes": 148858,
-      "updatedAt": "2026-12-09T05:55:00.000Z"
+      "likes": 148862,
+      "updatedAt": "2026-12-09T05:56:02.165Z"
     },
     "blueeye": {
       "videoId": "fW6mHTk-XAk",
-      "likes": 16943,
-      "updatedAt": "2026-12-09T05:55:00.000Z"
+      "likes": 16993,
+      "updatedAt": "2026-12-09T05:56:04.034Z"
     },
     "sakamoto": {
       "videoId": "EwWkyHaSmkE",
       "likes": 24553,
-      "updatedAt": "2026-12-09T05:55:00.000Z"
+      "updatedAt": "2026-12-09T05:56:05.900Z"
     }
   }
 }

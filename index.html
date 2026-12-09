@@ -1104,21 +1104,21 @@ function t(k){ return S[lang][k]; }
    웹(Vercel·GitHub Pages)에서는 열 때마다 stats.json을 다시 읽어 덮어쓰고,
    미니앱(오프라인)에서는 아래에 내장된 마지막 조회값을 그대로 씁니다. */
 const YTSTATS = {
-  updatedAt: "2026-12-09T04:50:51Z",
+  updatedAt: "2026-12-09T05:56:07.102Z",
   source: "youtube.com/watch — 공식 예고편 페이지",
   titles: {
-    cross2:   {videoId:"bAygxXqKlLk", likes:547, updatedAt:"2026-12-09T04:50:51Z"},
-    tantara:  {videoId:"S-RAaQZHpws", likes:3695, updatedAt:"2026-12-09T04:50:51Z"},
-    blueroad: {videoId:"KR4FSCGPtLM", likes:4498, updatedAt:"2026-12-09T04:50:51Z"},
-    hon:      {videoId:null, likes:null, updatedAt:null},
-    cliff:    {videoId:"RjEZaUBbUvU", likes:75062, updatedAt:"2026-12-09T04:50:51Z"},
-    raygunn:  {videoId:"VL-xjzQFWsY", likes:161766, updatedAt:"2026-12-09T04:50:51Z"},
-    pride:    {videoId:"KuRYRhP6kag", likes:25899, updatedAt:"2026-12-09T05:55:00Z"},
-    jonbenet: {videoId:"3cSNBmJxHhg", likes:8943, updatedAt:"2026-12-09T05:55:00Z"},
-    quiztopia:{videoId:"PwhKysOKphA", likes:1830, updatedAt:"2026-12-09T05:55:00Z"},
-    thetake:  {videoId:"XR0zx5NUu-I", likes:148858, updatedAt:"2026-12-09T05:55:00Z"},
-    blueeye:  {videoId:"fW6mHTk-XAk", likes:16943, updatedAt:"2026-12-09T05:55:00Z"},
-    sakamoto: {videoId:"EwWkyHaSmkE", likes:24553, updatedAt:"2026-12-09T05:55:00Z"}
+    cross2:{videoId:"bAygxXqKlLk", likes:547, updatedAt:"2026-12-09T05:55:47.223Z"},
+    tantara:{videoId:"S-RAaQZHpws", likes:3702, updatedAt:"2026-12-09T05:55:49.062Z"},
+    blueroad:{videoId:"KR4FSCGPtLM", likes:4498, updatedAt:"2026-12-09T05:55:51.055Z"},
+    hon:{videoId:null, likes:null, updatedAt:null},
+    cliff:{videoId:"RjEZaUBbUvU", likes:75062, updatedAt:"2026-12-09T05:55:52.758Z"},
+    raygunn:{videoId:"VL-xjzQFWsY", likes:161772, updatedAt:"2026-12-09T05:55:54.697Z"},
+    pride:{videoId:"KuRYRhP6kag", likes:25900, updatedAt:"2026-12-09T05:55:56.571Z"},
+    jonbenet:{videoId:"3cSNBmJxHhg", likes:8943, updatedAt:"2026-12-09T05:55:58.424Z"},
+    quiztopia:{videoId:"PwhKysOKphA", likes:1830, updatedAt:"2026-12-09T05:56:00.318Z"},
+    thetake:{videoId:"XR0zx5NUu-I", likes:148862, updatedAt:"2026-12-09T05:56:02.165Z"},
+    blueeye:{videoId:"fW6mHTk-XAk", likes:16993, updatedAt:"2026-12-09T05:56:04.034Z"},
+    sakamoto:{videoId:"EwWkyHaSmkE", likes:24553, updatedAt:"2026-12-09T05:56:05.900Z"}
   }
 };
 function ytOf(item){
@@ -1151,15 +1151,19 @@ async function loadLiveStats(){
     const data = await res.json();
     if(!data || !data.titles) return;
     let changed = false;
+    const ts = x => { const v = Date.parse(x || ""); return isNaN(v) ? 0 : v; };
     Object.keys(YTSTATS.titles).forEach(id=>{
       const row = data.titles[id];
       if(!row || row.likes==null) return;
       const n = Number(row.likes);
       if(isNaN(n)) return;
-      YTSTATS.titles[id] = {videoId:row.videoId || YTSTATS.titles[id].videoId, likes:n, updatedAt:row.updatedAt || data.updatedAt || null};
+      const cur = YTSTATS.titles[id] || {};
+      // 캐시에 남은 옛 stats.json이 더 새로운 내장값을 덮어쓰지 않도록 함
+      if(cur.likes!=null && ts(cur.updatedAt) > ts(row.updatedAt || data.updatedAt)) return;
+      YTSTATS.titles[id] = {videoId:row.videoId || cur.videoId, likes:n, updatedAt:row.updatedAt || data.updatedAt || null};
       changed = true;
     });
-    if(data.updatedAt){ YTSTATS.updatedAt = data.updatedAt; changed = true; }
+    if(data.updatedAt && ts(data.updatedAt) >= ts(YTSTATS.updatedAt)){ YTSTATS.updatedAt = data.updatedAt; changed = true; }
     if(!changed) return;
     renderChrome(); renderGrid();
     const wrap = $("#ytPanelWrap");

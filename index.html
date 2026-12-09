@@ -483,6 +483,7 @@ const S = {
     sendAs:"님으로 등록", saving:"저장 중…", saved:"등록했어요", removed:"삭제했어요", failMsg:"잠시 후 다시 시도해 주세요.",
     del:"삭제", delConfirm:"이 관람평을 삭제할까요?", openWeb:"웹 버전(netflix-pick.vercel.app)에서 로그인할 수 있어요.",
     viewTitle:"작품 보기", voteOn:"‘기대해요’에 담았어요", voteOff:"‘기대해요’에서 뺐어요",
+    loginFailed:"구글 로그인이 완료되지 않았어요. 다시 시도해 주세요.",
     justNow:"방금", minAgo:"분 전", hourAgo:"시간 전", dayAgo:"일 전"
   },
   en:{
@@ -534,6 +535,7 @@ const S = {
     sendAs:"— posting as", saving:"Saving…", saved:"Posted", removed:"Deleted", failMsg:"Please try again in a moment.",
     del:"Delete", delConfirm:"Delete this review?", openWeb:"Sign in on the web version (netflix-pick.vercel.app).",
     viewTitle:"View title", voteOn:"Added to your picks", voteOff:"Removed from your picks",
+    loginFailed:"Google sign-in didn't complete. Please try again.",
     justNow:"just now", minAgo:"m ago", hourAgo:"h ago", dayAgo:"d ago"
   }
 };
@@ -988,6 +990,9 @@ async function migrateLocal(uid){
 
 function cleanAuthUrl(){
   const q = location.search + location.hash;
+  if(/[?&#](error|error_description|error_code)=/.test(q)){
+    try{ toast(t("loginFailed"), 4000); }catch(e){}
+  }
   if(!/[?&#](code|access_token|error_description|error_code)=/.test(q)) return;
   try{ history.replaceState(null, "", location.pathname); }catch(e){}
 }

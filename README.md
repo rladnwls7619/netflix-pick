@@ -3,7 +3,9 @@
 넷플릭스 공식 자료(Media Center · Tudum · About Netflix)를 확인해 만든 **월간 기대작 큐레이션 페이지**입니다.
 작품 정보 · 공식 예고편 · 어울리는 추천 아이템 · 기대해요 투표 · 한줄 관람평을 한 화면에 담았습니다.
 
-- **라이브 사이트**: https://rladnwls7619.github.io/netflix-pick/
+- **라이브 사이트**
+  - https://netflix-pick.vercel.app (Vercel · 프로젝트 `netflix-pick` · main 푸시 시 자동 배포)
+  - https://rladnwls7619.github.io/netflix-pick/ (GitHub Pages · 같은 파일, 백업용)
 - **현재 수록작(2026년 12월)**: 크로스 2 · 천천히 강렬하게 · 푸른길 · 혼: 삼각의 시간 · 클리프 부스의 더 뻔뻔한 모험 · 레이 건
 - **언어**: 한국어 / 영어 (우측 상단 KO·EN)
 
@@ -51,7 +53,14 @@ python3 -m http.server 8000
 
 ## 배포
 
-`main` 브랜치에 push하면 GitHub Pages가 그대로 서빙합니다. (Settings → Pages → Source: `main` / `root`)
+두 곳에 동시에 올라가 있고, 둘 다 `main` 브랜치를 그대로 서빙합니다.
+
+| 대상 | 주소 | 방식 |
+| --- | --- | --- |
+| Vercel | https://netflix-pick.vercel.app | GitHub 저장소 연동 — `main`에 push하면 자동 배포 |
+| GitHub Pages | https://rladnwls7619.github.io/netflix-pick/ | Settings → Pages → Source: `main` / `root` |
+
+빌드 단계가 없어서(Vercel 프레임워크 프리셋 `Other`) push 후 몇 초면 반영됩니다.
 
 ## 이미지·상표 고지
 

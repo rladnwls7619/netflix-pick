@@ -6,7 +6,12 @@
 - **라이브 사이트**
   - https://netflix-pick.vercel.app (Vercel · 프로젝트 `netflix-pick` · main 푸시 시 자동 배포)
   - https://rladnwls7619.github.io/netflix-pick/ (GitHub Pages · 같은 파일, 백업용)
-- **현재 수록작(2026년 12월)**: 크로스 2 · 천천히 강렬하게 · 푸른길 · 혼: 삼각의 시간 · 클리프 부스의 더 뻔뻔한 모험 · 레이 건
+- **현재 수록작(2026년 12월 · 2027년 1월, 12편)**
+  - 🇰🇷 대한민국: 크로스 2 · 천천히 강렬하게 · 푸른길 · 혼: 삼각의 시간
+  - 🇺🇸 미국: 클리프 부스의 더 뻔뻔한 모험 · 레이 건 · 오만과 편견 · 존베네 램지 살인 사건 · 더 테이크 · 푸른 눈의 사무라이 시즌 2
+  - 🇯🇵 일본: 국민 퀴즈(Quiztopia) · 사카모토 데이즈 시즌 2
+- **필터**: 거주국가(전체·대한민국·미국·일본) × 공개 시기(전체 · 2026.11 · 2026.12 · 2027.01 · 제작 중) × 분류(영화·시리즈·기대작)
+- **인기 순위 대시보드**: 유저 좋아요(Supabase 실시간)와 유튜브 예고편 좋아요, 두 기준 순위를 같은 화면에서 비교. 행을 누르면 작품 상세가 열립니다.
 - **언어**: 한국어 / 영어 (우측 상단 KO·EN)
 
 ## 구조
@@ -16,7 +21,8 @@ index.html          페이지 전체 (HTML + CSS + JS 한 파일, 빌드 없음)
 stats.json          작품별 유튜브 예고편 videoId · 실제 좋아요 수 · 갱신 시각
 posters/            작품 이미지 (1280×720 원본 + 640×360 모바일용)
   cross2.jpg / cross2-640.jpg
-  tantara.jpg ...
+  tantara.jpg · blueroad · hon · cliff · raygunn
+  pride · jonbenet · quiztopia · thetake · blueeye · sakamoto (같은 규칙)
 scripts/
   update-youtube-likes.mjs   유튜브 좋아요 수 수집 스크립트 (Node 20, 의존성 없음)
 .github/workflows/
@@ -42,7 +48,8 @@ python3 -m http.server 8000
 ```js
 {
   id:"cross2", poster:"cross2",            // posters/<poster>.jpg 를 씁니다
-  month:"dec", kind:"movie",               // 필터: nov | dec | soon
+  month:"dec", kind:"movie",               // 필터: nov | dec | jan | soon
+  countries:["KR","GLOBAL"],               // 거주국가 필터: KR | US | JP (+ GLOBAL)
   dateISO:"2026-12-25", status:"upcoming", // upcoming | released | production
   ko:{ title, sub, badge, genre, runtime, maker, cast[], syn, pts[], products[] },
   en:{ ...같은 항목 영문... },
@@ -56,6 +63,7 @@ python3 -m http.server 8000
 ## 유튜브 좋아요 수 자동 갱신
 
 - `stats.json`의 `titles[작품ID]`에 `videoId`·`likes`·`updatedAt`이 들어 있습니다. 예고편이 없는 작품은 `null`.
+  현재 12편 중 11편이 예고편을 갖고 있고(혼: 삼각의 시간은 제작 확정 단계라 없음), 스크립트가 11편을 모두 갱신합니다.
 - `.github/workflows/update-youtube-likes.yml`이 **매일 00:00 UTC(09:00 KST)** 에 `scripts/update-youtube-likes.mjs`를 돌려
   유튜브 시청 페이지의 실제 좋아요 수를 다시 읽고, 값이 바뀌면 `stats.json`을 커밋합니다(수동 실행 `workflow_dispatch`도 있음).
   한 작품을 못 읽으면 그 작품의 이전 값을 유지하고, 전부 실패하면 워크플로가 실패로 표시됩니다.

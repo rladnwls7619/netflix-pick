@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>넷플릭스 이달의 픽 — 2026년 12월 기대작 6편</title>
-<meta name="description" content="넷플릭스 2026년 12월 기대작 6편을 공식 예고편·출연진·줄거리와 함께 정리했습니다. 작품별 추천 아이템, 공식 예고편의 실제 유튜브 좋아요 수와 한줄 관람평까지.">
+<title>넷플릭스 이달의 픽 — 2026년 12월 · 2027년 1월 기대작 12편</title>
+<meta name="description" content="넷플릭스 2026년 12월과 2027년 1월 공개작 12편을 공식 예고편·출연진·줄거리와 함께 정리했습니다. 거주국가·월별 필터, 유저 좋아요와 유튜브 예고편 좋아요 순위 대시보드, 작품별 추천 아이템까지.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PICKLIST">
-<meta property="og:title" content="넷플릭스 이달의 픽 — 2026년 12월 기대작 6편">
-<meta property="og:description" content="크로스 2, 천천히 강렬하게, 푸른길, 혼: 삼각의 시간, 클리프 부스, 레이 건. 공식 예고편과 추천 아이템을 한 화면에.">
+<meta property="og:title" content="넷플릭스 이달의 픽 — 2026년 12월 · 2027년 1월 기대작 12편">
+<meta property="og:description" content="크로스 2, 천천히 강렬하게, 푸른길, 클리프 부스, 레이 건, 오만과 편견, 국민 퀴즈, 푸른 눈의 사무라이… 국가·월별 필터와 좋아요 순위 대시보드까지.">
 <meta property="og:url" content="https://netflix-pick.vercel.app/">
 <meta property="og:image" content="https://netflix-pick.vercel.app/posters/cross2.jpg">
 <link rel="canonical" href="https://netflix-pick.vercel.app/">
@@ -108,6 +108,8 @@
   .badge.ghost{background:rgba(255,255,255,.16);color:#eee;backdrop-filter:blur(4px)}
   .pdate{color:var(--text);position:absolute;top:8px;right:8px;font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:.12em;
     background:rgba(8,8,11,.66);border:1px solid rgba(255,255,255,.18);padding:4px 8px;border-radius:999px;backdrop-filter:blur(6px)}
+  .pflag{position:absolute;top:8px;left:9px;font-size:13px;line-height:1;background:rgba(8,8,11,.66);border:1px solid rgba(255,255,255,.18);
+    padding:4px 6px;border-radius:999px;backdrop-filter:blur(6px)}
   .pmeta{display:block;padding:10px 12px 0}
   .ptitle{font-family:'Black Han Sans',Pretendard,sans-serif;font-size:clamp(15px,4vw,19px);line-height:1.16;margin:0;letter-spacing:-.02em;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -338,6 +340,60 @@
     padding:11px 16px;font:600 12.5px/1.35 Pretendard,sans-serif;box-shadow:0 14px 34px rgba(0,0,0,.6);
     opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;max-width:min(90vw,420px);text-align:center}
   .toast[data-on="1"]{opacity:1;transform:translate(-50%,0)}
+
+  /* ── 보기 전환 · 국가 필터 ── */
+  .viewtabs{display:flex;gap:5px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:4px;margin:0 0 8px}
+  .viewtabs button{flex:1;appearance:none;border:0;background:transparent;color:var(--muted);font:700 12.5px/1 Pretendard,sans-serif;padding:10px 8px;border-radius:999px;cursor:pointer;transition:.18s;white-space:nowrap}
+  .viewtabs button[aria-pressed="true"]{background:var(--red);color:#fff;box-shadow:0 6px 18px rgba(229,9,20,.38)}
+  .chip.cty{padding-left:12px}
+
+  /* ── 순위 대시보드 ── */
+  .rankwrap{padding:6px 0 10px}
+  .rankhero{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 4px}
+  .rankhero h2{font-family:'Black Han Sans',Pretendard,sans-serif;font-weight:400;font-size:clamp(22px,6.4vw,30px);line-height:1.1;margin:0;letter-spacing:-.02em}
+  .rankhero p{margin:6px 0 0;font-size:12px;color:var(--muted);max-width:52ch}
+  .ranktabs{display:flex;gap:7px;margin:14px 0 4px;flex-wrap:wrap}
+  .ranktabs button{appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);
+    font:700 12px/1 Pretendard,sans-serif;padding:9px 13px;border-radius:999px;cursor:pointer;transition:.18s}
+  .ranktabs button[aria-pressed="true"]{background:var(--text);color:#111;border-color:var(--text)}
+  .ranktabs button.yt[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#20180a}
+  .rankscope{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+    margin:10px 0 12px;padding:9px 12px;border-radius:11px;background:rgba(255,255,255,.035);border:1px solid var(--line2);font-size:11.5px;color:var(--muted)}
+  .rankscope b{color:var(--text);font-weight:700}
+  .rankscope button{appearance:none;border:1px solid var(--line);background:transparent;color:var(--text);
+    font:700 11px/1 Pretendard,sans-serif;padding:6px 9px;border-radius:999px;cursor:pointer}
+  .ranklist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+  .rankrow{display:grid;grid-template-columns:30px 62px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;
+    padding:9px;border-radius:13px;background:rgba(255,255,255,.035);border:1px solid var(--line2);color:var(--text);
+    font:inherit;cursor:pointer;transition:.18s}
+  .rankrow:hover{border-color:rgba(255,255,255,.24);background:rgba(255,255,255,.07)}
+  .rankrow > img{width:62px;aspect-ratio:16/9;object-fit:cover;border-radius:7px;display:block;background:#08080b}
+  .rk{font-family:'Barlow Condensed',sans-serif;font-size:19px;line-height:1;text-align:center;color:var(--muted2);font-weight:700}
+  .rk.gold{color:var(--gold)} .rk.silver{color:#cfd3da} .rk.bronze{color:#d59a6a}
+  .rktitle,.rksub,.rkbar{display:block}
+  .rankhero h2 em{font-style:normal;color:var(--red);text-shadow:0 0 24px rgba(229,9,20,.4)}
+  .rkbody{min-width:0}
+  .rktitle{font-size:13px;font-weight:700;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rksub{font-size:10.5px;color:var(--muted2);margin-top:3px;font-family:'Barlow Condensed',sans-serif;letter-spacing:.05em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rkbar{height:5px;border-radius:99px;background:rgba(255,255,255,.09);margin-top:7px;overflow:hidden}
+  .rkbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#a5121b,var(--red-soft));transition:width .5s cubic-bezier(.2,.7,.2,1)}
+  .rkbar.yt i{background:linear-gradient(90deg,var(--gold-dim),var(--gold))}
+  .rkbar.zero i{background:rgba(255,255,255,.18)}
+  .rkval{font-family:'Barlow Condensed',sans-serif;font-size:17px;text-align:right;white-space:nowrap;line-height:1.1}
+  .rkval small{display:block;font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:.14em;color:var(--muted2);text-transform:uppercase;margin-top:3px}
+  .rankempty{margin:16px 0 0;padding:18px 16px;border:1px dashed var(--line);border-radius:13px;background:rgba(255,255,255,.02);
+    font-size:12.5px;color:var(--muted);line-height:1.65}
+  .rankempty b{display:block;color:var(--text);font-size:13px;margin-bottom:6px}
+  .rankfoot{margin:14px 0 0;font-size:10.5px;color:var(--muted2);line-height:1.65}
+  @media(max-width:560px){
+    #countryRow,#monthRow,#kindRow{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none;padding-bottom:0}
+    .chiprow + .chiprow{margin-top:6px}
+  }
+  @media(max-width:420px){
+    .rankrow{grid-template-columns:26px 52px minmax(0,1fr) auto;gap:8px;padding:8px}
+    .rankrow > img{width:52px}
+    .rkval{font-size:15px}
+  }
 </style>
 </head>
 <body>
@@ -385,11 +441,33 @@
   </section>
 
   <nav class="filters" aria-label="필터 / Filters">
+    <div class="viewtabs" id="viewTabs" role="tablist">
+      <button type="button" data-view="grid" role="tab" aria-pressed="true">🎬 <span id="tabGrid">작품</span></button>
+      <button type="button" data-view="rank" role="tab" aria-pressed="false">🏆 <span id="tabRank">인기 순위</span></button>
+    </div>
+    <div class="chiprow" id="countryRow"></div>
     <div class="chiprow" id="monthRow"></div>
     <div class="chiprow" id="kindRow"></div>
   </nav>
 
   <main class="grid" id="grid"></main>
+
+  <section class="rankwrap" id="rankView" hidden aria-live="polite">
+    <div class="rankhero">
+      <div>
+        <div class="kicker" id="rankKicker">RANKING</div>
+        <h2 id="rankTitle"></h2>
+        <p id="rankSub"></p>
+      </div>
+    </div>
+    <div class="ranktabs" role="tablist">
+      <button type="button" data-rank="user" aria-pressed="true" id="rankTabUser"></button>
+      <button type="button" data-rank="yt" class="yt" aria-pressed="false" id="rankTabYt"></button>
+    </div>
+    <div class="rankscope" id="rankScope"></div>
+    <div id="rankBody"></div>
+    <p class="rankfoot" id="rankFoot"></p>
+  </section>
 
   <section class="adzone" aria-label="광고 영역">
     <div class="adlabel" id="adLabel">Advertisement</div>
@@ -436,9 +514,9 @@
 const S = {
   ko:{
     brand:"넷플릭스 이달의 기대작",
-    kicker:"DEC 2026 · 넷플릭스",
+    kicker:"DEC 2026 – JAN 2027 · 넷플릭스",
     h1:"이달의 <em>기대작</em>",
-    sub:"Netflix 미디어센터와 Tudum에서 2026년 12월 9일 직접 확인한 6편. 한국 작품 4편과 글로벌 화제작 2편을 작품 정보·공식 예고편·어울리는 아이템까지 한 화면에 정리했습니다.",
+    sub:"Netflix 미디어센터(en·ja·ko)와 Tudum에서 2026년 12월 9일 직접 확인한 12편. 한국 4편 · 미국 4편 · 일본 2편을 국가·월로 걸러 보고, 유저 좋아요와 유튜브 예고편 좋아요 순위로 나란히 비교해 보세요.",
     stCount:"작품", stKr:"한국 작품", stGood:"추천 아이템",
     fMonth:"공개 시기", fKind:"분류",
     mAll:"전체", mNov:"11월", mDec:"12월", mSoon:"제작 중",
@@ -470,7 +548,26 @@ const S = {
     foot1:"<b>출처</b> · 넷플릭스 미디어센터(media.netflix.com), About Netflix 보도자료, Netflix Tudum. 공개일·출연·연출 정보는 2026년 12월 9일 확인 기준입니다.",
     foot2:"<b>고지</b> · 예고편은 넷플릭스 공식 채널 영상만 연결했습니다. 상품 링크는 쿠팡·아마존 제휴 링크이며, 가격·재고는 확인 시점 기준으로 달라질 수 있습니다.",
     foot3:"<b>안내</b> · 줄거리와 관전 포인트는 공개된 작품 정보를 바탕으로 직접 정리한 큐레이션입니다.",
-    monthNov:"2026.11", monthDec:"2026.12", monthSoon:"제작 중", soonBadge:"COMING",
+    monthNov:"2026.11", monthDec:"2026.12", monthJan:"2027.01", monthSoon:"제작 중", soonBadge:"COMING",
+    tabGrid:"작품", tabRank:"인기 순위",
+    cAll:"전체", cKR:"대한민국", cUS:"미국", cJP:"일본",
+    ctyLabel:"거주국가",
+    rankKicker:"RANKING · 좋아요 순위",
+    rankTitle:"인기 순위 <em>대시보드</em>",
+    rankSub:"같은 작품들을 두 가지 기준으로 나란히 줄 세웁니다. 유저 좋아요는 ‘나도 기대해요’ 실시간 집계, 유튜브 좋아요는 공식 예고편의 실제 수치입니다.",
+    rankTabUser:"♥ 유저 좋아요 순위",
+    rankTabYt:"▶ 유튜브 예고편 좋아요",
+    rankScopeFilter:"현재 필터",
+    rankAll:"전체 작품 보기",
+    rankCount:"편",
+    rankUserCap:"유저 좋아요",
+    rankYtCap:"유튜브 좋아요",
+    rankZeroTitle:"아직 0표입니다",
+    rankZero:"첫 투표를 기다리는 중이에요. 작품을 열어 ‘나도 기대해요’를 누르면 이 순위에 바로 반영됩니다.",
+    rankEmpty:"이 조건에 맞는 작품이 없어 순위를 만들 수 없습니다. 필터를 ‘전체’로 바꿔 보세요.",
+    rankFootUser:"유저 좋아요는 구글 로그인 후 누른 ‘나도 기대해요’를 Supabase에서 실시간으로 집계한 값입니다.",
+    rankFootYt:"유튜브 좋아요는 공식 예고편 영상 페이지에서 직접 읽은 값이며 매일 09:00(KST)에 갱신됩니다. 예고편이 아직 없는 작품은 순위에서 빠집니다.",
+    rankClickHint:"행을 누르면 그 작품의 상세가 열립니다.",
     stVotes:"기대해요", stComms:"관람평",
     login:"Google 로그인", loginShort:"로그인", logout:"로그아웃",
     myActivity:"내 활동", actSub:"내가 기대한 작품과 남긴 관람평",
@@ -488,9 +585,9 @@ const S = {
   },
   en:{
     brand:"This Month on Netflix",
-    kicker:"DEC 2026 · NETFLIX",
+    kicker:"DEC 2026 – JAN 2027 · NETFLIX",
     h1:"December's <em>must-sees</em>",
-    sub:"Six titles confirmed on Netflix Media Center and Tudum on Dec 9, 2026 — four Korean originals and two global heavyweights, with cast, official trailers and a matching pick to buy.",
+    sub:"Twelve titles confirmed on Netflix Media Center (en, ja, ko) and Tudum on Dec 9, 2026 — four from Korea, four from the US and two from Japan. Filter by country and month, then compare them in two like-based rankings.",
     stCount:"titles", stKr:"Korean", stGood:"picks",
     fMonth:"Release", fKind:"Type",
     mAll:"All", mNov:"Nov", mDec:"Dec", mSoon:"In production",
@@ -522,7 +619,26 @@ const S = {
     foot1:"<b>Sources</b> · Netflix Media Center (media.netflix.com), About Netflix press releases, Netflix Tudum. Release dates, cast and credits verified Dec 9, 2026.",
     foot2:"<b>Disclosure</b> · Trailers link only to official Netflix channels. Product links are Coupang and Amazon affiliate links; prices and stock may change.",
     foot3:"<b>Note</b> · Synopses and viewing notes are original curation based on published title information.",
-    monthNov:"Nov 2026", monthDec:"Dec 2026", monthSoon:"In production", soonBadge:"COMING",
+    monthNov:"Nov 2026", monthDec:"Dec 2026", monthJan:"Jan 2027", monthSoon:"In production", soonBadge:"COMING",
+    tabGrid:"Titles", tabRank:"Rankings",
+    cAll:"All", cKR:"Korea", cUS:"US", cJP:"Japan",
+    ctyLabel:"Country",
+    rankKicker:"RANKING · BY LIKES",
+    rankTitle:"Like <em>rankings</em>",
+    rankSub:"The same titles, ranked two ways. User likes are live ‘I'm in’ votes; YouTube likes are the real counts on each official trailer.",
+    rankTabUser:"♥ User likes",
+    rankTabYt:"▶ Trailer YouTube likes",
+    rankScopeFilter:"Current filter",
+    rankAll:"Show all titles",
+    rankCount:"titles",
+    rankUserCap:"user likes",
+    rankYtCap:"YouTube likes",
+    rankZeroTitle:"No votes yet",
+    rankZero:"Waiting for the first vote. Open a title and press ‘I'm in’ — it lands in this ranking right away.",
+    rankEmpty:"No titles match this filter, so there is no ranking to show. Try ‘All’.",
+    rankFootUser:"User likes are ‘I'm in’ presses from signed-in Google accounts, counted live in Supabase.",
+    rankFootYt:"YouTube likes are read directly from each official trailer page and refreshed daily at 09:00 KST. Titles without a trailer are left out.",
+    rankClickHint:"Tap a row to open that title.",
     stVotes:"I'm in", stComms:"Reviews",
     login:"Sign in with Google", loginShort:"Sign in", logout:"Sign out",
     myActivity:"My activity", actSub:"Titles you're counting on and the reviews you left",
@@ -547,7 +663,7 @@ const CAN_EMBED = /^https?:$/.test(location.protocol) &&
   (/(^|\.)(github\.io|vercel\.app|netlify\.app)$/.test(location.hostname) || location.hostname==="localhost" || location.hostname==="127.0.0.1");
 const TITLES = [
 {
-  id:"cross2", poster:"cross2", month:"dec", kind:"movie", dateISO:"2026-12-25", status:"upcoming",
+  id:"cross2", poster:"cross2", month:"dec", kind:"movie", dateISO:"2026-12-25", status:"upcoming", countries:["KR","GLOBAL"],
   ko:{
     title:"크로스 2", sub:"Mission: Cross 2", badge:"12.25 공개",
     genre:"액션 · 코미디", runtime:"장편 영화",
@@ -582,7 +698,7 @@ const TITLES = [
   trailer:{ko:"크로스 2 | 티저 예고편 | 넷플릭스", en:"Mission: Cross 2 | Official Teaser | Netflix", url:"https://www.youtube.com/watch?v=bAygxXqKlLk"},
 },
 {
-  id:"tantara", poster:"tantara", month:"dec", kind:"series", dateISO:"2026-12-11", status:"upcoming",
+  id:"tantara", poster:"tantara", month:"dec", kind:"series", dateISO:"2026-12-11", status:"upcoming", countries:["KR","GLOBAL"],
   ko:{
     title:"천천히 강렬하게", sub:"Tantara · 22부작", badge:"12.11 공개",
     genre:"시대극 · 음악", runtime:"시리즈 22부작 (3주 분할 공개)",
@@ -617,7 +733,7 @@ const TITLES = [
   trailer:{ko:"천천히 강렬하게 | 공식 예고편 | 넷플릭스", en:"Tantara | Official Trailer | Netflix Korea", url:"https://www.youtube.com/watch?v=S-RAaQZHpws"},
 },
 {
-  id:"blueroad", poster:"blueroad", month:"nov", kind:"series", dateISO:"2026-11-20", status:"released",
+  id:"blueroad", poster:"blueroad", month:"nov", kind:"series", dateISO:"2026-11-20", status:"released", countries:["KR","GLOBAL"],
   ko:{
     title:"푸른길", sub:"The Blue Road", badge:"11.20 공개",
     genre:"범죄 · 스릴러", runtime:"시리즈",
@@ -652,7 +768,7 @@ const TITLES = [
   trailer:{ko:"푸른길 | 공식 예고편 | 넷플릭스", en:"The Blue Road | Official Trailer | Netflix Korea", url:"https://www.youtube.com/watch?v=KR4FSCGPtLM"},
 },
 {
-  id:"hon", poster:"hon", month:"soon", kind:"series", dateISO:null, status:"production",
+  id:"hon", poster:"hon", month:"soon", kind:"series", dateISO:null, status:"production", countries:["KR","GLOBAL"],
   ko:{
     title:"혼: 삼각의 시간", sub:"The Twilight Between Us", badge:"제작 확정", release:"공개일 미정",
     genre:"사극 · 로맨스 · 액션", runtime:"시리즈",
@@ -687,7 +803,7 @@ const TITLES = [
   trailer:null,
 },
 {
-  id:"cliff", poster:"cliff", month:"dec", kind:"movie", dateISO:"2026-12-23", status:"upcoming",
+  id:"cliff", poster:"cliff", month:"dec", kind:"movie", dateISO:"2026-12-23", status:"upcoming", countries:["US","GLOBAL"],
   ko:{
     title:"클리프 부스의 더 뻔뻔한 모험", sub:"The Further Mis-Adventures of Cliff Booth", badge:"12.23 공개",
     genre:"범죄 · 코미디 드라마", runtime:"143분 · 청소년관람불가",
@@ -721,7 +837,7 @@ const TITLES = [
   trailer:{ko:"공식 예고편 (Netflix)", en:"Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=RjEZaUBbUvU"},
 },
 {
-  id:"raygunn", poster:"raygunn", month:"dec", kind:"movie", dateISO:"2026-12-18", status:"upcoming",
+  id:"raygunn", poster:"raygunn", month:"dec", kind:"movie", dateISO:"2026-12-18", status:"upcoming", countries:["US","GLOBAL"],
   ko:{
     title:"레이 건", sub:"Ray Gunn", badge:"12.18 공개",
     genre:"애니메이션 · SF 누아르", runtime:"1시간 59분 · PG",
@@ -753,6 +869,216 @@ const TITLES = [
     ]
   },
   trailer:{ko:"공식 예고편 (Netflix)", en:"Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=VL-xjzQFWsY"},
+},
+{
+  id:"pride", poster:"pride", month:"dec", kind:"series", dateISO:"2026-12-03", status:"released", countries:["US","GLOBAL"],
+  ko:{
+    title:"오만과 편견", sub:"Pride and Prejudice · 6부작", badge:"12.03 공개",
+    genre:"시대극 · 로맨스", runtime:"리미티드 시리즈 6부작",
+    maker:"돌리 앨더턴 (각본) · 유로스 린 (연출)",
+    cast:["엠마 코린","잭 라우든","올리비아 콜먼","루퍼스 스웰","프레야 메이버","제이미 드미트리우","대릴 맥코맥"],
+    syn:"다섯 딸을 시집보내려는 베넷 부인과, 첫 만남부터 서로에게 실례를 남긴 엘리자베스 베넷과 다아시. 오해와 자존심이 쌓인 두 사람이 상대를 다시 보게 되는 과정을 6부작으로 옮긴 제인 오스틴 원작의 새 각색.",
+    pts:[
+      "돌리 앨더턴(『내가 아는 사랑에 관한 모든 것』)이 각본을 쓰고 유로스 린(『하트스토퍼』)이 연출했다. 원작 대사의 독설은 살리고, 6부작 길이에 맞춰 인물의 감정선을 늘린 구성이 먼저 눈에 들어온다.",
+      "올리비아 콜먼의 베넷 부인이 코미디의 축을 잡고, 엠마 코린(엘리자베스)과 잭 라우든(다아시)이 그 위에서 서늘한 긴장을 만든다. 2005년 영화의 낭만보다 원작의 비꼬는 문장 쪽에 가깝다.",
+      "공식 예고편은 공개 한 달 만에 330만 회를 넘겼다. 이미 전편이 공개돼 있어 주말에 몰아보기 좋고, 원작을 읽었다면 어느 대사가 살아남았는지 비교하는 재미가 있다."
+    ],
+    products:[
+      {name:"오만과 편견 — 제인 오스틴 (민음사 세계문학전집)", price:"11,700원", why:"드라마가 어디까지 원작을 따랐는지 바로 대조할 수 있는 가장 널리 읽힌 완역본. 398개 리뷰가 붙은 스테디셀러.", store:"coupang", q:"오만과 편견 민음사"},
+      {name:"오만과 편견 — 탄생 250주년 기념 휴 톰슨 일러스트 양장 (민음사)", price:"18,000원", why:"일러스트가 들어간 양장본. 드라마의 의상·소품 색감을 좋아했다면 소장용으로 어울린다.", store:"coupang", q:"오만과 편견 민음사 휴 톰슨 일러스트"}
+    ]
+  },
+  en:{
+    title:"Pride and Prejudice", sub:"오만과 편견 · 6 episodes", badge:"Dec 3",
+    genre:"Period · Romance", runtime:"Limited series, 6 episodes",
+    maker:"Dolly Alderton (writer) · Euros Lyn (director)",
+    cast:["Emma Corrin","Jack Lowden","Olivia Colman","Rufus Sewell","Freya Mavor","Jamie Demetriou","Daryl McCormack"],
+    syn:"Mrs Bennet wants five daughters married off. Elizabeth and Mr Darcy begin by insulting each other in public. A six-part adaptation of Jane Austen's novel that keeps the novel's wit and gives the slow change of heart room to breathe.",
+    pts:[
+      "Dolly Alderton (Everything I Know About Love) wrote it and Euros Lyn (Heartstopper) directed. The barbs survive, and the six-episode length lets the emotional turn unfold instead of being compressed into two hours.",
+      "Olivia Colman's Mrs Bennet carries the comedy, while Emma Corrin and Jack Lowden play the leads with a cooler tension than the 2005 film — closer to Austen's irony than to romance.",
+      "The official trailer passed 3.3 million views within a month. All six episodes are already up, so it's a weekend binge; if you know the book, watch for which lines survived."
+    ],
+    products:[
+      {name:"Pride and Prejudice — Jane Austen (Penguin Classics)", price:null, why:"The edition to keep beside the remote if you want to check what the series kept.", store:"amazon", url:"https://www.amazon.com/dp/0141439513?tag=oscartechnews-20"}
+    ]
+  },
+  trailer:{ko:"오만과 편견 | 공식 예고편 | 넷플릭스", en:"Pride and Prejudice | Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=KuRYRhP6kag"},
+},
+{
+  id:"jonbenet", poster:"jonbenet", month:"dec", kind:"series", dateISO:"2026-12-10", status:"released", countries:["US","GLOBAL"],
+  ko:{
+    title:"존베네 램지 살인 사건", sub:"The Murder of JonBenét Ramsey · 8부작", badge:"12.10 공개",
+    genre:"실화 · 범죄 드라마", runtime:"리미티드 시리즈 8부작",
+    maker:"리처드 라그라비니즈 (쇼러너·각본) · 앤 세비츠키 (연출)",
+    cast:["멜리사 맥카시","클라이브 오언","에밀리 미첼","개릿 헤들런드","앨리슨 필","셰이 위검","오웬 티그"],
+    syn:"1996년 크리스마스 밤, 콜로라도 볼더의 자택 지하에서 여섯 살 존베네 램지가 숨진 채 발견된다. 30년 가까이 풀리지 않은 사건을 가족·수사팀·언론의 여러 시선으로 따라가는 8부작 실화 드라마.",
+    pts:[
+      "원래 파라마운트+에서 제작했다가 넷플릭스로 옮겨온 작품. 사건 30주년에 맞춰 공개되며, 범인 찾기보다 ‘그 뒤에 남은 사람들이 무엇을 잃었나’에 초점을 둔다.",
+      "멜리사 맥카시가 패티 램지, 클라이브 오언이 존 램지로 분한다. 코미디로 익숙한 배우가 정반대의 얼굴을 보여주는 것이 첫 화의 관전 포인트.",
+      "《비하인드 더 캔들라브라》의 리처드 라그라비니즈가 쇼러너를 맡고, 노르웨이 감독 앤 세비츠키가 8화 중 4화(1화 포함)를 연출했다. 다큐가 아니라 재연 드라마라는 점을 알고 보면 좋다."
+    ],
+    products:[
+      {name:"크라임 퍼즐: 문장 속에 숨겨진 범인을 찾는 두뇌 게임 100 (중앙북스)", price:"17,550원", why:"사건을 추리하는 드라마를 본 날 밤에 이어서 하기 좋은 두뇌 게임. 한 문제씩 끊어 풀 수 있다.", store:"coupang", q:"크라임 퍼즐 100"},
+      {name:"씽크토이 미스터리 추측게임", price:"10,070원", why:"카드에 숨은 사건을 질문으로 풀어가는 추리 게임. 2~4명이 함께 보기 좋은 가격대.", store:"coupang", q:"씽크토이 미스터리 추측게임"}
+    ]
+  },
+  en:{
+    title:"The Murder of JonBenét Ramsey", sub:"존베네 램지 살인 사건 · 8 episodes", badge:"Dec 10",
+    genre:"True crime · Drama", runtime:"Limited series, 8 episodes",
+    maker:"Richard LaGravenese (showrunner) · Anne Sewitsky (director)",
+    cast:["Melissa McCarthy","Clive Owen","Emily Mitchell","Garrett Hedlund","Alison Pill","Shea Whigham","Owen Teague"],
+    syn:"Christmas night, 1996: six-year-old JonBenét Ramsey is found dead in the basement of her family's Boulder home. Eight episodes follow the case through the family, the investigators and the press — and the reckoning that outlasted the headlines.",
+    pts:[
+      "Produced for Paramount+ and picked up by Netflix, it lands on the case's 30th anniversary. It is less a whodunnit than a study of what the people left behind lost.",
+      "Melissa McCarthy plays Patsy and Clive Owen plays John — two actors known for very different registers, which is the first episode's real pull.",
+      "Richard LaGravenese (Behind the Candelabra) runs the show and Norwegian director Anne Sewitsky directed four of the eight episodes including the premiere. It is a dramatisation, not a documentary."
+    ],
+    products:[
+      {name:"The Cases That Haunt Us — John Douglas & Mark Olshaker", price:null, why:"The FBI profiler's account of America's most famous unsolved cases; the natural next read after the series.", store:"amazon", url:"https://www.amazon.com/dp/0671019816?tag=oscartechnews-20"}
+    ]
+  },
+  trailer:{ko:"존베네 램지 살인 사건 | 공식 예고편 | 넷플릭스", en:"The Murder of JonBenét Ramsey | Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=3cSNBmJxHhg"},
+},
+{
+  id:"quiztopia", poster:"quiztopia", month:"dec", kind:"series", dateISO:"2026-12-17", status:"upcoming", countries:["JP","GLOBAL"],
+  ko:{
+    title:"국민 퀴즈", sub:"Quiztopia · 8부작", badge:"12.17 공개",
+    genre:"디스토피아 · 스릴러", runtime:"시리즈 8부작 (전편 한 번에)",
+    maker:"요시다 테루유키 (연출) · 마기·요시다 테루유키 (각본)",
+    cast:["야마다 타카유키","이시다 리코","쿠라시나 카나","세토 코지","다카시마 마사히로","코이케 에이코","이시바시 렌지"],
+    syn:"의회 민주주의가 무너지고 국민 퀴즈가 국가 최고 기관이 된 일본. 퀴즈에서 살아남으면 정부가 어떤 소원이든 들어주고, 탈락하면 강제 노동에 끌려간다. 진행자 K정K일 앞에 퀴즈를 무너뜨리려는 조직이 나타난다.",
+    pts:[
+      "1993년 버블 붕괴 직후 연재된 스기모토 레이이치·가토 신키치의 만화가 원작. ‘영상화 불가’라던 작품을 8부작 실사로 옮겼고, 12월 17일 전편이 한 번에 공개된다.",
+      "촬영에 연인원 8,000명의 엑스트라가 들어갔다. 길거리와 술집의 TV에 사람들이 붙어 사는 풍경 자체가 이 작품의 미술이자 주제다.",
+      "요시다 테루유키가 연출하고 마기가 공동 각본을 썼다. 일본 드라마 특유의 과장된 연기를 ‘디스토피아 예능’ 형식으로 감싼 톤이 낯설고 신선하다."
+    ],
+    products:[
+      {name:"코리아보드게임즈 사운드 퀴즈쇼", price:"25,690원", why:"소리만 듣고 정답을 맞히는 퀴즈 게임. 드라마의 ‘퀴즈 쇼’ 분위기를 거실로 가져오기 좋다.", store:"coupang", q:"코리아보드게임즈 사운드 퀴즈쇼"},
+      {name:"코리아보드게임즈 도전 골든벨 OX퀴즈게임", price:"29,210원", why:"정답을 맞히고 살아남는 방식이 드라마와 판박이. 가족·친구와 4~6명이 하기 좋다.", store:"coupang", q:"코리아보드게임즈 도전 골든벨"}
+    ]
+  },
+  en:{
+    title:"Quiztopia", sub:"국민 퀴즈 · 8 episodes", badge:"Dec 17",
+    genre:"Dystopian · Thriller", runtime:"Series, 8 episodes (all at once)",
+    maker:"Teruyuki Yoshida (director) · Magy & Yoshida (writers)",
+    cast:["Takayuki Yamada","Riko Ishida","Kana Kurashina","Koji Seto","Masahiro Takashima","Eiko Koike","Renji Ishibashi"],
+    syn:"In a Japan where parliamentary democracy has collapsed, a TV quiz show is the supreme authority. Win and the government grants any wish; lose and you are sent to forced labour. When a group plotting to bring Quiztopia down reaches host KK, the country's fever breaks open.",
+    pts:[
+      "Adapted from a cult 1993 manga by Reiichi Sugimoto and Shinkichi Kato, long called unfilmable. All eight episodes drop on Dec 17 at once.",
+      "8,000 extras were used across the shoot. Crowds glued to screens in bars, homes and on street monitors are the show's production design and its subject at the same time.",
+      "Directed by Teruyuki Yoshida and co-written with Magy, it wraps the broad acting of Japanese TV inside a dystopian game-show format — a tone that is genuinely new."
+    ],
+    products:[
+      {name:"Korea Board Games Sound Quiz Show", price:"₩25,690", why:"Guess the answer from sound alone — the closest thing to living inside the show's studio.", store:"coupang", q:"코리아보드게임즈 사운드 퀴즈쇼"}
+    ]
+  },
+  trailer:{ko:"「국민 퀴즈」 메인 예고편 - Netflix", en:"Quiztopia | Main Trailer | Netflix Japan", url:"https://www.youtube.com/watch?v=PwhKysOKphA"},
+},
+{
+  id:"thetake", poster:"thetake", month:"jan", kind:"movie", dateISO:"2027-01-15", status:"upcoming", countries:["US","GLOBAL"],
+  ko:{
+    title:"더 테이크", sub:"The Take", badge:"2027.01.15 공개",
+    genre:"범죄 · 스릴러", runtime:"1시간 45분",
+    maker:"페르난두 메이렐리스 (연출) · 사이먼 킨버그 (각본)",
+    cast:["덴젤 워싱턴","로버트 패틴슨","데이지 에드거존스","대나이 구리라","숀 해리스","모이세스 아리아스"],
+    syn:"제대 후 민간 생활에 적응하지 못하던 노아에게 전설적인 도둑 크리스천 카터가 맨해튼에서 가장 부유한 은행을 털 작전을 제안한다. 완벽해 보이는 계획의 유일한 변수는 그 은행 창구에서 일하는 노아의 여자친구 로즈다.",
+    pts:[
+      "《두 교황》의 페르난두 메이렐리스가 연출하고 사이먼 킨버그가 각본을 썼다. 시간 순서를 섞어 놓은 퍼즐 구조라 관객은 끝까지 계획의 절반만 알고 따라간다.",
+      "이야기가 노아 한 사람의 시점에 묶여 있다. 다른 인물이 무엇을 아는지 보이지 않기 때문에 ‘누구를 믿을 것인가’가 액션보다 큰 긴장으로 작동한다.",
+      "1월 15일 일부 극장과 넷플릭스에 동시에 걸린다. 105분으로 짧고, 패틴슨과 워싱턴의 대화 장면이 사실상 이 영화의 하이라이트다."
+    ],
+    products:[
+      {name:"코리아보드게임즈 5초 준다 두뇌트레이닝게임", price:"19,660원", why:"5초 안에 답해야 하는 시간 압박 게임. ‘가장 값진 건 시간’이라는 이 영화의 대사와 맞아떨어진다.", store:"coupang", q:"코리아보드게임즈 5초 준다"},
+      {name:"블리츠 스피드 단어연상 보드게임", price:"22,400원", why:"제한 시간 안에 단어를 이어가는 순발력 게임. 영화처럼 ‘누가 먼저 손을 쓸까’ 싸움에 어울린다.", store:"coupang", q:"블리츠 스피드 단어연상 보드게임"}
+    ]
+  },
+  en:{
+    title:"The Take", sub:"더 테이크", badge:"Jan 15",
+    genre:"Crime · Thriller", runtime:"1h 45m",
+    maker:"Fernando Meirelles (director) · Simon Kinberg (writer)",
+    cast:["Denzel Washington","Robert Pattinson","Daisy Edgar-Jones","Danai Gurira","Sean Harris","Moisés Arias"],
+    syn:"Fresh out of the Army, Noah can't find his footing until master thief Christian Carter recruits him for the score of a lifetime: robbing the richest bank in Manhattan. The one flaw in a meticulous plan is that Noah's girlfriend Rose works there as a teller.",
+    pts:[
+      "Fernando Meirelles (The Two Popes) directs Simon Kinberg's script, which shuffles its timeline so the audience only ever knows half the plan.",
+      "The film stays almost entirely in Noah's point of view. Not seeing what anyone else knows makes trust the main source of tension, more than the set pieces.",
+      "It opens in select theatres and on Netflix on Jan 15. At 105 minutes it's lean, and the Pattinson–Washington conversations are the real centrepiece."
+    ],
+    products:[
+      {name:"Korea Board Games 5 Second Rule (Korean edition)", price:"₩19,660", why:"Name three things in five seconds — a clock-driven party game that fits the film's “time is the most valuable thing” line.", store:"coupang", q:"코리아보드게임즈 5초 준다"}
+    ]
+  },
+  trailer:{ko:"더 테이크 | 공식 티저 | 넷플릭스", en:"The Take | Official Teaser | Netflix", url:"https://www.youtube.com/watch?v=XR0zx5NUu-I"},
+},
+{
+  id:"blueeye", poster:"blueeye", month:"jan", kind:"series", dateISO:"2027-01-19", status:"upcoming", countries:["US","GLOBAL"],
+  ko:{
+    title:"푸른 눈의 사무라이 시즌 2", sub:"Blue Eye Samurai · 6부작", badge:"2027.01.19 공개",
+    genre:"애니메이션 · 시대극 액션", runtime:"시리즈 6부작",
+    maker:"앰버 노이즈미·마이클 그린 (창작·각본)",
+    cast:["마야 어스킨","조지 타케이","마시 오카","브렌다 송","대런 바넷","케네스 브래너","시무 리우","찰리 콕스"],
+    syn:"푸른 눈 때문에 이방인으로 살아야 했던 여검객 미즈는 아버지일 수 있는 두 남자를 찾아 런던으로 향한다. 일본에서는 아케미와 타이겐이 새 쇼군 아래 에도성에서 살아남는 법을 찾고, 링고는 새 목적을 찾아 나선다.",
+    pts:[
+      "에미상을 받은 시즌 1 이후 3년 만의 귀환. 복수의 무대가 런던으로 옮겨가면서 검술 액션의 배경 자체가 바뀐다.",
+      "제이슨 아이작스, 시무 리우, 찰리 콕스 등 8명의 새 목소리가 합류했다. 6부작으로 짧고, 2028년 시즌 3에서 완결이 예고돼 있다.",
+      "미즈가 일본을 떠난 만큼 ‘푸른 눈의 사무라이’라는 제목의 아이러니가 더 선명해진다. 그림체와 색은 그대로라 시즌 1을 봤다면 바로 이어 보면 된다."
+    ],
+    products:[
+      {name:"검도 죽도 수련용 대나무 죽도 80cm", price:"17,660원", why:"가볍게 휘둘러 보며 검격 장면의 호흡을 따라가기 좋은 입문용 죽도. 실내 연습용으로도 무난하다.", store:"coupang", q:"검도 죽도 수련용 대나무 80cm"},
+      {name:"정아스토어 목검 (흑색)", price:"9,900원", why:"1,000개 넘는 리뷰가 붙은 목검. 전시용 소품으로도, 가벼운 운동용으로도 부담 없는 가격.", store:"coupang", q:"정아스토어 목검"}
+    ]
+  },
+  en:{
+    title:"Blue Eye Samurai", sub:"푸른 눈의 사무라이 · Season 2", badge:"Jan 19",
+    genre:"Animation · Period action", runtime:"6 episodes",
+    maker:"Amber Noizumi & Michael Green (creators & writers)",
+    cast:["Maya Erskine","George Takei","Masi Oka","Brenda Song","Darren Barnet","Kenneth Branagh","Simu Liu","Charlie Cox"],
+    syn:"Mizu, a mixed-race swordmaster who has never belonged in Edo Japan, sails to London hunting the two men who might be her father. In Japan, Akemi and Taigen learn to survive Edo Castle under a new Shogun while Ringo searches for purpose.",
+    pts:[
+      "Three years after the Emmy-winning first season, Mizu's revenge moves to London — the fighting style and the palette have to carry a new city.",
+      "Eight new voices join, including Jason Isaacs, Simu Liu and Charlie Cox. Six episodes this season, with the third and final season set for 2028.",
+      "With Mizu out of Japan, the title's irony sharpens: the blue-eyed samurai is now a foreigner everywhere. The look is unchanged, so season 1 viewers can go straight in."
+    ],
+    products:[
+      {name:"Practice shinai (bamboo kendo sword), 80cm", price:"₩17,660", why:"A light beginner shinai for shadow-practising the duels — also fine indoors.", store:"coupang", q:"검도 죽도 수련용 대나무 80cm"}
+    ]
+  },
+  trailer:{ko:"푸른 눈의 사무라이 시즌 2 | 공식 예고편 | 넷플릭스", en:"Blue Eye Samurai: Season 2 | Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=fW6mHTk-XAk"},
+},
+{
+  id:"sakamoto", poster:"sakamoto", month:"jan", kind:"series", dateISO:"2027-01-18", status:"upcoming", countries:["JP","GLOBAL"],
+  ko:{
+    title:"사카모토 데이즈 시즌 2", sub:"SAKAMOTO DAYS · 2기", badge:"2027.01.18 공개",
+    genre:"액션 · 코미디 애니메이션", runtime:"애니메이션 시리즈 (주 1회)",
+    maker:"나카지마 다이스케 (연출) · TMS 엔터테인먼트 (제작)",
+    cast:["스기타 토모카즈","시마자키 노부나가","사쿠라 아야네"],
+    syn:"전설의 킬러를 그만두고 편의점을 운영하는 아저씨 사카모토 타로. 2기에서는 사카모토와 신이 일본 암살자 양성 기관 JCC에 잠입해 ‘X(슬러)’의 정보를 캐낸다. ORDER의 나구모·시시바·오사라기는 교토로 향하고, 젊은 시절 사카모토와 나구모·리온·슬러의 과거가 드러난다.",
+    pts:[
+      "1월 18일 TV 도쿄 방송과 동시에 넷플릭스에서 전 세계 공개된다. 1화는 방송과 같은 날, 이후 화는 방송보다 1주 먼저 올라오는 방식.",
+      "원작 만화는 누적 1,500만 부. 이번 시즌은 JCC 편과 어린 시절 회상이 겹쳐서, 액션보다 인물 관계의 뿌리를 보는 재미가 크다.",
+      "연출은 나카지마 다이스케, 각본은 다키시모토 타쿠, 음악은 하야시 유키. 오프닝은 크리피 너츠가 맡아 전작의 공식을 이어간다."
+    ],
+    products:[
+      {name:"사카모토 데이즈 1 — 전설의 킬러 (대원씨아이)", price:"5,850원", why:"2기를 기다리며 1기 분량을 원작으로 되짚기 좋은 1권. 한 권으로도 이야기가 완결된다.", store:"coupang", q:"사카모토 데이즈 1"},
+      {name:"사카모토 데이즈 트레이딩 카드 박스 1부", price:"16,700원", why:"애니메이션 컷을 그대로 쓴 카드 박스. 손에 잡히는 굿즈로 가장 무난한 선택.", store:"coupang", q:"사카모토 데이즈 트레이딩 카드"}
+    ]
+  },
+  en:{
+    title:"SAKAMOTO DAYS", sub:"사카모토 데이즈 · Season 2", badge:"Jan 18",
+    genre:"Action · Comedy anime", runtime:"Anime series (weekly)",
+    maker:"Daisuke Nakajima (director) · TMS Entertainment",
+    cast:["Tomokazu Sugita","Nobunaga Shimazaki","Ayane Sakura"],
+    syn:"Taro Sakamoto retired as the greatest hitman alive to run a convenience store. In season 2 he and Shin infiltrate JCC, Japan's assassin training school, hunting information on the figure called X (Slur), while ORDER's Nagumo, Shishiba and Osaragi head to Kyoto — and the shared past of young Sakamoto, Nagumo, Rion and Slur surfaces.",
+    pts:[
+      "It launches on Netflix worldwide on Jan 18 alongside the TV Tokyo broadcast: episode 1 the same day, later episodes a week ahead of air.",
+      "The manga has passed 15 million copies. This season braids the JCC arc with flashbacks, so the draw is character history as much as fight choreography.",
+      "Directed by Daisuke Nakajima with Taku Kishimoto on series composition and Yuki Hayashi on music; Creepy Nuts return for the opening theme."
+    ],
+    products:[
+      {name:"SAKAMOTO DAYS, Vol. 1 (Korean edition, Daewon CI)", price:"₩5,850", why:"The fastest way to revisit season 1's material while waiting for the premiere.", store:"coupang", q:"사카모토 데이즈 1"}
+    ]
+  },
+  trailer:{ko:"사카모토 데이즈 2기 | 공식 예고편 | Netflix Anime", en:"SAKAMOTO DAYS Season 2 | Official Trailer | Netflix Anime", url:"https://www.youtube.com/watch?v=EwWkyHaSmkE"},
 }
 ];
 
@@ -764,7 +1090,8 @@ const LS = {
   setJSON(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
 };
 let lang = (LS.get("np_lang","ko")==="en") ? "en" : "ko";
-let fMonth = "all", fKind = "all";
+let fMonth = "all", fKind = "all", fCountry = "all";
+let view = "grid", rankTab = "user";
 let currentId = null;
 
 const $ = (s,el=document)=>el.querySelector(s);
@@ -785,7 +1112,13 @@ const YTSTATS = {
     blueroad: {videoId:"KR4FSCGPtLM", likes:4498, updatedAt:"2026-12-09T04:50:51Z"},
     hon:      {videoId:null, likes:null, updatedAt:null},
     cliff:    {videoId:"RjEZaUBbUvU", likes:75062, updatedAt:"2026-12-09T04:50:51Z"},
-    raygunn:  {videoId:"VL-xjzQFWsY", likes:161766, updatedAt:"2026-12-09T04:50:51Z"}
+    raygunn:  {videoId:"VL-xjzQFWsY", likes:161766, updatedAt:"2026-12-09T04:50:51Z"},
+    pride:    {videoId:"KuRYRhP6kag", likes:25899, updatedAt:"2026-12-09T05:55:00Z"},
+    jonbenet: {videoId:"3cSNBmJxHhg", likes:8943, updatedAt:"2026-12-09T05:55:00Z"},
+    quiztopia:{videoId:"PwhKysOKphA", likes:1830, updatedAt:"2026-12-09T05:55:00Z"},
+    thetake:  {videoId:"XR0zx5NUu-I", likes:148858, updatedAt:"2026-12-09T05:55:00Z"},
+    blueeye:  {videoId:"fW6mHTk-XAk", likes:16943, updatedAt:"2026-12-09T05:55:00Z"},
+    sakamoto: {videoId:"EwWkyHaSmkE", likes:24553, updatedAt:"2026-12-09T05:55:00Z"}
   }
 };
 function ytOf(item){
@@ -1091,7 +1424,7 @@ async function toggleVote(id){
   const prevCount = COMMUNITY.likeCount[id] || 0;
   if(on){ delete COMMUNITY.likeMine[id]; COMMUNITY.likeCount[id] = Math.max(0, prevCount - 1); }
   else  { COMMUNITY.likeMine[id] = "pending"; COMMUNITY.likeCount[id] = prevCount + 1; }
-  paintVotes(id); renderChrome();
+  paintVotes(id); renderChrome(); refreshRankView();
   let error = null;
   if(on){
     const r = await sb.from("title_likes").delete().eq("title_id", id).eq("user_id", u.id);
@@ -1104,11 +1437,11 @@ async function toggleVote(id){
   if(error){
     if(on){ COMMUNITY.likeMine[id] = "pending"; COMMUNITY.likeCount[id] = prevCount; }
     else  { delete COMMUNITY.likeMine[id]; COMMUNITY.likeCount[id] = prevCount; }
-    paintVotes(id); renderChrome();
+    paintVotes(id); renderChrome(); refreshRankView();
     toast(t("failMsg"));
     return;
   }
-  paintVotes(id); renderChrome();
+  paintVotes(id); renderChrome(); refreshRankView();
   if(activityOpen()) renderActivity();
   toast(on ? t("voteOff") : t("voteOn"));
 }
@@ -1303,7 +1636,30 @@ function voted(id){
   return LS.get("np_vote_"+id,"0")==="1";
 }
 function monthLabel(m){
-  return m==="nov"? S[lang].monthNov : m==="dec"? S[lang].monthDec : S[lang].monthSoon;
+  return m==="nov"? S[lang].monthNov : m==="dec"? S[lang].monthDec : m==="jan"? S[lang].monthJan : S[lang].monthSoon;
+}
+const COUNTRY_LABEL = () => ({all:t("cAll"), KR:t("cKR"), US:t("cUS"), JP:t("cJP")});
+const COUNTRY_FLAG = {all:"🌐", KR:"🇰🇷", US:"🇺🇸", JP:"🇯🇵"};
+function ctyLabel(c){ return (COUNTRY_FLAG[c]||"") + " " + (COUNTRY_LABEL()[c] || c); }
+function primaryCty(item){
+  const cs = item.countries || ["GLOBAL"];
+  const own = cs.filter(c=>c!=="GLOBAL");
+  return own.length ? own[0] : "all";
+}
+function inCountry(item){
+  if(fCountry==="all") return true;
+  const cs = item.countries || ["GLOBAL"];
+  return cs.indexOf(fCountry) >= 0;
+}
+function filterList(){
+  return TITLES.filter(x=>inCountry(x) && inMonth(x) && inKind(x));
+}
+function scopeLabel(){
+  const parts = [];
+  parts.push(ctyLabel(fCountry));
+  if(fMonth!=="all") parts.push(monthLabel(fMonth));
+  if(fKind!=="all") parts.push(kindLabel(fKind));
+  return parts.join(" · ");
 }
 function kindLabel(k){
   if(k==="movie") return t("kMovie"); if(k==="series") return t("kSeries"); return t("kUp");
@@ -1330,7 +1686,9 @@ function renderChrome(){
   $("#htitle").innerHTML = t("h1");
   $("#hsub").textContent = t("sub");
   $("#stCountLab").textContent = t("stCount");
+  $("#stCount").textContent = TITLES.length;
   $("#stKrLab").textContent = t("stKr");
+  $("#stKr").textContent = TITLES.filter(x=>(x.countries||[]).indexOf("KR")>=0).length;
   $("#stGoodLab").textContent = t("stGood");
   const goods = TITLES.reduce((n,x)=>n + (lang==="ko"?x.ko.products.length:x.en.products.length),0);
   $("#stGood").textContent = goods;
@@ -1351,24 +1709,35 @@ function renderChrome(){
 }
 
 function renderFilters(){
-  const months = [
-    {k:"all", l:t("mAll"), n:TITLES.length},
-    {k:"nov", l:monthLabel("nov"), n:TITLES.filter(x=>x.month==="nov").length},
-    {k:"dec", l:monthLabel("dec"), n:TITLES.filter(x=>x.month==="dec").length},
-    {k:"soon", l:t("mSoon"), n:TITLES.filter(x=>x.month==="soon").length}
-  ];
+  const cBase = TITLES.filter(x=>inMonth(x) && inKind(x));
+  const mBase = TITLES.filter(x=>inCountry(x) && inKind(x));
+  const kBase = TITLES.filter(x=>inCountry(x) && inMonth(x));
+  const countries = ["all","KR","US","JP"].map(k=>({
+    k, l:ctyLabel(k),
+    n: k==="all" ? cBase.length : cBase.filter(x=>(x.countries||[]).indexOf(k)>=0).length
+  }));
+  const months = ["all","nov","dec","jan","soon"].map(k=>({
+    k, l: k==="all" ? t("mAll") : monthLabel(k),
+    n: k==="all" ? mBase.length : mBase.filter(x=>x.month===k).length
+  }));
   const kinds = [
-    {k:"all", l:t("kAll"), n:TITLES.length},
-    {k:"movie", l:t("kMovie"), n:TITLES.filter(x=>x.kind==="movie").length},
-    {k:"series", l:t("kSeries"), n:TITLES.filter(x=>x.kind==="series").length},
-    {k:"upcoming", l:t("kUp"), n:TITLES.filter(x=>x.status!=="released").length}
+    {k:"all", l:t("kAll"), n:kBase.length},
+    {k:"movie", l:t("kMovie"), n:kBase.filter(x=>x.kind==="movie").length},
+    {k:"series", l:t("kSeries"), n:kBase.filter(x=>x.kind==="series").length},
+    {k:"upcoming", l:t("kUp"), n:kBase.filter(x=>x.status!=="released").length}
   ];
+  $("#countryRow").innerHTML = countries.map(c=>
+    `<button class="chip cty" type="button" data-fc="${c.k}" aria-pressed="${fCountry===c.k}" aria-label="${t("ctyLabel")} ${c.l}">${c.l}<span class="n">${c.n}</span></button>`).join("");
   $("#monthRow").innerHTML = months.map(m=>
     `<button class="chip" type="button" data-fm="${m.k}" aria-pressed="${fMonth===m.k}">${m.l}<span class="n">${m.n}</span></button>`).join("");
   $("#kindRow").innerHTML = kinds.map(k=>
     `<button class="chip" type="button" data-fk="${k.k}" aria-pressed="${fKind===k.k}">${k.l}<span class="n">${k.n}</span></button>`).join("");
+  $$("#countryRow .chip").forEach(b=>b.onclick=()=>{ fCountry=b.dataset.fc; renderFilters(); renderGrid(); });
   $$("#monthRow .chip").forEach(b=>b.onclick=()=>{ fMonth=b.dataset.fm; renderFilters(); renderGrid(); });
   $$("#kindRow .chip").forEach(b=>b.onclick=()=>{ fKind=b.dataset.fk; renderFilters(); renderGrid(); });
+  $("#tabGrid").textContent = t("tabGrid");
+  $("#tabRank").textContent = t("tabRank");
+  $$("#viewTabs button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.view===view)));
 }
 
 function cardHTML(item){
@@ -1384,6 +1753,7 @@ function cardHTML(item){
              alt="${L.title} — ${t("stillAlt")}" width="1280" height="720" loading="lazy" decoding="async">
         <span class="shade" aria-hidden="true"></span>
         <span class="pdate">${shortDate(item)}</span>
+        <span class="pflag" title="${ctyLabel(primaryCty(item))}">${COUNTRY_FLAG[primaryCty(item)]||"🌐"}</span>
         <span class="pbadges">
           <span class="badge ${badgeCls}">${L.badge}</span>
           <span class="badge ghost">${kindLabel(item.kind)}</span>
@@ -1404,8 +1774,12 @@ function cardHTML(item){
 }
 
 function renderGrid(){
-  const list = TITLES.filter(x=>inMonth(x) && inKind(x));
-  const grid = $("#grid");
+  const list = filterList();
+  const grid = $("#grid"), rv = $("#rankView");
+  const isRank = view === "rank";
+  if(rv) rv.hidden = !isRank;
+  if(grid) grid.hidden = isRank;
+  if(isRank){ renderRanking(); return; }
   if(!list.length){
     grid.innerHTML = `<div style="grid-column:1/-1;padding:34px 0;text-align:center;color:var(--muted2);font-size:13px">${lang==="ko"?"해당 조건의 작품이 없습니다.":"No titles match this filter."}</div>`;
   } else {
@@ -1414,6 +1788,66 @@ function renderGrid(){
     $$("[data-vote]",grid).forEach(b=>b.onclick=()=>toggleVote(b.dataset.vote));
   }
 }
+
+/* ─────────────── 순위 대시보드 ─────────────── */
+function rankMedal(i){
+  return i===0 ? "gold" : i===1 ? "silver" : i===2 ? "bronze" : "";
+}
+function rankRowHTML(item, i, value, max, isYt){
+  const L = item[lang];
+  const pct = (value>0 && max>0) ? Math.max(4, Math.round(value / max * 100)) : 0;
+  const cty = (item.countries || [])[0] || "GLOBAL";
+  const ctyTxt = cty==="GLOBAL" ? ctyLabel("all").replace(/^\S+\s/,"") : ctyLabel(cty);
+  return `<li>
+    <button class="rankrow" type="button" data-rankopen="${item.id}" aria-label="${i+1}. ${escapeHtml(L.title)} — ${value>0?nf(value)+" "+(isYt?t("rankYtCap"):t("rankUserCap")):t("rankZeroTitle")}">
+      <span class="rk ${rankMedal(i)}">${i+1}</span>
+      <img src="${IMG}${item.poster}-640.jpg" alt="" loading="lazy" decoding="async">
+      <span class="rkbody">
+        <span class="rktitle">${escapeHtml(L.title)}</span>
+        <span class="rksub">${escapeHtml(L.badge)} · ${escapeHtml(ctyTxt)} · ${monthLabel(item.month)}</span>
+        <span class="rkbar ${isYt?"yt":""} ${value>0?"":"zero"}"><i style="width:${pct}%"></i></span>
+      </span>
+      <span class="rkval">${value>0 ? nf(value) : "0"}<small>${isYt ? t("rankYtCap") : t("rankUserCap")}</small></span>
+    </button>
+  </li>`;
+}
+function renderRanking(){
+  const kick = $("#rankKicker");
+  if(kick) kick.textContent = t("rankKicker");
+  const h = $("#rankTitle"); if(h) h.innerHTML = t("rankTitle");
+  const sub = $("#rankSub"); if(sub) sub.textContent = t("rankSub");
+  const bu = $("#rankTabUser"), by = $("#rankTabYt");
+  if(bu){ bu.textContent = t("rankTabUser"); bu.setAttribute("aria-pressed", String(rankTab==="user")); }
+  if(by){ by.textContent = t("rankTabYt"); by.setAttribute("aria-pressed", String(rankTab==="yt")); }
+
+  const base = filterList();
+  const isYt = rankTab === "yt";
+  const rows = isYt
+    ? base.filter(x=>ytOf(x).likes!=null).map(x=>({x, v:ytOf(x).likes})).sort((a,b)=>b.v-a.v)
+    : base.map(x=>({x, v:likeCount(x.id)||0})).sort((a,b)=>b.v-a.v || a.x[lang].title.localeCompare(b.x[lang].title));
+  const max = rows.reduce((m,r)=>Math.max(m, r.v), 0);
+  const allZero = !isYt && rows.length>0 && max===0;
+
+  const scope = $("#rankScope");
+  if(scope){
+    scope.innerHTML = `<span>${t("rankScopeFilter")}: <b>${escapeHtml(scopeLabel())}</b> · ${base.length}${lang==="ko"?t("rankCount"):" "+t("rankCount")}</span>
+      <button type="button" data-rankall>${t("rankAll")}</button>`;
+    const btn = $("[data-rankall]", scope);
+    if(btn) btn.onclick = ()=>{ fCountry="all"; fMonth="all"; fKind="all"; renderFilters(); renderGrid(); };
+  }
+
+  const body = $("#rankBody");
+  if(!rows.length){
+    body.innerHTML = `<div class="rankempty"><b>${t("rankEmpty")}</b></div>`;
+  } else {
+    body.innerHTML = (allZero ? `<div class="rankempty"><b>${t("rankZeroTitle")}</b>${t("rankZero")}</div>` : "")
+      + `<ol class="ranklist">${rows.map((r,i)=>rankRowHTML(r.x, i, r.v, max, isYt)).join("")}</ol>`;
+    $$("[data-rankopen]", body).forEach(b=>b.onclick=()=>openSheet(b.dataset.rankopen));
+  }
+  const foot = $("#rankFoot");
+  if(foot) foot.textContent = (isYt ? t("rankFootYt") : t("rankFootUser")) + " " + t("rankClickHint");
+}
+function refreshRankView(){ if(view === "rank") renderRanking(); }
 
 /* ─────────────── 유튜브 좋아요 표시 조각 ─────────────── */
 const ICON_THUMB = `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 10h4v11H2zm6 11h9.4a2.8 2.8 0 0 0 2.72-2.13l1.62-6.5A2.2 2.2 0 0 0 19.55 9.6H14.3l.52-3.4A2.6 2.6 0 0 0 12.3 3.3L8 9.35V21z"/></svg>`;
@@ -1515,6 +1949,7 @@ function openSheet(id){
         <span class="badge ${item.status==="production"?"gold":""}">${L.badge}</span>
         <span class="badge ghost">${statusLine(item)}</span>
         <span class="badge ghost">${kindLabel(item.kind)}</span>
+        <span class="badge ghost">${ctyLabel(primaryCty(item))}</span>
       </div>
     </div>
     <div class="body">
@@ -1607,6 +2042,17 @@ $$(".lang button").forEach(b=>{
     if(currentId) openSheet(currentId);
     if(activityOpen()) renderActivity();
   };
+});
+$$("#viewTabs button").forEach(b=>{
+  b.onclick = ()=>{
+    view = b.dataset.view;
+    renderFilters();
+    renderGrid();
+    window.scrollTo({top:0, behavior:"smooth"});
+  };
+});
+$$(".ranktabs button").forEach(b=>{
+  b.onclick = ()=>{ rankTab = b.dataset.rank; renderRanking(); };
 });
 $("#sheet").addEventListener("click", e=>{
   if(e.target.dataset.close) closeSheet();

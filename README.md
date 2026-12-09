@@ -1,0 +1,65 @@
+# PICKLIST — 넷플릭스 이달의 픽
+
+넷플릭스 공식 자료(Media Center · Tudum · About Netflix)를 확인해 만든 **월간 기대작 큐레이션 페이지**입니다.
+작품 정보 · 공식 예고편 · 어울리는 추천 아이템 · 기대해요 투표 · 한줄 관람평을 한 화면에 담았습니다.
+
+- **라이브 사이트**: https://rladnwls7619.github.io/netflix-pick/
+- **현재 수록작(2026년 12월)**: 크로스 2 · 천천히 강렬하게 · 푸른길 · 혼: 삼각의 시간 · 클리프 부스의 더 뻔뻔한 모험 · 레이 건
+- **언어**: 한국어 / 영어 (우측 상단 KO·EN)
+
+## 구조
+
+```
+index.html          페이지 전체 (HTML + CSS + JS 한 파일, 빌드 없음)
+posters/            작품 이미지 (1280×720 원본 + 640×360 모바일용)
+  cross2.jpg / cross2-640.jpg
+  tantara.jpg ...
+README.md
+.nojekyll           GitHub Pages가 파일을 그대로 서빙하도록
+```
+
+빌드 도구도, 서버도 필요 없습니다. `index.html`을 열면 바로 동작합니다.
+(그래서 Pickle 앱의 미니앱 `apps/netflix-pick/index.html`과 **같은 파일**을 씁니다.)
+
+## 로컬에서 보기
+
+```bash
+python3 -m http.server 8000
+# http://localhost:8000
+```
+
+## 내용 수정하기
+
+작품 데이터는 `index.html` 안 `TITLES` 배열 하나에 모여 있습니다. 작품 하나가 아래 형태입니다.
+
+```js
+{
+  id:"cross2", poster:"cross2",            // posters/<poster>.jpg 를 씁니다
+  month:"dec", kind:"movie",               // 필터: nov | dec | soon
+  dateISO:"2026-12-25", status:"upcoming", // upcoming | released | production
+  likes:1284,                              // 기대해요 기본 수
+  ko:{ title, sub, badge, genre, runtime, maker, cast[], syn, pts[], products[] },
+  en:{ ...같은 항목 영문... },
+  trailer:{ url:"https://www.youtube.com/watch?v=..." },  // 없으면 null
+  seeds:[ {name, rating, ko, en} ]         // 예시 관람평
+}
+```
+
+- **이미지 추가**: `posters/<id>.jpg`(1280×720)와 `posters/<id>-640.jpg`(640×360) 두 장을 넣고 `poster:"<id>"`로 지정합니다.
+- **상품 링크**: `store:"coupang"`이면 `q`(검색어)로 쿠팡 검색 링크, `store:"amazon"`이면 `url`을 그대로 씁니다. 제휴 링크에는 `rel="sponsored"`가 붙어 있습니다.
+- **예고편 임베드**: 실제 웹사이트(github.io 등)에서 열면 예고편이 페이지 안에서 재생됩니다. 미니앱에서는 외부 영상이 차단되어 유튜브 링크로 넘어갑니다.
+
+## 배포
+
+`main` 브랜치에 push하면 GitHub Pages가 그대로 서빙합니다. (Settings → Pages → Source: `main` / `root`)
+
+## 이미지·상표 고지
+
+- 작품 이미지는 **넷플릭스 공식 예고편 썸네일**(YouTube `i.ytimg.com`)과 **넷플릭스 보도 자료 이미지**(About Netflix)를 사용했습니다. 저작권은 넷플릭스에 있으며, 작품 소개 목적의 큐레이션으로만 씁니다.
+- NETFLIX 로고·작품명은 넷플릭스의 상표입니다. 이 사이트는 넷플릭스가 운영·후원하는 공식 사이트가 아닙니다.
+- 상품 링크는 쿠팡·아마존 제휴(어필리에이트) 링크이며, 구매 시 일정 수수료가 발생할 수 있습니다. 가격은 2026-12-09 확인 기준입니다.
+
+## 협업
+
+- 이슈/PR 환영합니다. 문구·이미지·작품 추가 모두 `index.html`의 `TITLES`만 고치면 됩니다.
+- 커밋 메시지는 `feat:`, `fix:`, `content:` 접두어를 씁니다.

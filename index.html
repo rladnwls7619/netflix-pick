@@ -25,6 +25,7 @@
     color-scheme:dark;
   }
   *{box-sizing:border-box}
+  [hidden]{display:none !important}
   html,body{margin:0;padding:0}
   html{-webkit-text-size-adjust:100%}
   body{
@@ -273,6 +274,70 @@
   html[lang="ko"] .store{letter-spacing:.08em}
   html[lang="ko"] .ytpanel .cap{letter-spacing:.04em}
   html[lang="ko"] .ytstat .src{letter-spacing:.04em}
+
+  /* ── google 로그인 · 내 활동 · 커뮤니티 ── */
+  .tb-right{display:flex;align-items:center;gap:8px;flex:0 0 auto;min-width:0}
+  .gbtn{display:inline-flex;align-items:center;gap:7px;appearance:none;cursor:pointer;
+    background:#fff;color:#1a1a1a;border:0;border-radius:999px;padding:8px 12px;font:700 12px/1 Pretendard,sans-serif;
+    box-shadow:0 4px 14px rgba(0,0,0,.35);white-space:nowrap;transition:.18s}
+  .gbtn:hover{filter:brightness(.94)}
+  .gbtn svg{width:15px;height:15px;flex:0 0 auto}
+  .gbtn .lbl-long{display:none}
+  @media(min-width:520px){.gbtn .lbl-long{display:inline}.gbtn .lbl-short{display:none}}
+  .pchip{display:inline-flex;align-items:center;gap:7px;appearance:none;cursor:pointer;max-width:46vw;
+    background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:4px 10px 4px 4px;
+    font:600 12px/1 Pretendard,sans-serif;transition:.18s}
+  .pchip:hover{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.11)}
+  .pchip .av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(150deg,#E50914,#7d1017);
+    color:#fff;font:800 11px/1 'Barlow Condensed',sans-serif;flex:0 0 auto;overflow:hidden}
+  .pchip .av img{width:100%;height:100%;object-fit:cover}
+  .pchip .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:24vw}
+  .pchip .dot{width:6px;height:6px;border-radius:50%;background:var(--red-soft);flex:0 0 auto}
+  .likebtn .cnt{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:.02em;opacity:.85;
+    border-left:1px solid var(--line);padding-left:6px;margin-left:1px}
+  .likebtn .cnt.zero{display:none}
+  .cntline{display:flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:11px;color:var(--muted2);margin:10px 0 0;line-height:1.5}
+  .cntline b{font-family:'Barlow Condensed',sans-serif;font-size:13.5px;color:var(--text);letter-spacing:.02em}
+  .cntline .sep{opacity:.35}
+  .logincta{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border-radius:12px;
+    border:1px dashed rgba(229,9,20,.45);background:rgba(229,9,20,.07);margin-top:12px}
+  .logincta p{margin:0;font-size:12px;color:#e7cbcd;line-height:1.5}
+  .logincta .gbtn{flex:0 0 auto;padding:9px 12px;box-shadow:none}
+  .rv .rh .del{appearance:none;border:0;background:transparent;color:var(--muted2);font:600 10.5px/1 Pretendard,sans-serif;
+    cursor:pointer;padding:2px 0;text-decoration:underline;text-underline-offset:2px}
+  .rv .rh .del:hover{color:var(--red-soft)}
+  .actwrap{padding:4px 18px 10px}
+  .acthead{display:flex;align-items:center;gap:12px;padding:4px 0 14px}
+  .acthead .av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;overflow:hidden;
+    background:linear-gradient(150deg,#E50914,#7d1017);color:#fff;font:800 20px/1 'Barlow Condensed',sans-serif;flex:0 0 auto}
+  .acthead .av img{width:100%;height:100%;object-fit:cover}
+  .acthead h2{font-family:'Black Han Sans',Pretendard,sans-serif;font-weight:400;font-size:21px;margin:0;line-height:1.15}
+  .acthead .em{font-size:11.5px;color:var(--muted2);margin:3px 0 0;word-break:break-all}
+  .actstat{display:flex;gap:8px;margin:0 0 14px}
+  .actstat span{flex:1;text-align:center;padding:10px 8px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid var(--line2)}
+  .actstat b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:20px;line-height:1}
+  .actstat i{font-style:normal;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2);margin-top:5px;display:block}
+  .actlist{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}
+  .actitem{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;
+    background:rgba(255,255,255,.035);border:1px solid var(--line2);border-radius:12px;padding:8px;color:var(--text);
+    font:inherit;cursor:pointer;transition:.18s}
+  .actitem:hover{border-color:rgba(255,255,255,.22);background:rgba(255,255,255,.06)}
+  .actitem img{width:56px;aspect-ratio:16/9;object-fit:cover;border-radius:7px;display:block;background:#08080b}
+  .actitem .t{font-size:12.5px;font-weight:700;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .actitem .m{font-size:10.5px;color:var(--muted2);margin-top:3px;font-family:'Barlow Condensed',sans-serif;letter-spacing:.06em}
+  .actitem .b{font-size:11.5px;color:#cfccd6;margin-top:4px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+    white-space:normal;word-break:keep-all;overflow-wrap:break-word}
+  .actitem .go{font-size:10px;color:var(--muted2);font-family:'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase;text-align:right}
+  .actempty{font-size:12.5px;color:var(--muted2);padding:10px 2px;line-height:1.6}
+  .actfoot{display:grid;gap:8px;margin:22px 0 4px}
+  .ghostbtn{appearance:none;width:100%;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);
+    border-radius:11px;padding:12px;font:700 12.5px/1 Pretendard,sans-serif;cursor:pointer;transition:.18s}
+  .ghostbtn:hover{border-color:rgba(229,9,20,.5);color:#fff}
+  .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));transform:translate(-50%,16px);z-index:120;
+    background:rgba(20,20,28,.96);border:1px solid rgba(255,255,255,.16);color:var(--text);border-radius:999px;
+    padding:11px 16px;font:600 12.5px/1.35 Pretendard,sans-serif;box-shadow:0 14px 34px rgba(0,0,0,.6);
+    opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;max-width:min(90vw,420px);text-align:center}
+  .toast[data-on="1"]{opacity:1;transform:translate(-50%,0)}
 </style>
 </head>
 <body>
@@ -286,9 +351,20 @@
         <div class="wm">PICKLIST<small id="brandSub">넷플릭스 이달의 기대작</small></div>
       </div>
     </div>
-    <div class="lang" role="group" aria-label="언어 / Language">
-      <button type="button" data-lang="ko" aria-pressed="true">KO</button>
-      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+    <div class="tb-right">
+      <div class="lang" role="group" aria-label="언어 / Language">
+        <button type="button" data-lang="ko" aria-pressed="true">KO</button>
+        <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+      <div class="auth" id="authArea">
+        <button class="gbtn" type="button" id="loginBtn">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.7 1.22 9.2 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
+          <span class="lbl-long" id="loginLblLong">Google 로그인</span><span class="lbl-short" id="loginLblShort">로그인</span>
+        </button>
+        <button class="pchip" type="button" id="profileBtn" hidden>
+          <span class="av" id="profAv">나</span><span class="nm" id="profName">나</span><span class="dot" aria-hidden="true"></span>
+        </button>
+      </div>
     </div>
   </div>
 </header>
@@ -302,6 +378,8 @@
       <div class="stat"><b id="stCount">6</b><span id="stCountLab">작품</span></div>
       <div class="stat"><b id="stKr">4</b><span id="stKrLab">한국 작품</span></div>
       <div class="stat"><b id="stGood">14</b><span id="stGoodLab">추천 아이템</span></div>
+      <div class="stat"><b id="stVotes">0</b><span id="stVotesLab">기대해요</span></div>
+      <div class="stat"><b id="stComms">0</b><span id="stCommsLab">관람평</span></div>
     </div>
     <p class="srcnote" id="ytAsOfLine"></p>
   </section>
@@ -336,6 +414,21 @@
     <div id="sheetBody"></div>
   </div>
 </div>
+
+<!-- 내 활동 (로그인 후) -->
+<div class="sheet" id="act" data-open="0" role="dialog" aria-modal="true" aria-labelledby="actTitle">
+  <div class="scrim" data-close-act="1"></div>
+  <div class="panel" id="actPanel" tabindex="-1">
+    <div class="sheetbar">
+      <div class="grip" aria-hidden="true"></div>
+      <button class="xbtn" type="button" data-close-act="1" aria-label="닫기">✕</button>
+    </div>
+    <h2 class="sr" id="actTitle">내 활동</h2>
+    <div id="actBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="npToast" role="status" aria-live="polite"></div>
 
 <script>
 "use strict";
@@ -378,6 +471,18 @@ const S = {
     foot2:"<b>고지</b> · 예고편은 넷플릭스 공식 채널 영상만 연결했습니다. 상품 링크는 쿠팡·아마존 제휴 링크이며, 가격·재고는 확인 시점 기준으로 달라질 수 있습니다.",
     foot3:"<b>안내</b> · 줄거리와 관전 포인트는 공개된 작품 정보를 바탕으로 직접 정리한 큐레이션입니다.",
     monthNov:"2026.11", monthDec:"2026.12", monthSoon:"제작 중", soonBadge:"COMING",
+    stVotes:"기대해요", stComms:"관람평",
+    login:"Google 로그인", loginShort:"로그인", logout:"로그아웃",
+    myActivity:"내 활동", actSub:"내가 기대한 작품과 남긴 관람평",
+    myLikesTitle:"내가 기대해요 한 작품", myCommentsTitle:"내가 쓴 관람평",
+    noMyLikes:"아직 ‘나도 기대해요’를 누른 작품이 없어요. 작품을 열어 마음을 남겨 보세요.",
+    noMyComments:"아직 남긴 관람평이 없어요.",
+    peopleExpect:"명이 기대 중", usersLikes:"유저 좋아요", ytLikes:"유튜브 좋아요",
+    plsLoginLike:"구글 로그인하면 ‘나도 기대해요’가 저장되고 모두의 숫자에 더해져요.",
+    plsLoginComment:"구글 로그인하면 관람평이 모든 방문자에게 보여요.",
+    sendAs:"님으로 등록", saving:"저장 중…", saved:"등록했어요", removed:"삭제했어요", failMsg:"잠시 후 다시 시도해 주세요.",
+    del:"삭제", delConfirm:"이 관람평을 삭제할까요?", openWeb:"웹 버전(netflix-pick.vercel.app)에서 로그인할 수 있어요.",
+    viewTitle:"작품 보기", voteOn:"‘기대해요’에 담았어요", voteOff:"‘기대해요’에서 뺐어요",
     justNow:"방금", minAgo:"분 전", hourAgo:"시간 전", dayAgo:"일 전"
   },
   en:{
@@ -417,6 +522,18 @@ const S = {
     foot2:"<b>Disclosure</b> · Trailers link only to official Netflix channels. Product links are Coupang and Amazon affiliate links; prices and stock may change.",
     foot3:"<b>Note</b> · Synopses and viewing notes are original curation based on published title information.",
     monthNov:"Nov 2026", monthDec:"Dec 2026", monthSoon:"In production", soonBadge:"COMING",
+    stVotes:"I'm in", stComms:"Reviews",
+    login:"Sign in with Google", loginShort:"Sign in", logout:"Sign out",
+    myActivity:"My activity", actSub:"Titles you're counting on and the reviews you left",
+    myLikesTitle:"Titles I'm counting on", myCommentsTitle:"My reviews",
+    noMyLikes:"You haven't pressed “I'm in” on any title yet.",
+    noMyComments:"You haven't left a review yet.",
+    peopleExpect:"people counting on it", usersLikes:"User likes", ytLikes:"YouTube likes",
+    plsLoginLike:"Sign in with Google to save your pick and add it to everyone's count.",
+    plsLoginComment:"Sign in with Google so your review shows for every visitor.",
+    sendAs:"— posting as", saving:"Saving…", saved:"Posted", removed:"Deleted", failMsg:"Please try again in a moment.",
+    del:"Delete", delConfirm:"Delete this review?", openWeb:"Sign in on the web version (netflix-pick.vercel.app).",
+    viewTitle:"View title", voteOn:"Added to your picks", voteOff:"Removed from your picks",
     justNow:"just now", minAgo:"m ago", hourAgo:"h ago", dayAgo:"d ago"
   }
 };
@@ -718,6 +835,441 @@ async function loadLiveStats(){
   }catch(e){ /* 오프라인·파일 없음: 내장 값 유지 */ }
 }
 
+/* ─────────────── 구글 로그인 · 좋아요 · 관람평 (Supabase) ───────────────
+   웹(Vercel·GitHub Pages·localhost)에서만 켜집니다. 미니앱(오프라인 샌드박스)에서는
+   아래 ONLINE 검사에 걸려 네트워크를 쓰지 않고 기존 localStorage 방식으로 동작합니다. */
+const SUPABASE_URL = "https://einouywkjyiiodjwnnat.supabase.co";
+const SUPABASE_KEY = "sb_publishable_kqB7zflYmgzyNgle0tvfWw_xEeZ55QZ";
+const WEB_HOST = /(^|\.)(vercel\.app|github\.io|netlify\.app)$/.test(location.hostname) ||
+  location.hostname === "localhost" || location.hostname === "127.0.0.1";
+const ONLINE = /^https?:$/.test(location.protocol) && WEB_HOST;
+
+let sb = null, session = null;
+const COMMUNITY = {
+  ready:false, error:false,
+  likeCount:{},   // title_id -> 좋아요 수
+  likeMine:{},    // title_id -> 내 좋아요 row id
+  comments:[],    // 최신 400개
+  commTotal:0,
+  users:0
+};
+const curUser = () => (session && session.user) || null;
+const ONLINE_DB = () => !!(ONLINE && sb);
+
+function displayName(u){
+  if(!u) return t("me");
+  const m = u.user_metadata || {};
+  return String(m.full_name || m.name || m.nickname || (u.email||"").split("@")[0] || t("me")).trim().slice(0,16);
+}
+function displayAvatar(u){
+  const m = (u && u.user_metadata) || {};
+  const url = m.avatar_url || m.picture || "";
+  return /^https:\/\//.test(url) ? url.replace(/=s\d+.*$/, "=s96") : "";
+}
+let toastTimer = null;
+function toast(msg, ms){
+  let el = $("#npToast");
+  if(!el){ el = document.createElement("div"); el.id = "npToast"; el.className = "toast"; el.setAttribute("role","status"); document.body.appendChild(el); }
+  el.textContent = msg;
+  el.dataset.on = "1";
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>{ el.dataset.on = "0"; }, ms || 2800);
+}
+function pulseLogin(){
+  const b = $("#loginBtn");
+  if(!b) return;
+  b.animate([{transform:"scale(1)"},{transform:"scale(1.08)"},{transform:"scale(1)"}], {duration:520, iterations:2});
+}
+function loadScript(src){
+  return new Promise((res, rej)=>{
+    const s = document.createElement("script");
+    s.src = src; s.async = true;
+    s.onload = ()=>res(); s.onerror = ()=>rej(new Error("load " + src));
+    document.head.appendChild(s);
+  });
+}
+function debounce(fn, ms){
+  let id = null;
+  return function(){ const a = arguments; clearTimeout(id); id = setTimeout(()=>fn.apply(null, a), ms); };
+}
+
+async function initCommunity(){
+  if(!ONLINE) return;
+  try{
+    await loadScript("https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js");
+    if(!window.supabase || !window.supabase.createClient) throw new Error("sdk missing");
+    sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY, {
+      auth:{ persistSession:true, autoRefreshToken:true, detectSessionInUrl:true, flowType:"pkce" }
+    });
+  }catch(e){ sb = null; return; }
+  try{
+    const r = await sb.auth.getSession();
+    session = (r && r.data && r.data.session) || null;
+  }catch(e){ session = null; }
+  renderAuth();
+  await loadCommunity();
+  subscribeCommunity();
+  sb.auth.onAuthStateChange(async (ev, s)=>{
+    const before = curUser() ? curUser().id : null;
+    session = s || null;
+    renderAuth();
+    if(ev === "SIGNED_IN" && curUser() && before !== curUser().id) await migrateLocal(curUser().id);
+    if(ev === "SIGNED_IN" || ev === "SIGNED_OUT" || ev === "USER_UPDATED" || ev === "TOKEN_REFRESHED"){
+      await loadCommunity();
+      if(activityOpen()) renderActivity();
+    }
+  });
+  cleanAuthUrl();
+}
+
+async function loadCommunity(){
+  if(!ONLINE_DB()) return;
+  try{
+    const [likes, comms, total] = await Promise.all([
+      sb.from("title_likes").select("id,title_id,user_id").limit(20000),
+      sb.from("title_comments").select("id,title_id,user_id,author_name,body,created_at").order("created_at",{ascending:false}).limit(400),
+      sb.from("title_comments").select("id",{count:"exact",head:true})
+    ]);
+    if(likes.error) throw likes.error;
+    if(comms.error) throw comms.error;
+    const u = curUser();
+    const counts = {}, mine = {};
+    (likes.data || []).forEach(r=>{
+      counts[r.title_id] = (counts[r.title_id] || 0) + 1;
+      if(u && r.user_id === u.id) mine[r.title_id] = r.id;
+    });
+    COMMUNITY.likeCount = counts;
+    COMMUNITY.likeMine = mine;
+    COMMUNITY.comments = (comms.data || []).map(c=>({
+      id:c.id, title_id:c.title_id, user_id:c.user_id,
+      author_name:c.author_name, body:c.body, ts:new Date(c.created_at).getTime()
+    }));
+    COMMUNITY.commTotal = (total && typeof total.count === "number") ? total.count : COMMUNITY.comments.length;
+    COMMUNITY.users = new Set((likes.data || []).map(r=>r.user_id)).size;
+    COMMUNITY.ready = true; COMMUNITY.error = false;
+  }catch(e){ COMMUNITY.error = true; }
+  renderChrome(); renderGrid(); refreshSheetCommunity();
+  if(activityOpen()) renderActivity();
+}
+
+let sbChannel = null;
+function subscribeCommunity(){
+  if(!ONLINE_DB()) return;
+  try{
+    const refresh = debounce(()=>{ loadCommunity(); }, 600);
+    sbChannel = sb.channel("np-community")
+      .on("postgres_changes", {event:"*", schema:"public", table:"title_likes"}, refresh)
+      .on("postgres_changes", {event:"*", schema:"public", table:"title_comments"}, refresh)
+      .subscribe();
+  }catch(e){}
+}
+document.addEventListener("visibilitychange", ()=>{
+  if(!document.hidden && ONLINE_DB() && COMMUNITY.ready) loadCommunity();
+});
+
+/* 로그인 전 이 브라우저에 쌓인 로컬 기록(좋아요·관람평)을 계정으로 옮김 */
+async function migrateLocal(uid){
+  if(!ONLINE_DB() || !uid) return;
+  const votes = [], comms = [];
+  TITLES.forEach(it=>{
+    if(LS.get("np_vote_"+it.id, "0") === "1") votes.push({title_id:it.id, user_id:uid});
+    const arr = LS.getJSON("np_comments_"+it.id, []);
+    if(Array.isArray(arr)) arr.forEach(c=>{
+      if(c && c.text) comms.push({title_id:it.id, user_id:uid, author_name:String(c.name || displayName(curUser())).slice(0,16), body:String(c.text).slice(0,200)});
+    });
+  });
+  if(!votes.length && !comms.length) return;
+  try{
+    if(votes.length) await sb.from("title_likes").upsert(votes, {onConflict:"title_id,user_id", ignoreDuplicates:true});
+    if(comms.length) await sb.from("title_comments").insert(comms);
+    TITLES.forEach(it=>{ LS.set("np_vote_"+it.id, "0"); try{ localStorage.removeItem("np_comments_"+it.id); }catch(e){} });
+  }catch(e){}
+}
+
+function cleanAuthUrl(){
+  const q = location.search + location.hash;
+  if(!/[?&#](code|access_token|error_description|error_code)=/.test(q)) return;
+  try{ history.replaceState(null, "", location.pathname); }catch(e){}
+}
+
+async function signIn(){
+  if(!ONLINE_DB()){ toast(t("openWeb")); return; }
+  try{
+    const r = await sb.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: location.origin + location.pathname }
+    });
+    if(r && r.error) toast(t("failMsg"));
+  }catch(e){ toast(t("failMsg")); }
+}
+
+async function signOut(){
+  if(!ONLINE_DB()) return;
+  try{
+    await sb.auth.signOut();
+    session = null;
+    COMMUNITY.likeMine = {};
+    renderAuth();
+    await loadCommunity();
+    closeActivity();
+    toast(t("logout"));
+  }catch(e){ toast(t("failMsg")); }
+}
+
+function renderAuth(){
+  const b = $("#loginBtn"), p = $("#profileBtn");
+  if(!b || !p) return;
+  const u = curUser();
+  $("#loginLblLong").textContent = t("login");
+  $("#loginLblShort").textContent = t("loginShort");
+  b.hidden = !!u;
+  p.hidden = !u;
+  if(u){
+    const nm = displayName(u);
+    $("#profName").textContent = nm;
+    const av = $("#profAv"), url = displayAvatar(u);
+    av.innerHTML = url ? `<img src="${escapeHtml(url)}" alt="" referrerpolicy="no-referrer">` : escapeHtml(nm.slice(0,1));
+    p.setAttribute("aria-label", t("myActivity") + " — " + nm);
+  }
+}
+
+/* ───────────── 좋아요 ───────────── */
+function likeCount(id){
+  if(!ONLINE_DB()) return 0;
+  return COMMUNITY.likeCount[id] || 0;
+}
+function cntSpan(id){
+  const n = likeCount(id);
+  return `<span class="cnt${n ? "" : " zero"}">${nf(n)}</span>`;
+}
+function likeInner(id){
+  const on = voted(id);
+  return `<span class="hrt">${on ? "♥" : "♡"}</span><span>${on ? t("voted") : t("vote")}</span>${cntSpan(id)}`;
+}
+function bigInner(id){
+  const on = voted(id);
+  const n = likeCount(id);
+  return `<span class="hrt">${on ? "♥" : "♡"}</span> ${on ? t("voted") : t("vote")}${n ? `<b>${nf(n)}</b>` : ""}`;
+}
+function cntLineHTML(id){
+  const y = ytOf({id:id});
+  const n = likeCount(id);
+  const pe = t("peopleExpect");
+  return `<span><b>${nf(n)}</b> ${t("usersLikes")}</span><span class="sep">·</span>
+    <span><b>${y.likes == null ? "–" : nf(y.likes)}</b> ${t("ytLikes")}</span>`;
+}
+function paintVotes(id){
+  const on = voted(id);
+  $$('[data-vote="'+id+'"]').forEach(b=>{
+    b.setAttribute("aria-pressed", String(on));
+    b.innerHTML = likeInner(id);
+  });
+  const big = $('[data-bigvote="'+id+'"]');
+  if(big){ big.setAttribute("aria-pressed", String(on)); big.innerHTML = bigInner(id); }
+  const line = $("#cntline-"+id);
+  if(line) line.innerHTML = cntLineHTML(id);
+}
+
+function toggleLocalVote(id){
+  const key = "np_vote_"+id;
+  LS.set(key, LS.get(key,"0") === "1" ? "0" : "1");
+  paintVotes(id);
+}
+
+async function toggleVote(id){
+  const u = curUser();
+  if(!ONLINE_DB() || !u){
+    if(ONLINE) { toast(t("plsLoginLike")); pulseLogin(); return; }
+    toggleLocalVote(id); return;
+  }
+  const on = !!COMMUNITY.likeMine[id];
+  const prevCount = COMMUNITY.likeCount[id] || 0;
+  if(on){ delete COMMUNITY.likeMine[id]; COMMUNITY.likeCount[id] = Math.max(0, prevCount - 1); }
+  else  { COMMUNITY.likeMine[id] = "pending"; COMMUNITY.likeCount[id] = prevCount + 1; }
+  paintVotes(id); renderChrome();
+  let error = null;
+  if(on){
+    const r = await sb.from("title_likes").delete().eq("title_id", id).eq("user_id", u.id);
+    error = r.error;
+  }else{
+    const r = await sb.from("title_likes").insert({title_id:id, user_id:u.id}).select("id").maybeSingle();
+    error = r.error;
+    if(r.data && r.data.id) COMMUNITY.likeMine[id] = r.data.id;
+  }
+  if(error){
+    if(on){ COMMUNITY.likeMine[id] = "pending"; COMMUNITY.likeCount[id] = prevCount; }
+    else  { delete COMMUNITY.likeMine[id]; COMMUNITY.likeCount[id] = prevCount; }
+    paintVotes(id); renderChrome();
+    toast(t("failMsg"));
+    return;
+  }
+  paintVotes(id); renderChrome();
+  if(activityOpen()) renderActivity();
+  toast(on ? t("voteOff") : t("voteOn"));
+}
+
+/* ───────────── 관람평 ───────────── */
+function commentsFor(id){
+  return COMMUNITY.comments.filter(c=>c.title_id === id);
+}
+function commentBoxHTML(item){
+  if(!ONLINE){
+    return `<form class="rev" id="revForm">
+        <div class="fieldrow"><input type="text" id="revName" maxlength="16" placeholder="${t("namePh")}" autocomplete="nickname"></div>
+        <textarea id="revText" maxlength="200" placeholder="${t("revPh")}" required></textarea>
+        <button class="send" type="submit">${t("send")}</button>
+      </form>`;
+  }
+  const u = curUser();
+  if(!u){
+    return `<div class="logincta"><p>${t("plsLoginComment")}</p>
+      <button class="gbtn" type="button" data-login><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.7 1.22 9.2 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>${t("loginShort")}</button></div>`;
+  }
+  return `<form class="rev" id="revForm">
+      <p class="cntline" style="margin:0">${escapeHtml(displayName(u))} ${t("sendAs")}</p>
+      <textarea id="revText" maxlength="200" placeholder="${t("revPh")}" required></textarea>
+      <button class="send" type="submit" id="revSend">${t("send")}</button>
+    </form>`;
+}
+
+async function postComment(item){
+  const ta = $("#revText");
+  if(!ta) return;
+  const txt = (ta.value || "").trim();
+  if(!txt) return;
+  const u = curUser();
+  if(!ONLINE){
+    const name = ($("#revName") || {}).value || "";
+    const arr = userComments(item);
+    arr.unshift({name: (name.trim() || t("me")), text: txt, ts: Date.now()});
+    LS.setJSON("np_comments_"+item.id, arr.slice(0,60));
+    ta.value = "";
+    $("#revList").innerHTML = reviewsHTML(item);
+    return;
+  }
+  if(!u){ toast(t("plsLoginComment")); return; }
+  const btn = $("#revSend");
+  if(btn){ btn.disabled = true; btn.textContent = t("saving"); }
+  const r = await sb.from("title_comments").insert({
+    title_id: item.id, user_id: u.id, author_name: displayName(u), body: txt.slice(0,200)
+  });
+  if(btn){ btn.disabled = false; btn.textContent = t("send"); }
+  if(r.error){ toast(t("failMsg")); return; }
+  ta.value = "";
+  await loadCommunity();
+  toast(t("saved"));
+}
+
+async function deleteComment(id){
+  if(!ONLINE_DB() || !curUser()) return;
+  let ok = true;
+  try{ ok = window.confirm(t("delConfirm")); }catch(e){ ok = true; }
+  if(!ok) return;
+  const r = await sb.from("title_comments").delete().eq("id", id);
+  if(r.error){ toast(t("failMsg")); return; }
+  COMMUNITY.comments = COMMUNITY.comments.filter(c=>c.id !== id);
+  COMMUNITY.commTotal = Math.max(0, COMMUNITY.commTotal - 1);
+  toast(t("removed"));
+  refreshSheetCommunity(); renderChrome();
+  if(activityOpen()) renderActivity();
+}
+
+function refreshSheetCommunity(){
+  if(!currentId) return;
+  const item = TITLES.find(x=>x.id === currentId);
+  if(!item) return;
+  const box = $("#revList");
+  if(box) box.innerHTML = reviewsHTML(item);
+  paintVotes(item.id);
+}
+
+/* ───────────── 내 활동 ───────────── */
+function activityOpen(){
+  const s = $("#act");
+  return !!(s && s.dataset.open === "1");
+}
+function openActivity(){
+  if(!curUser()){ signIn(); return; }
+  renderActivity();
+  const s = $("#act");
+  s.dataset.open = "1";
+  s.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  $("#actPanel").scrollTop = 0;
+  $("#actPanel").focus({preventScroll:true});
+}
+function closeActivity(){
+  const s = $("#act");
+  if(!s) return;
+  s.dataset.open = "0";
+  s.setAttribute("aria-hidden", "true");
+  if(!$("#sheet") || $("#sheet").dataset.open !== "1") document.body.style.overflow = "";
+}
+function actItemHTML(item, sub, body){
+  const L = item[lang];
+  return `<div class="actitem" role="button" tabindex="0" data-actopen="${item.id}">
+      <img src="${IMG}${item.poster}-640.jpg" alt="" loading="lazy" decoding="async">
+      <span style="min-width:0">
+        <span class="t" style="display:block">${escapeHtml(L.title)}</span>
+        <span class="m" style="display:block">${sub}</span>
+        ${body ? `<span class="b">${escapeHtml(body)}</span>` : ""}
+      </span>
+      <span class="go">${t("viewTitle")} ›</span>
+    </div>`;
+}
+function renderActivity(){
+  const u = curUser();
+  const box = $("#actBody");
+  if(!u || !box) return;
+  const nm = displayName(u), av = displayAvatar(u);
+  const ttl = $("#actTitle");
+  if(ttl) ttl.textContent = t("myActivity");
+  const mineLikes = TITLES.filter(it=>COMMUNITY.likeMine[it.id]);
+  const mineComms = COMMUNITY.comments.filter(c=>c.user_id === u.id);
+  const likesHTML = mineLikes.length
+    ? `<ul class="actlist">${mineLikes.map(it=>`<li>${actItemHTML(it, L_date(it), "")}</li>`).join("")}</ul>`
+    : `<p class="actempty">${t("noMyLikes")}</p>`;
+  const commsHTML = mineComms.length
+    ? `<ul class="actlist">${mineComms.map(c=>{
+        const it = TITLES.find(x=>x.id === c.title_id);
+        const title = it ? it[lang].title : c.title_id;
+        return `<li style="display:grid;gap:6px">
+          <div class="actitem" role="button" tabindex="0" data-actopen="${c.title_id}" style="grid-template-columns:44px minmax(0,1fr) auto">
+            ${it ? `<img src="${IMG}${it.poster}-640.jpg" alt="" loading="lazy" decoding="async" style="width:44px">` : `<span></span>`}
+            <span style="min-width:0">
+              <span class="t" style="display:block">${escapeHtml(title)}</span>
+              <span class="m" style="display:block">${fmtAsOf(new Date(c.ts).toISOString())}</span>
+              <span class="b">${escapeHtml(c.body)}</span>
+            </span>
+            <span class="go">${t("viewTitle")} ›</span>
+          </div>
+          <button class="ghostbtn" type="button" data-delcomment="${c.id}" style="padding:9px;font-size:11.5px">${t("del")}</button>
+        </li>`;}).join("")}</ul>`
+    : `<p class="actempty">${t("noMyComments")}</p>`;
+  box.innerHTML = `<div class="actwrap">
+      <div class="acthead">
+        <div class="av">${av ? `<img src="${escapeHtml(av)}" alt="" referrerpolicy="no-referrer">` : escapeHtml(nm.slice(0,1))}</div>
+        <div style="min-width:0"><h2>${escapeHtml(nm)}</h2><p class="em">${escapeHtml(u.email || "")}</p></div>
+      </div>
+      <div class="actstat">
+        <span><b>${mineLikes.length}</b><i>${t("stVotes")}</i></span>
+        <span><b>${mineComms.length}</b><i>${t("stComms")}</i></span>
+      </div>
+      <section class="sec" style="margin-top:6px"><h3>${t("myLikesTitle")}</h3>${likesHTML}</section>
+      <section class="sec" style="margin-top:20px"><h3>${t("myCommentsTitle")}</h3>${commsHTML}</section>
+      <div class="actfoot">
+        <button class="ghostbtn" type="button" data-logout>${t("logout")}</button>
+      </div>
+    </div>`;
+}
+function L_date(item){
+  if(!item.dateISO) return lang === "ko" ? "제작 중" : "In production";
+  const d = new Date(item.dateISO + "T00:00:00");
+  return lang === "ko"
+    ? `${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,"0")}.${String(d.getDate()).padStart(2,"0")}`
+    : d.toLocaleDateString("en-US", {year:"numeric", month:"short", day:"numeric"});
+}
+
 /* ─────────────── helpers ─────────────── */
 function statusLine(item){
   if(item.status==="production") return t("production");
@@ -740,7 +1292,11 @@ function userComments(item){
   const arr = LS.getJSON("np_comments_"+item.id,[]);
   return Array.isArray(arr)?arr:[];
 }
-function voted(id){ return LS.get("np_vote_"+id,"0")==="1"; }
+function voted(id){
+  const u = curUser();
+  if(ONLINE_DB() && u) return !!COMMUNITY.likeMine[id];
+  return LS.get("np_vote_"+id,"0")==="1";
+}
 function monthLabel(m){
   return m==="nov"? S[lang].monthNov : m==="dec"? S[lang].monthDec : S[lang].monthSoon;
 }
@@ -773,13 +1329,20 @@ function renderChrome(){
   $("#stGoodLab").textContent = t("stGood");
   const goods = TITLES.reduce((n,x)=>n + (lang==="ko"?x.ko.products.length:x.en.products.length),0);
   $("#stGood").textContent = goods;
+  $("#stVotesLab").textContent = t("stVotes");
+  $("#stCommsLab").textContent = t("stComms");
+  const totalLikes = Object.keys(COMMUNITY.likeCount).reduce((n,k)=> n + (COMMUNITY.likeCount[k] || 0), 0);
+  $("#stVotes").textContent = nf(totalLikes);
+  $("#stComms").textContent = nf(COMMUNITY.commTotal || 0);
+  renderAuth();
   $("#adLabel").textContent = t("ad");
   $("#adSizeTxt").textContent = t("adSize");
   const asof = asofText(YTSTATS.updatedAt);
   $("#ytAsOfLine").textContent = t("ytLine") + (asof ? " · " + asof : "");
   $$(".lang button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.lang===lang)));
   $("#foot").innerHTML = `<p>${t("foot1")}</p><p>${t("foot2")}</p><p>${t("foot3")}</p>
-    <p style="margin-top:10px;opacity:.75">Netflix · Media Center / Tudum · <a href="https://media.netflix.com/ko/" target="_blank" rel="noopener">media.netflix.com</a></p>`;
+    <p style="margin-top:10px;opacity:.75">Netflix · Media Center / Tudum · <a href="https://media.netflix.com/ko/" target="_blank" rel="noopener">media.netflix.com</a></p>
+    <p style="margin-top:6px;opacity:.75"><a href="privacy.html">${lang==="ko"?"개인정보처리방침":"Privacy Policy"}</a></p>`;
 }
 
 function renderFilters(){
@@ -829,7 +1392,7 @@ function cardHTML(item){
     <div class="cfoot">
       ${ytCardHTML(item)}
       <button class="likebtn" type="button" data-vote="${item.id}" aria-pressed="${on}" aria-label="${t("vote")}">
-        <span class="hrt">${on?"♥":"♡"}</span><span>${on?t("voted"):t("vote")}</span>
+        ${likeInner(item.id)}
       </button>
     </div>
   </article>`;
@@ -844,22 +1407,6 @@ function renderGrid(){
     grid.innerHTML = list.map(cardHTML).join("");
     $$("[data-open]",grid).forEach(b=>b.onclick=()=>openSheet(b.dataset.open));
     $$("[data-vote]",grid).forEach(b=>b.onclick=()=>toggleVote(b.dataset.vote));
-  }
-}
-
-/* ─────────────── 나도 기대해요 (개인 북마크 · 집계 숫자 없음) ─────────────── */
-function toggleVote(id){
-  const key = "np_vote_"+id;
-  const on = LS.get(key,"0")==="1" ? false : true;
-  LS.set(key, on ? "1" : "0");
-  $$('[data-vote="'+id+'"]').forEach(b=>{
-    b.setAttribute("aria-pressed", String(on));
-    b.innerHTML = `<span class="hrt">${on?"♥":"♡"}</span><span>${on?t("voted"):t("vote")}</span>`;
-  });
-  const big = $('[data-bigvote="'+id+'"]');
-  if(big){
-    big.setAttribute("aria-pressed", String(on));
-    big.innerHTML = `<span class="hrt">${on?"♥":"♡"}</span> ${on?t("voted"):t("vote")}`;
   }
 }
 
@@ -913,12 +1460,22 @@ function goodsHTML(item){
 }
 
 function reviewsHTML(item){
-  const mine = userComments(item);
-  if(!mine.length) return `<p class="empty">${t("emptyRev")}</p>`;
-  return `<ul class="reviews">${mine.map(c=>`
+  if(!ONLINE){
+    const mine = userComments(item);
+    if(!mine.length) return `<p class="empty">${t("emptyRev")}</p>`;
+    return `<ul class="reviews">${mine.map(c=>`
     <li class="rv">
       <div class="rh"><span class="who">${escapeHtml(c.name||t("me"))}</span><span class="tm">${timeAgo(c.ts)}</span></div>
       <p>${escapeHtml(c.text)}</p>
+    </li>`).join("")}</ul>`;
+  }
+  const list = commentsFor(item.id);
+  if(!list.length) return `<p class="empty">${t("emptyRev")}</p>`;
+  const u = curUser();
+  return `<ul class="reviews">${list.slice(0,60).map(c=>`
+    <li class="rv">
+      <div class="rh"><span class="who">${escapeHtml(c.author_name||t("me"))}</span>${u && c.user_id===u.id ? `<button class="del" type="button" data-delcomment="${c.id}">${t("del")}</button>` : ""}<span class="tm">${timeAgo(c.ts)}</span></div>
+      <p>${escapeHtml(c.body)}</p>
     </li>`).join("")}</ul>`;
 }
 
@@ -995,18 +1552,9 @@ function openSheet(id){
 
       <section class="sec">
         <h3>${t("commTitle")}</h3>
-        <button class="likebig" type="button" data-bigvote="${item.id}" aria-pressed="${on}">
-          <span class="hrt">${on?"♥":"♡"}</span> ${on?t("voted"):t("vote")}
-        </button>
-
-        <form class="rev" id="revForm">
-          <div class="fieldrow">
-            <input type="text" id="revName" maxlength="16" placeholder="${t("namePh")}" autocomplete="nickname">
-          </div>
-          <textarea id="revText" maxlength="200" placeholder="${t("revPh")}" required></textarea>
-          <button class="send" type="submit">${t("send")}</button>
-        </form>
-
+        <button class="likebig" type="button" data-bigvote="${item.id}" aria-pressed="${on}">${bigInner(item.id)}</button>
+        <p class="cntline" id="cntline-${item.id}">${cntLineHTML(item.id)}</p>
+        ${commentBoxHTML(item)}
         <div id="revList">${reviewsHTML(item)}</div>
       </section>
     </div>`;
@@ -1015,17 +1563,11 @@ function openSheet(id){
   if(big) big.onclick = ()=>toggleVote(item.id);
 
   const form = $("#revForm");
-  form.onsubmit = (e)=>{
-    e.preventDefault();
-    const txt = $("#revText").value.trim();
-    if(!txt) return;
-    const name = $("#revName").value.trim();
-    const arr = userComments(item);
-    arr.unshift({name:name||t("me"), text:txt, ts:Date.now()});
-    LS.setJSON("np_comments_"+item.id, arr.slice(0,60));
-    $("#revText").value = "";
-    $("#revList").innerHTML = reviewsHTML(item);
-  };
+  if(form) form.onsubmit = (e)=>{ e.preventDefault(); postComment(item); };
+  const loginCta = $("[data-login]", $("#sheetBody"));
+  if(loginCta) loginCta.onclick = ()=> signIn();
+  const delBtns = $$("[data-delcomment]", $("#revList"));
+  delBtns.forEach(b=>{ b.onclick = (e)=>{ e.preventDefault(); deleteComment(b.dataset.delcomment); }; });
 
   const pl = $(".player");
   if(pl) pl.onclick = ()=>{
@@ -1058,13 +1600,33 @@ $$(".lang button").forEach(b=>{
     document.documentElement.lang = lang;
     renderChrome(); renderFilters(); renderGrid();
     if(currentId) openSheet(currentId);
+    if(activityOpen()) renderActivity();
   };
 });
 $("#sheet").addEventListener("click", e=>{
   if(e.target.dataset.close) closeSheet();
 });
+$("#loginBtn").onclick = ()=> signIn();
+$("#profileBtn").onclick = ()=> openActivity();
+$("#act").addEventListener("click", e=>{
+  if(e.target.dataset.closeAct) closeActivity();
+});
+$("#actBody").addEventListener("click", e=>{
+  const del = e.target.closest("[data-delcomment]");
+  if(del){ e.preventDefault(); e.stopPropagation(); deleteComment(del.dataset.delcomment); return; }
+  if(e.target.closest("[data-logout]")){ signOut(); return; }
+  const go = e.target.closest("[data-actopen]");
+  if(go){ closeActivity(); openSheet(go.dataset.actopen); }
+});
+$("#actBody").addEventListener("keydown", e=>{
+  if(e.key !== "Enter" && e.key !== " ") return;
+  const go = e.target.closest("[data-actopen]");
+  if(go){ e.preventDefault(); closeActivity(); openSheet(go.dataset.actopen); }
+});
 document.addEventListener("keydown", e=>{
-  if(e.key==="Escape" && $("#sheet").dataset.open==="1") closeSheet();
+  if(e.key !== "Escape") return;
+  if(activityOpen()){ closeActivity(); return; }
+  if($("#sheet").dataset.open==="1") closeSheet();
 });
 
 /* ─────────────── boot ─────────────── */
@@ -1072,6 +1634,7 @@ renderChrome();
 renderFilters();
 renderGrid();
 loadLiveStats();
+initCommunity();
 </script>
 </body>
 </html>

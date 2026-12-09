@@ -67,6 +67,23 @@ python3 -m http.server 8000
 - **상품 링크**: `store:"coupang"`이면 `q`(검색어)로 쿠팡 검색 링크, `store:"amazon"`이면 `url`을 그대로 씁니다. 제휴 링크에는 `rel="sponsored"`가 붙어 있습니다.
 - **예고편 임베드**: 실제 웹사이트(github.io 등)에서 열면 예고편이 페이지 안에서 재생됩니다. 미니앱에서는 외부 영상이 차단되어 유튜브 링크로 넘어갑니다.
 
+## 구글 로그인 · 좋아요 · 관람평 (Supabase)
+
+웹(Vercel·GitHub Pages·localhost)에서만 켜지고, 미니앱(오프라인)에서는 예전처럼 `localStorage`만 씁니다.
+(`index.html`의 `ONLINE` 검사가 호스트를 보고 갈라집니다. 코드는 한 파일 그대로입니다.)
+
+- **Supabase 프로젝트**: `netflix-pick` (`einouywkjyiiodjwnnat`, Northeast Asia (Seoul) · 무료 티어)
+  - URL `https://einouywkjyiiodjwnnat.supabase.co`, 브라우저 공개 키는 `index.html`의 `SUPABASE_KEY`(publishable key)
+- **테이블**: `supabase/schema.sql`이 `title_likes`·`title_comments`, 인덱스, RLS 정책, Data API 권한, Realtime 발행까지 만듭니다(재실행 가능).
+  - `title_likes(id uuid, title_id text, user_id uuid, created_at)` · UNIQUE(`title_id`,`user_id`)
+  - `title_comments(id uuid, title_id text, user_id uuid, author_name text, body text ≤200자, created_at)`
+  - RLS: SELECT는 누구나, INSERT/DELETE는 `auth.uid() = user_id`인 본인만
+- **로그인**: Supabase Auth → Google provider (Google Cloud 프로젝트 `picklist-web`, OAuth 클라이언트 `174435632325-…`).
+  Site URL `https://netflix-pick.vercel.app`, Redirect URLs에 Vercel·GitHub Pages·localhost 허용.
+- **화면**: 헤더 ‘Google 로그인’ → 로그인하면 프로필 칩(내 활동). 카드·상세의 ‘나도 기대해요’는 유저 좋아요 수로, 상세에는 `유저 좋아요 N · 유튜브 좋아요 M`을 나란히 표시.
+- **내 활동**: 내가 기대한 작품 목록·내가 쓴 관람평(삭제 가능)을 모달에서 보고, 누르면 해당 작품 상세로 이동.
+- **개인정보**: `privacy.html` (Google OAuth 동의 화면의 개인정보처리방침 URL).
+
 ## 배포
 
 두 곳에 동시에 올라가 있고, 둘 다 `main` 브랜치를 그대로 서빙합니다.

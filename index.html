@@ -231,6 +231,8 @@
   .price.dim{color:var(--muted)}
   .golink{align-self:center;text-decoration:none;color:#111;background:var(--text);border-radius:10px;
     padding:10px 12px;font-weight:800;font-size:12px;white-space:nowrap;transition:.2s}
+  .golink.cp{background:#8fd0ff}
+  .golink.amz{background:#ffb27a}
   .golink:hover{background:var(--gold)}
   .affnote{font-size:10.5px;color:var(--muted2);margin-top:10px;line-height:1.6}
 
@@ -538,7 +540,7 @@ const S = {
     goodsTitle:"이 작품과 어울리는 것",
     goodsNote:"작품 분위기에 맞춰 고른 실제 판매 상품입니다. 쿠팡·아마존 링키는 제휴(어필리에이트) 링크로, 구매 시 일정 수수료가 발생할 수 있습니다. 가격은 2026-12-09 확인 시점 기준이며 변동될 수 있습니다.",
     store:"판매처", coupang:"쿠팡", amazon:"Amazon",
-    checkPrice:"가격 확인", go:"보러 가기",
+    checkPrice:"가격 확인", go:"보러 가기", goCp:"쿠팡 보기", goAmz:"Amazon 보기",
     commTitle:"한줄 관람평",
     namePh:"닉네임 (선택)", revPh:"한줄 관람평을 남겨 주세요. (최대 200자)",
     send:"등록", me:"나",
@@ -609,7 +611,7 @@ const S = {
     goodsTitle:"Pair it with",
     goodsNote:"Real products chosen to match each title. Coupang and Amazon links are affiliate links, so a small commission may be earned. Prices verified on Dec 9, 2026 and subject to change.",
     store:"Store", coupang:"Coupang", amazon:"Amazon",
-    checkPrice:"Check price", go:"Shop",
+    checkPrice:"Check price", go:"Shop", goCp:"Shop on Coupang", goAmz:"Shop on Amazon",
     commTitle:"One-line reviews",
     namePh:"Nickname (optional)", revPh:"Leave a one-line review (max 200 characters)",
     send:"Post", me:"You",
@@ -677,7 +679,8 @@ const TITLES = [
     ],
     products:[
       {name:"오마이팝 팝콘 종합 SET (카라멜·코코아·치즈·바베큐·어니언·에그), 70g×6", price:"25,200원", why:"여섯 가지 맛을 나눠 먹기 좋은 구성. 액션 시퀀스 사이사이 손이 가는 무비나이트 기본템.", store:"coupang", q:"오마이팝 팝콘 종합 세트"},
-      {name:"액트투 전자레인지용 팝콘 버터맛, 78g×18", price:"15,100원", why:"극장 버터 향을 그대로 살린 대용량. 2시간이 넘는 액션을 앞두고 가장 무난한 선택.", store:"coupang", q:"액트투 전자렌지용 팝콘 버터맛"}
+      {name:"액트투 전자레인지용 팝콘 버터맛, 78g×18", price:"15,100원", why:"극장 버터 향을 그대로 살린 대용량. 2시간이 넘는 액션을 앞두고 가장 무난한 선택.", store:"coupang", q:"액트투 전자렌지용 팝콘 버터맛"},
+      {name:"어반 액센츠 무비 나이트 팝콘 기프트 세트 (커널 3종 + 시즈닝 5종)", price:"$19.95", why:"극장식으로 즐기는 팝콘 선물 세트. 아마존에서 6,700개가 넘는 리뷰가 붙은 베스트셀러라 2시간 액션을 앞두고 가장 무난한 선택.", store:"amazon", url:"https://www.amazon.com/dp/B07JN5467R?tag=oscartechnews-20"}
     ]
   },
   en:{
@@ -692,7 +695,8 @@ const TITLES = [
       "A Christmas Day release that plays well with family or a date, and the plot is simple enough to follow without subtitles."
     ],
     products:[
-      {name:"Urban Accents Movie Night Popcorn Gift Set — 3 kernel varieties + 5 seasonings", price:"$19.95", why:"Mix-and-match theatre-style popcorn for a two-hour action night; the box also works as a host gift.", store:"amazon", url:"https://www.amazon.com/dp/B07JN5467R?tag=oscartechnews-20"}
+      {name:"Urban Accents Movie Night Popcorn Gift Set — 3 kernel varieties + 5 seasonings", price:"$19.95", why:"Mix-and-match theatre-style popcorn for a two-hour action night; the box also works as a host gift.", store:"amazon", url:"https://www.amazon.com/dp/B07JN5467R?tag=oscartechnews-20"},
+      {name:"Actto microwave popcorn, butter flavour, 78g × 18", price:"₩15,100", why:"The big-bag Korean option for a two-hour action night — theatre butter at a convenience-store price.", store:"coupang", q:"액트투 전자렌지용 팝콘 버터맛"}
     ]
   },
   trailer:{ko:"크로스 2 | 티저 예고편 | 넷플릭스", en:"Mission: Cross 2 | Official Teaser | Netflix", url:"https://www.youtube.com/watch?v=bAygxXqKlLk"},
@@ -712,7 +716,8 @@ const TITLES = [
     ],
     products:[
       {name:"오디오테크니카 AT-LP60X 자동 벨트 드라이브 턴테이블", price:"189,980원", why:"드라마 속 음반 산업의 질감을 집으로 가져오는 입문기. 완전 자동이라 LP가 처음이어도 부담이 적다.", store:"coupang", q:"오디오테크니카 AT-LP60X"},
-      {name:"브리츠 레트로 블루투스 턴테이블 BZ-TP1000 (브라운)", price:"82,680원", why:"우드 톤 인테리어까지 겸하는 보급형. 1970년대 분위기를 방에 두고 싶다면 이쪽이 가성비.", store:"coupang", q:"브리츠 레트로 블루투스 턴테이블 BZ-TP1000"}
+      {name:"브리츠 레트로 블루투스 턴테이블 BZ-TP1000 (브라운)", price:"82,680원", why:"우드 톤 인테리어까지 겸하는 보급형. 1970년대 분위기를 방에 두고 싶다면 이쪽이 가성비.", store:"coupang", q:"브리츠 레트로 블루투스 턴테이블 BZ-TP1000"},
+      {name:"오디오테크니카 AT-LP60X-BK 완전자동 벨트드라이브 턴테이블 (블랙)", price:"$179", why:"포노 앰프가 내장돼 스피커만 있으면 바로 LP를 돌릴 수 있는 입문기. 미국 아마존에서도 같은 모델이 가장 많이 팔린다.", store:"amazon", url:"https://www.amazon.com/dp/B07N3XJ66N?tag=oscartechnews-20"}
     ]
   },
   en:{
@@ -727,7 +732,8 @@ const TITLES = [
       "Pairing Song Hye-kyo with Gong Yoo as business partners rather than a romance is the freshest choice. Also a painless way to learn the 1970s–80s Korean pop landscape."
     ],
     products:[
-      {name:"Audio-Technica AT-LP60X-BK Fully Automatic Belt-Drive Turntable", price:null, why:"A beginner-friendly way to bring the show's record-industry texture home; fully automatic, built-in phono preamp.", store:"amazon", url:"https://www.amazon.com/dp/B07N3XJ66N?tag=oscartechnews-20"}
+      {name:"Audio-Technica AT-LP60X-BK Fully Automatic Belt-Drive Turntable", price:null, why:"A beginner-friendly way to bring the show's record-industry texture home; fully automatic, built-in phono preamp.", store:"amazon", url:"https://www.amazon.com/dp/B07N3XJ66N?tag=oscartechnews-20"},
+      {name:"Audio-Technica AT-LP60X turntable (Coupang, Korea)", price:"₩189,980", why:"The same entry-level deck as the Amazon pick, with Korean delivery and a local warranty.", store:"coupang", q:"오디오테크니카 AT-LP60X"}
     ]
   },
   trailer:{ko:"천천히 강렬하게 | 공식 예고편 | 넷플릭스", en:"Tantara | Official Trailer | Netflix Korea", url:"https://www.youtube.com/watch?v=S-RAaQZHpws"},
@@ -747,7 +753,8 @@ const TITLES = [
     ],
     products:[
       {name:"홍학의 자리 — 정해연 장편소설", price:"14,400원", why:"한국형 하드보일드의 정석. 드라마가 끝난 뒤 같은 온도로 이어 읽기 좋은 소설.", store:"coupang", q:"홍학의 자리"},
-      {name:"가면산장 살인사건 — 히가시노 게이고", price:"15,120원", why:"일본 배경 미스터리를 더 원할 때. 두 형사의 공조가 궁금했다면 이쪽으로 자연스럽게 이어진다.", store:"coupang", q:"가면산장 살인사건"}
+      {name:"가면산장 살인사건 — 히가시노 게이고", price:"15,120원", why:"일본 배경 미스터리를 더 원할 때. 두 형사의 공조가 궁금했다면 이쪽으로 자연스럽게 이어진다.", store:"coupang", q:"가면산장 살인사건"},
+      {name:"용의자 X의 헌신 — 히가시노 게이고 (영문판, Minotaur Books)", price:null, why:"일본 미스터리의 정석을 영어로 읽는 판본. 두 형사의 공조가 궁금했다면 원작 계보로 이어가기 좋다.", store:"amazon", url:"https://www.amazon.com/dp/1250002699?tag=oscartechnews-20"}
     ]
   },
   en:{
@@ -762,7 +769,8 @@ const TITLES = [
       "The locations run from Hong Kong's Kowloon Walled City to Central Asian snow, which rewards a binge rather than one episode a night. Already streaming, so you can start tonight."
     ],
     products:[
-      {name:"The Devotion of Suspect X — Keigo Higashino (Detective Galileo #1)", price:"$10.48", why:"The cross-border detective novel that pairs naturally with a hardboiled two-hander.", store:"amazon", url:"https://www.amazon.com/dp/1250002699?tag=oscartechnews-20"}
+      {name:"The Devotion of Suspect X — Keigo Higashino (Detective Galileo #1)", price:"$10.48", why:"The cross-border detective novel that pairs naturally with a hardboiled two-hander.", store:"amazon", url:"https://www.amazon.com/dp/1250002699?tag=oscartechnews-20"},
+      {name:"홍학의 자리 (The Seat of the Flamingo) — Jeong Hae-yeon, Korean novel", price:"₩14,400", why:"Korean hardboiled at its best — the same temperature as the show, in the original language.", store:"coupang", q:"홍학의 자리"}
     ]
   },
   trailer:{ko:"푸른길 | 공식 예고편 | 넷플릭스", en:"The Blue Road | Official Trailer | Netflix Korea", url:"https://www.youtube.com/watch?v=KR4FSCGPtLM"},
@@ -782,7 +790,8 @@ const TITLES = [
     ],
     products:[
       {name:"수담한과 고급지함1호 예담 2단 한과 선물세트 1kg", price:"21,900원", why:"사극 밤에 어울리는 전통 과자. 두 겹 지함이라 ‘혼례’ 분위기의 상차림으로도 쓸 만하다.", store:"coupang", q:"수담한과 고급지함1호"},
-      {name:"창평한과 선물세트 매화 524g", price:"45,000원", why:"명인 한과의 대표 구성. 사극을 보며 차 한 잔과 곁들이기 좋은 정갈한 세트.", store:"coupang", q:"창평한과 선물세트 매화"}
+      {name:"창평한과 선물세트 매화 524g", price:"45,000원", why:"명인 한과의 대표 구성. 사극을 보며 차 한 잔과 곁들이기 좋은 정갈한 세트.", store:"coupang", q:"창평한과 선물세트 매화"},
+      {name:"붉은 궁전 — 준 허 (조선 궁궐 미스터리, 영문판, Square Fish)", price:null, why:"조선 궁궐을 배경으로 한 에드거상 수상 추리소설. 사극의 의상과 궁정 암투를 그대로 이어 읽을 수 있다.", store:"amazon", url:"https://www.amazon.com/dp/1250800641?tag=oscartechnews-20"}
     ]
   },
   en:{
@@ -797,7 +806,8 @@ const TITLES = [
       "No release date yet; this is a greenlit production. The casting alone put it on every 2027 watchlist."
     ],
     products:[
-      {name:"The Red Palace — June Hur (Joseon-era palace mystery)", price:null, why:"A palace-set page-turner for the wait: same Joseon walls, same court intrigue, with a mystery engine.", store:"amazon", url:"https://www.amazon.com/dp/1250800641?tag=oscartechnews-20"}
+      {name:"The Red Palace — June Hur (Joseon-era palace mystery)", price:null, why:"A palace-set page-turner for the wait: same Joseon walls, same court intrigue, with a mystery engine.", store:"amazon", url:"https://www.amazon.com/dp/1250800641?tag=oscartechnews-20"},
+      {name:"Sudam Hangwa premium gift set (traditional Korean sweets), 1kg", price:"₩21,900", why:"Courtly sweets in a two-tier box — the snack to put out for a sageuk night.", store:"coupang", q:"수담한과 고급지함1호"}
     ]
   },
   trailer:null,
@@ -816,7 +826,8 @@ const TITLES = [
       "12월 9일 국내 IMAX 개봉 후 23일 넷플릭스. 큰 화면으로 먼저 봤다면 스트리밍에서는 의상과 미술을 다시 보는 재관람이 어울린다."
     ],
     products:[
-      {name:"레이밴 RB3025-L2823/58 보잉 에비에이터 (G-15 렌즈)", price:"192,000원", why:"1977년 할리우드의 클리프 부스가 쓰고 다녔을 법한 클래식 파일럿. 영화의 시대를 그대로 걸치는 아이템.", store:"coupang", q:"레이밴 RB3025 L2823"}
+      {name:"레이밴 RB3025-L2823/58 보잉 에비에이터 (G-15 렌즈)", price:"192,000원", why:"1977년 할리우드의 클리프 부스가 쓰고 다녔을 법한 클래식 파일럿. 영화의 시대를 그대로 걸치는 아이템.", store:"coupang", q:"레이밴 RB3025 L2823"},
+      {name:"할리우드에서의 옛날 옛적에 — 쿠엔틴 타란티노 (영문판 소설, Harper Perennial)", price:null, why:"클리프 부스를 만든 감독이 직접 쓴 소설판. 영화에서 잘려 나간 1969년 할리우드가 페이지에 남아 있다.", store:"amazon", url:"https://www.amazon.com/dp/0063112523?tag=oscartechnews-20"}
     ]
   },
   en:{
@@ -831,7 +842,8 @@ const TITLES = [
       "In Korean IMAX from Dec 9, on Netflix Dec 23 — a good excuse to rewatch for costume and production design on the second pass."
     ],
     products:[
-      {name:"Once Upon a Time in Hollywood: A Novel — Quentin Tarantino (mass market paperback)", price:null, why:"Tarantino's own novelisation of the film that introduced Cliff Booth — the closest thing to a director's cut in print.", store:"amazon", url:"https://www.amazon.com/dp/0063112523?tag=oscartechnews-20"}
+      {name:"Once Upon a Time in Hollywood: A Novel — Quentin Tarantino (mass market paperback)", price:null, why:"Tarantino's own novelisation of the film that introduced Cliff Booth — the closest thing to a director's cut in print.", store:"amazon", url:"https://www.amazon.com/dp/0063112523?tag=oscartechnews-20"},
+      {name:"Ray-Ban RB3025 Aviator, G-15 lens", price:"₩192,000", why:"The pilot shades Cliff Booth wore through 1977 Hollywood — the film’s era, worn on your face.", store:"coupang", q:"레이밴 RB3025 L2823"}
     ]
   },
   trailer:{ko:"공식 예고편 (Netflix)", en:"Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=RjEZaUBbUvU"},
@@ -850,7 +862,8 @@ const TITLES = [
       "국내에서는 12월 2일 일부 극장에서 먼저 개봉했고 18일 넷플릭스 공개. 70mm 상영 소식까지 있었던 작품이라 화면비와 질감을 확인하며 보는 재미가 있다."
     ],
     products:[
-      {name:"몰타의 매 — 대실 해밋 (열린책들)", price:"11,520원", why:"버드 감독이 직접 “몰타의 매 × 벅 로저스”라고 소개한 영화의 원형. 하드보일드 누아르의 출발점.", store:"coupang", q:"몰타의 매"}
+      {name:"몰타의 매 — 대실 해밋 (열린책들)", price:"11,520원", why:"버드 감독이 직접 “몰타의 매 × 벅 로저스”라고 소개한 영화의 원형. 하드보일드 누아르의 출발점.", store:"coupang", q:"몰타의 매"},
+      {name:"몰타의 매 — 대실 해밋 (Dover Thrift 영문판)", price:"$9.00", why:"버드 감독이 직접 “몰타의 매 × 벅 로저스”라고 소개한 영화의 원형. 192쪽짜리 짧고 단단한 누아르.", store:"amazon", url:"https://www.amazon.com/dp/048685535X?tag=oscartechnews-20"}
     ]
   },
   en:{
@@ -865,7 +878,8 @@ const TITLES = [
       "It played select theatres (including 70mm) before landing on Netflix, so the aspect ratio and texture are worth watching for."
     ],
     products:[
-      {name:"The Maltese Falcon — Dashiell Hammett (Dover Thrift Editions)", price:"$9.00", why:"Bird's own pitch was “The Maltese Falcon meets Buck Rogers” — this is the short, sharp noir he was pointing at.", store:"amazon", url:"https://www.amazon.com/dp/048685535X?tag=oscartechnews-20"}
+      {name:"The Maltese Falcon — Dashiell Hammett (Dover Thrift Editions)", price:"$9.00", why:"Bird's own pitch was “The Maltese Falcon meets Buck Rogers” — this is the short, sharp noir he was pointing at.", store:"amazon", url:"https://www.amazon.com/dp/048685535X?tag=oscartechnews-20"},
+      {name:"몰타의 매 — Dashiell Hammett (Korean edition, 열린책들)", price:"₩11,520", why:"The Korean edition of the noir Bird pointed at when he pitched this film.", store:"coupang", q:"몰타의 매"}
     ]
   },
   trailer:{ko:"공식 예고편 (Netflix)", en:"Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=VL-xjzQFWsY"},
@@ -885,7 +899,8 @@ const TITLES = [
     ],
     products:[
       {name:"오만과 편견 — 제인 오스틴 (민음사 세계문학전집)", price:"11,700원", why:"드라마가 어디까지 원작을 따랐는지 바로 대조할 수 있는 가장 널리 읽힌 완역본. 398개 리뷰가 붙은 스테디셀러.", store:"coupang", q:"오만과 편견 민음사"},
-      {name:"오만과 편견 — 탄생 250주년 기념 휴 톰슨 일러스트 양장 (민음사)", price:"18,000원", why:"일러스트가 들어간 양장본. 드라마의 의상·소품 색감을 좋아했다면 소장용으로 어울린다.", store:"coupang", q:"오만과 편견 민음사 휴 톰슨 일러스트"}
+      {name:"오만과 편견 — 탄생 250주년 기념 휴 톰슨 일러스트 양장 (민음사)", price:"18,000원", why:"일러스트가 들어간 양장본. 드라마의 의상·소품 색감을 좋아했다면 소장용으로 어울린다.", store:"coupang", q:"오만과 편견 민음사 휴 톰슨 일러스트"},
+      {name:"오만과 편견 — 제인 오스틴 (Penguin Classics 영문판)", price:null, why:"드라마가 어디까지 원작을 따랐는지 바로 대조할 수 있는 영문판. 아마존 베스트셀러 상위권에 계속 올라 있는 판본.", store:"amazon", url:"https://www.amazon.com/dp/0141439513?tag=oscartechnews-20"}
     ]
   },
   en:{
@@ -900,7 +915,8 @@ const TITLES = [
       "The official trailer passed 3.3 million views within a month. All six episodes are already up, so it's a weekend binge; if you know the book, watch for which lines survived."
     ],
     products:[
-      {name:"Pride and Prejudice — Jane Austen (Penguin Classics)", price:null, why:"The edition to keep beside the remote if you want to check what the series kept.", store:"amazon", url:"https://www.amazon.com/dp/0141439513?tag=oscartechnews-20"}
+      {name:"Pride and Prejudice — Jane Austen (Penguin Classics)", price:null, why:"The edition to keep beside the remote if you want to check what the series kept.", store:"amazon", url:"https://www.amazon.com/dp/0141439513?tag=oscartechnews-20"},
+      {name:"Pride and Prejudice — Jane Austen (Minumsa Korean edition)", price:"₩11,700", why:"The translation most Korean readers know — handy for checking what the series kept.", store:"coupang", q:"오만과 편견 민음사"}
     ]
   },
   trailer:{ko:"오만과 편견 | 공식 예고편 | 넷플릭스", en:"Pride and Prejudice | Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=KuRYRhP6kag"},
@@ -920,7 +936,8 @@ const TITLES = [
     ],
     products:[
       {name:"크라임 퍼즐: 문장 속에 숨겨진 범인을 찾는 두뇌 게임 100 (중앙북스)", price:"17,550원", why:"사건을 추리하는 드라마를 본 날 밤에 이어서 하기 좋은 두뇌 게임. 한 문제씩 끊어 풀 수 있다.", store:"coupang", q:"크라임 퍼즐 100"},
-      {name:"씽크토이 미스터리 추측게임", price:"10,070원", why:"카드에 숨은 사건을 질문으로 풀어가는 추리 게임. 2~4명이 함께 보기 좋은 가격대.", store:"coupang", q:"씽크토이 미스터리 추측게임"}
+      {name:"씽크토이 미스터리 추측게임", price:"10,070원", why:"카드에 숨은 사건을 질문으로 풀어가는 추리 게임. 2~4명이 함께 보기 좋은 가격대.", store:"coupang", q:"씽크토이 미스터리 추측게임"},
+      {name:"The Cases That Haunt Us — 존 E. 더글러스·마크 올셰이커 (Pocket Books)", price:null, why:"FBI 프로파일러가 존베네 램지 사건을 포함한 미국의 미제사건 8건을 다시 분석한 책. 다큐가 다루지 못한 ‘왜 아직 못 잡았나’를 채워 준다.", store:"amazon", url:"https://www.amazon.com/dp/0671018302?tag=oscartechnews-20"}
     ]
   },
   en:{
@@ -935,7 +952,8 @@ const TITLES = [
       "Richard LaGravenese (Behind the Candelabra) runs the show and Norwegian director Anne Sewitsky directed four of the eight episodes including the premiere. It is a dramatisation, not a documentary."
     ],
     products:[
-      {name:"The Cases That Haunt Us — John Douglas & Mark Olshaker", price:null, why:"The FBI profiler's account of America's most famous unsolved cases; the natural next read after the series.", store:"amazon", url:"https://www.amazon.com/dp/0671019816?tag=oscartechnews-20"}
+      {name:"The Cases That Haunt Us — John Douglas & Mark Olshaker", price:null, why:"The FBI profiler's account of America's most famous unsolved cases; the natural next read after the series.", store:"amazon", url:"https://www.amazon.com/dp/0671019816?tag=oscartechnews-20"},
+      {name:"Crime Puzzle: 100 brain games (Korean edition)", price:"₩17,550", why:"A case to solve each night after the documentary — one puzzle at a time.", store:"coupang", q:"크라임 퍼즐 100"}
     ]
   },
   trailer:{ko:"존베네 램지 살인 사건 | 공식 예고편 | 넷플릭스", en:"The Murder of JonBenét Ramsey | Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=3cSNBmJxHhg"},
@@ -955,7 +973,8 @@ const TITLES = [
     ],
     products:[
       {name:"코리아보드게임즈 사운드 퀴즈쇼", price:"25,690원", why:"소리만 듣고 정답을 맞히는 퀴즈 게임. 드라마의 ‘퀴즈 쇼’ 분위기를 거실로 가져오기 좋다.", store:"coupang", q:"코리아보드게임즈 사운드 퀴즈쇼"},
-      {name:"코리아보드게임즈 도전 골든벨 OX퀴즈게임", price:"29,210원", why:"정답을 맞히고 살아남는 방식이 드라마와 판박이. 가족·친구와 4~6명이 하기 좋다.", store:"coupang", q:"코리아보드게임즈 도전 골든벨"}
+      {name:"코리아보드게임즈 도전 골든벨 OX퀴즈게임", price:"29,210원", why:"정답을 맞히고 살아남는 방식이 드라마와 판박이. 가족·친구와 4~6명이 하기 좋다.", store:"coupang", q:"코리아보드게임즈 도전 골든벨"},
+      {name:"해즈브로 트리비얼 퍼슈트 클래식 에디션 (2~6인용 퀴즈 보드게임)", price:"$32.99", why:"2,400개 문제를 6개 분야로 나눈 정통 퀴즈 게임. 정답을 모아야 살아남는 드라마의 규칙을 거실에서 그대로 해 볼 수 있다.", store:"amazon", url:"https://www.amazon.com/dp/B01N4MXCK4?tag=oscartechnews-20"}
     ]
   },
   en:{
@@ -970,7 +989,8 @@ const TITLES = [
       "Directed by Teruyuki Yoshida and co-written with Magy, it wraps the broad acting of Japanese TV inside a dystopian game-show format — a tone that is genuinely new."
     ],
     products:[
-      {name:"Korea Board Games Sound Quiz Show", price:"₩25,690", why:"Guess the answer from sound alone — the closest thing to living inside the show's studio.", store:"coupang", q:"코리아보드게임즈 사운드 퀴즈쇼"}
+      {name:"Korea Board Games Sound Quiz Show", price:"₩25,690", why:"Guess the answer from sound alone — the closest thing to living inside the show's studio.", store:"coupang", q:"코리아보드게임즈 사운드 퀴즈쇼"},
+      {name:"Trivial Pursuit Classic Edition (Hasbro, 2–6 players)", price:"$32.99", why:"2,400 questions across six categories — the closest you can get to the show’s rule that only the correct survive.", store:"amazon", url:"https://www.amazon.com/dp/B01N4MXCK4?tag=oscartechnews-20"}
     ]
   },
   trailer:{ko:"「국민 퀴즈」 메인 예고편 - Netflix", en:"Quiztopia | Main Trailer | Netflix Japan", url:"https://www.youtube.com/watch?v=PwhKysOKphA"},
@@ -990,7 +1010,8 @@ const TITLES = [
     ],
     products:[
       {name:"코리아보드게임즈 5초 준다 두뇌트레이닝게임", price:"19,660원", why:"5초 안에 답해야 하는 시간 압박 게임. ‘가장 값진 건 시간’이라는 이 영화의 대사와 맞아떨어진다.", store:"coupang", q:"코리아보드게임즈 5초 준다"},
-      {name:"블리츠 스피드 단어연상 보드게임", price:"22,400원", why:"제한 시간 안에 단어를 이어가는 순발력 게임. 영화처럼 ‘누가 먼저 손을 쓸까’ 싸움에 어울린다.", store:"coupang", q:"블리츠 스피드 단어연상 보드게임"}
+      {name:"블리츠 스피드 단어연상 보드게임", price:"22,400원", why:"제한 시간 안에 단어를 이어가는 순발력 게임. 영화처럼 ‘누가 먼저 손을 쓸까’ 싸움에 어울린다.", store:"coupang", q:"블리츠 스피드 단어연상 보드게임"},
+      {name:"The Hot Rock — 도널드 E. 웨스트레이크 (도르트문더 시리즈 1, 영문판)", price:null, why:"같은 금고를 두 번 터는 하이스트 소설의 고전. 계획이 어긋날 때마다 판이 새로 짜이는 구조가 이 영화와 닮았다.", store:"amazon", url:"https://www.amazon.com/dp/0446677035?tag=oscartechnews-20"}
     ]
   },
   en:{
@@ -1005,7 +1026,8 @@ const TITLES = [
       "It opens in select theatres and on Netflix on Jan 15. At 105 minutes it's lean, and the Pattinson–Washington conversations are the real centrepiece."
     ],
     products:[
-      {name:"Korea Board Games 5 Second Rule (Korean edition)", price:"₩19,660", why:"Name three things in five seconds — a clock-driven party game that fits the film's “time is the most valuable thing” line.", store:"coupang", q:"코리아보드게임즈 5초 준다"}
+      {name:"Korea Board Games 5 Second Rule (Korean edition)", price:"₩19,660", why:"Name three things in five seconds — a clock-driven party game that fits the film's “time is the most valuable thing” line.", store:"coupang", q:"코리아보드게임즈 5초 준다"},
+      {name:"The Hot Rock — Donald E. Westlake (Dortmunder #1)", price:null, why:"The heist novel that made the genre funny: the same vault, robbed twice, with the plan rebuilt every time it slips.", store:"amazon", url:"https://www.amazon.com/dp/0446677035?tag=oscartechnews-20"}
     ]
   },
   trailer:{ko:"더 테이크 | 공식 티저 | 넷플릭스", en:"The Take | Official Teaser | Netflix", url:"https://www.youtube.com/watch?v=XR0zx5NUu-I"},
@@ -1025,7 +1047,8 @@ const TITLES = [
     ],
     products:[
       {name:"검도 죽도 수련용 대나무 죽도 80cm", price:"17,660원", why:"가볍게 휘둘러 보며 검격 장면의 호흡을 따라가기 좋은 입문용 죽도. 실내 연습용으로도 무난하다.", store:"coupang", q:"검도 죽도 수련용 대나무 80cm"},
-      {name:"정아스토어 목검 (흑색)", price:"9,900원", why:"1,000개 넘는 리뷰가 붙은 목검. 전시용 소품으로도, 가벼운 운동용으로도 부담 없는 가격.", store:"coupang", q:"정아스토어 목검"}
+      {name:"정아스토어 목검 (흑색)", price:"9,900원", why:"1,000개 넘는 리뷰가 붙은 목검. 전시용 소품으로도, 가벼운 운동용으로도 부담 없는 가격.", store:"coupang", q:"정아스토어 목검"},
+      {name:"미야모토 무사시 — 에지 요시카와 (Kodansha 영문판, 양장)", price:null, why:"검객이 검객으로 완성되는 과정을 그린 984쪽 대작. 미즈처럼 이름과 출신을 지고 사는 인물을 더 깊이 따라가고 싶을 때.", store:"amazon", url:"https://www.amazon.com/dp/156836427X?tag=oscartechnews-20"}
     ]
   },
   en:{
@@ -1040,7 +1063,8 @@ const TITLES = [
       "With Mizu out of Japan, the title's irony sharpens: the blue-eyed samurai is now a foreigner everywhere. The look is unchanged, so season 1 viewers can go straight in."
     ],
     products:[
-      {name:"Practice shinai (bamboo kendo sword), 80cm", price:"₩17,660", why:"A light beginner shinai for shadow-practising the duels — also fine indoors.", store:"coupang", q:"검도 죽도 수련용 대나무 80cm"}
+      {name:"Practice shinai (bamboo kendo sword), 80cm", price:"₩17,660", why:"A light beginner shinai for shadow-practising the duels — also fine indoors.", store:"coupang", q:"검도 죽도 수련용 대나무 80cm"},
+      {name:"Musashi — Eiji Yoshikawa (Kodansha, hardcover)", price:null, why:"984 pages on a swordsman becoming one; the deeper read if Mizu’s borrowed name and borrowed country got under your skin.", store:"amazon", url:"https://www.amazon.com/dp/156836427X?tag=oscartechnews-20"}
     ]
   },
   trailer:{ko:"푸른 눈의 사무라이 시즌 2 | 공식 예고편 | 넷플릭스", en:"Blue Eye Samurai: Season 2 | Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=fW6mHTk-XAk"},
@@ -1060,7 +1084,8 @@ const TITLES = [
     ],
     products:[
       {name:"사카모토 데이즈 1 — 전설의 킬러 (대원씨아이)", price:"5,850원", why:"2기를 기다리며 1기 분량을 원작으로 되짚기 좋은 1권. 한 권으로도 이야기가 완결된다.", store:"coupang", q:"사카모토 데이즈 1"},
-      {name:"사카모토 데이즈 트레이딩 카드 박스 1부", price:"16,700원", why:"애니메이션 컷을 그대로 쓴 카드 박스. 손에 잡히는 굿즈로 가장 무난한 선택.", store:"coupang", q:"사카모토 데이즈 트레이딩 카드"}
+      {name:"사카모토 데이즈 트레이딩 카드 박스 1부", price:"16,700원", why:"애니메이션 컷을 그대로 쓴 카드 박스. 손에 잡히는 굿즈로 가장 무난한 선택.", store:"coupang", q:"사카모토 데이즈 트레이딩 카드"},
+      {name:"사카모토 데이즈 1 — 스즈키 유토 (VIZ 영문판)", price:"$8.72", why:"2기를 기다리며 1기 분량을 원작으로 되짚기 좋은 영어판 1권. 평점 4.8에 리뷰 2,000개가 넘는 인기 권.", store:"amazon", url:"https://www.amazon.com/dp/1974728943?tag=oscartechnews-20"}
     ]
   },
   en:{
@@ -1075,7 +1100,8 @@ const TITLES = [
       "Directed by Daisuke Nakajima with Taku Kishimoto on series composition and Yuki Hayashi on music; Creepy Nuts return for the opening theme."
     ],
     products:[
-      {name:"SAKAMOTO DAYS, Vol. 1 (Korean edition, Daewon CI)", price:"₩5,850", why:"The fastest way to revisit season 1's material while waiting for the premiere.", store:"coupang", q:"사카모토 데이즈 1"}
+      {name:"SAKAMOTO DAYS, Vol. 1 (Korean edition, Daewon CI)", price:"₩5,850", why:"The fastest way to revisit season 1's material while waiting for the premiere.", store:"coupang", q:"사카모토 데이즈 1"},
+      {name:"Sakamoto Days, Vol. 1 — Yuto Suzuki (VIZ Media)", price:"$8.72", why:"Revisit season 1’s material in English while season 2 airs — 4.8 stars from 2,000+ readers.", store:"amazon", url:"https://www.amazon.com/dp/1974728943?tag=oscartechnews-20"}
     ]
   },
   trailer:{ko:"사카모토 데이즈 2기 | 공식 예고편 | Netflix Anime", en:"SAKAMOTO DAYS Season 2 | Official Trailer | Netflix Anime", url:"https://www.youtube.com/watch?v=EwWkyHaSmkE"},
@@ -1888,7 +1914,7 @@ function ytSectionHTML(item){
 /* ─────────────── detail sheet ─────────────── */
 function goodsHTML(item){
   const L = item[lang];
-  const list = L.products || [];
+  const list = (L.products || []).slice().sort((a,b)=>(a.store==="coupang"?0:1)-(b.store==="coupang"?0:1));
   const rows = list.map(p=>`
     <div class="good">
       <div>
@@ -1899,7 +1925,7 @@ function goodsHTML(item){
           <span class="price ${p.price?"":"dim"}">${p.price || t("checkPrice")}</span>
         </div>
       </div>
-      <a class="golink" href="${p.store==="coupang" ? "https://www.coupang.com/np/search?q="+encodeURIComponent(p.q) : p.url}" target="_blank" rel="noopener sponsored">${t("go")}</a>
+      <a class="golink ${p.store==="amazon"?"amz":"cp"}" href="${p.store==="coupang" ? "https://www.coupang.com/np/search?q="+encodeURIComponent(p.q) : p.url}" target="_blank" rel="noopener sponsored">${p.store==="amazon"?t("goAmz"):t("goCp")} ↗</a>
     </div>`).join("");
   return `<div class="goods">${rows}</div><p class="affnote">${t("goodsNote")}</p>`;
 }

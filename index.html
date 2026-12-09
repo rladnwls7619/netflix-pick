@@ -1831,6 +1831,8 @@ function renderRanking(){
     : base.map(x=>({x, v:likeCount(x.id)||0})).sort((a,b)=>b.v-a.v || a.x[lang].title.localeCompare(b.x[lang].title));
   const max = rows.reduce((m,r)=>Math.max(m, r.v), 0);
   const allZero = !isYt && rows.length>0 && max===0;
+  // 전원 0표일 때는 숫자 순위가 의미 없으니 공개일 순으로 보여 줍니다.
+  if(allZero) rows.sort((a,b)=>(a.x.dateISO||"9999-12-31").localeCompare(b.x.dateISO||"9999-12-31"));
 
   const scope = $("#rankScope");
   if(scope){

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>넷플릭스 이달의 픽 — 2026년 12월 기대작 6편</title>
-<meta name="description" content="넷플릭스 2026년 12월 기대작 6편을 공식 예고편·출연진·줄거리와 함께 정리했습니다. 작품별 추천 아이템, 기대해요 투표와 한줄 관람평까지.">
+<meta name="description" content="넷플릭스 2026년 12월 기대작 6편을 공식 예고편·출연진·줄거리와 함께 정리했습니다. 작품별 추천 아이템, 공식 예고편의 실제 유튜브 좋아요 수와 한줄 관람평까지.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PICKLIST">
 <meta property="og:title" content="넷플릭스 이달의 픽 — 2026년 12월 기대작 6편">
@@ -111,23 +111,29 @@
   .ptitle{font-family:'Black Han Sans',Pretendard,sans-serif;font-size:clamp(15px,4vw,19px);line-height:1.16;margin:0;letter-spacing:-.02em;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .psub{display:block;font-family:'Barlow Condensed',sans-serif;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55);margin:4px 0 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-  .cfoot{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;row-gap:7px;margin-top:auto;padding:10px 12px 12px}
+  .cfoot{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:auto;padding:10px 12px 12px}
   @media(max-width:400px){
-    .cfoot{gap:4px;padding:9px 10px 11px}
+    .cfoot{gap:7px;padding:9px 10px 11px}
     .likebtn{padding:6px 9px;font-size:10.5px}
-    .score{font-size:11px}
     .badge{font-size:9.5px;padding:2px 6px;letter-spacing:.08em}
     .pdate{font-size:10px;padding:3px 7px}
     .pmeta{padding:9px 10px 0}
+    .ytstat b{font-size:14px}
   }
+  /* 실제 유튜브 예고편 좋아요 */
+  .ytstat{display:inline-flex;align-items:center;gap:5px;min-width:0;line-height:1;max-width:100%}
+  .ytstat .ic{width:11px;height:11px;flex:0 0 auto;color:var(--red-soft)}
+  .ytstat b{font-family:'Barlow Condensed',sans-serif;font-size:16px;font-weight:700;letter-spacing:.02em;color:var(--text);line-height:1}
+  .ytstat .src{font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted2);border:1px solid var(--line);border-radius:3px;padding:1px 4px;white-space:nowrap;flex:0 0 auto}
+  .ytstat .t{font-size:10px;color:var(--muted2);line-height:1.25}
+  .ytstat.tba .ic{color:var(--muted2)}
   .likebtn{appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.03);color:var(--muted);
     border-radius:999px;padding:6px 11px;font:600 11.5px/1 Pretendard,sans-serif;display:inline-flex;align-items:center;gap:6px;cursor:pointer;transition:.18s}
   .likebtn:hover{color:var(--text);border-color:rgba(255,255,255,.3)}
   .likebtn[aria-pressed="true"]{color:#fff;background:rgba(229,9,20,.16);border-color:rgba(229,9,20,.66)}
   .likebtn[aria-pressed="true"] .hrt{color:var(--red-soft)}
   .hrt{font-size:12px}
-  .score{font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:.06em;color:var(--gold);display:inline-flex;gap:4px;align-items:center}
-  .score span{color:var(--muted2);font-size:10.5px;letter-spacing:.1em}
+  .srcnote{margin:13px 0 0;font-size:10.5px;color:var(--muted2);line-height:1.6;letter-spacing:0}
 
   /* ── ad ── */
   .adzone{margin:26px 0 10px}
@@ -231,12 +237,16 @@
   .likebig:hover{background:rgba(229,9,20,.2)}
   .likebig[aria-pressed="true"]{background:var(--red);border-color:var(--red);box-shadow:0 10px 30px rgba(229,9,20,.35)}
   .likebig b{font-family:'Barlow Condensed',sans-serif;font-size:16px;letter-spacing:.04em}
-  .ratebar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:16px 0 0;padding:12px 13px;border:1px solid var(--line2);border-radius:13px;background:rgba(255,255,255,.02)}
-  .ratebar .lab{font-size:12px;color:var(--muted)}
-  .ratebar .avg{font-family:'Barlow Condensed',sans-serif;font-size:22px;color:var(--gold);letter-spacing:.02em}
-  .stars5{display:flex;gap:4px}
-  .stars5 button{appearance:none;border:0;background:transparent;font-size:20px;line-height:1;cursor:pointer;color:rgba(255,255,255,.22);transition:.15s;padding:2px}
-  .stars5 button[data-on="1"]{color:var(--gold);text-shadow:0 0 14px rgba(232,195,122,.5)}
+  .ytpanel{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 16px;border-radius:13px;
+    border:1px solid rgba(229,9,20,.3);background:linear-gradient(150deg,rgba(229,9,20,.13),rgba(255,255,255,.02))}
+  .ytpanel .num{font-family:'Barlow Condensed',sans-serif;font-size:32px;line-height:1;letter-spacing:.01em;color:#fff}
+  .ytpanel .cap{font-family:'Barlow Condensed',sans-serif;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#d9a3a7;margin-top:6px}
+  .ytpanel .side{text-align:right;font-size:11px;color:var(--muted);line-height:1.6;flex:0 0 auto}
+  .ytpanel .side a{color:var(--text);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+  .ytpanel.tba{display:block;border-style:dashed;border-color:var(--line);background:rgba(255,255,255,.02)}
+  .ytpanel.tba p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.6}
+  .ytpanel.tba p + p{margin-top:6px;font-size:10.5px;color:var(--muted2)}
+  .ytnote{font-size:10.5px;color:var(--muted2);margin-top:9px;line-height:1.6}
   form.rev{margin-top:12px;display:grid;gap:8px}
   .fieldrow{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
   input[type=text],textarea{width:100%;background:#0d0d14;border:1px solid var(--line);color:var(--text);border-radius:10px;
@@ -250,10 +260,8 @@
   .rv{padding:12px 13px;border-radius:12px;background:rgba(255,255,255,.035);border:1px solid var(--line2)}
   .rv .rh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
   .rv .who{font-size:12.5px;font-weight:700}
-  .rv .st{font-size:11px;color:var(--gold);letter-spacing:.06em}
   .rv .tm{font-size:10.5px;color:var(--muted2);margin-left:auto;font-family:'Barlow Condensed',sans-serif;letter-spacing:.08em}
   .rv p{margin:6px 0 0;font-size:13px;color:#cfccd6;line-height:1.55}
-  .seedtag{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2);border:1px solid var(--line);padding:1px 5px;border-radius:3px}
   .empty{font-size:12.5px;color:var(--muted2);padding:6px 2px}
   .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
   html[lang="ko"] .sec h3{letter-spacing:.05em}
@@ -263,6 +271,8 @@
   html[lang="ko"] .adlabel{letter-spacing:.1em}
   html[lang="ko"] .badge{letter-spacing:.06em}
   html[lang="ko"] .store{letter-spacing:.08em}
+  html[lang="ko"] .ytpanel .cap{letter-spacing:.04em}
+  html[lang="ko"] .ytstat .src{letter-spacing:.04em}
 </style>
 </head>
 <body>
@@ -293,6 +303,7 @@
       <div class="stat"><b id="stKr">4</b><span id="stKrLab">한국 작품</span></div>
       <div class="stat"><b id="stGood">14</b><span id="stGoodLab">추천 아이템</span></div>
     </div>
+    <p class="srcnote" id="ytAsOfLine"></p>
   </section>
 
   <nav class="filters" aria-label="필터 / Filters">
@@ -342,19 +353,24 @@ const S = {
     upNote:"기대작 = 아직 공개 전인 작품",
     ad:"광고", adSize:"모바일 배너 320 × 100",
     stillAlt:"공식 예고편 이미지",
-    like:"기대돼요", liked:"기대 중",
+    vote:"나도 기대해요", voted:"기대 중",
     open:"자세히 보기",
     upcoming:"개봉 예정", released:"공개 중", production:"제작 중", dday:"D-",
     synTitle:"줄거리", ptTitle:"관전 포인트", castTitle:"출연", metaTitle:"작품 정보",
     trailer:"공식 예고편 보기", noTrailer:"넷플릭스 공식 예고편은 아직 공개되지 않았습니다 (제작 확정 단계).",
+    ytTitle:"유튜브 좋아요", youtube:"유튜브 좋아요", ytTag:"유튜브",
+    ytTba:"예고편 미공개",
+    ytTbaLong:"공식 예고편이 아직 공개되지 않아 유튜브 좋아요 수가 없습니다. 예고편이 공개되면 실제 수치로 자동 갱신됩니다.",
+    ytVid:"영상 보기", ytAsOf:"기준",
+    ytLine:"공식 예고편의 실제 유튜브 좋아요 수 · 매일 09:00(KST) 자동 갱신",
+    ytSrcNote:"유튜브 공식 채널의 예고편 페이지에서 직접 읽은 실제 좋아요 수입니다.",
     goodsTitle:"이 작품과 어울리는 것",
     goodsNote:"작품 분위기에 맞춰 고른 실제 판매 상품입니다. 쿠팡·아마존 링키는 제휴(어필리에이트) 링크로, 구매 시 일정 수수료가 발생할 수 있습니다. 가격은 2026-12-09 확인 시점 기준이며 변동될 수 있습니다.",
     store:"판매처", coupang:"쿠팡", amazon:"Amazon",
     checkPrice:"가격 확인", go:"보러 가기",
-    commTitle:"관객 반응",
-    rateLab:"내 별점", avgLab:"평균", none:"아직 평점 없음",
+    commTitle:"한줄 관람평",
     namePh:"닉네임 (선택)", revPh:"한줄 관람평을 남겨 주세요. (최대 200자)",
-    send:"등록", seed:"예시", me:"나",
+    send:"등록", me:"나",
     emptyRev:"첫 한줄평을 남겨 보세요.",
     close:"닫기",
     metaDate:"공개", metaGenre:"장르", metaMaker:"연출·각본", metaRun:"형식",
@@ -376,19 +392,24 @@ const S = {
     upNote:"Coming soon = not yet released",
     ad:"Advertisement", adSize:"Mobile banner 320 × 100",
     stillAlt:"official trailer still",
-    like:"Hype", liked:"Hyped",
+    vote:"I'm in", voted:"Counting on it",
     open:"View details",
     upcoming:"Coming soon", released:"Now streaming", production:"In production", dday:"D-",
     synTitle:"Synopsis", ptTitle:"Why watch", castTitle:"Cast", metaTitle:"Details",
     trailer:"Watch official trailer", noTrailer:"No official Netflix trailer has been released yet (production just greenlit).",
+    ytTitle:"YouTube likes", youtube:"YouTube likes", ytTag:"YT",
+    ytTba:"Trailer TBA",
+    ytTbaLong:"No official trailer has been released yet, so there is no YouTube like count. It updates automatically once the trailer goes live.",
+    ytVid:"Watch video", ytAsOf:"as of",
+    ytLine:"Real like counts from each official trailer · refreshed daily at 09:00 KST",
+    ytSrcNote:"Read directly from each trailer's page on the official YouTube channel.",
     goodsTitle:"Pair it with",
     goodsNote:"Real products chosen to match each title. Coupang and Amazon links are affiliate links, so a small commission may be earned. Prices verified on Dec 9, 2026 and subject to change.",
     store:"Store", coupang:"Coupang", amazon:"Amazon",
     checkPrice:"Check price", go:"Shop",
-    commTitle:"Audience",
-    rateLab:"Your rating", avgLab:"Average", none:"No ratings yet",
+    commTitle:"One-line reviews",
     namePh:"Nickname (optional)", revPh:"Leave a one-line review (max 200 characters)",
-    send:"Post", seed:"Sample", me:"You",
+    send:"Post", me:"You",
     emptyRev:"Be the first to leave a line.",
     close:"Close",
     metaDate:"Release", metaGenre:"Genre", metaMaker:"Director / Writer", metaRun:"Format",
@@ -408,7 +429,6 @@ const CAN_EMBED = /^https?:$/.test(location.protocol) &&
 const TITLES = [
 {
   id:"cross2", poster:"cross2", month:"dec", kind:"movie", dateISO:"2026-12-25", status:"upcoming",
-  likes:1284,
   ko:{
     title:"크로스 2", sub:"Mission: Cross 2", badge:"12.25 공개",
     genre:"액션 · 코미디", runtime:"장편 영화",
@@ -441,14 +461,9 @@ const TITLES = [
     ]
   },
   trailer:{ko:"크로스 2 | 티저 예고편 | 넷플릭스", en:"Mission: Cross 2 | Official Teaser | Netflix", url:"https://www.youtube.com/watch?v=bAygxXqKlLk"},
-  seeds:[
-    {name:"@film_hyemi", rating:5, ko:"티저에서 방패 들고 뛰는 거 보고 바로 알람 맞췄어요. 크리스마스에 가족들이랑 보려고요.", en:"That shield-run in the teaser sold me instantly. Booked Christmas night for the whole family."},
-    {name:"@dawn_park", rating:4, ko:"1편이 생각보다 웃겨서 속편도 기대. 염정아 액션 비중이 더 늘었으면 좋겠네요.", en:"The first one was funnier than expected. Hoping Yum Jung-ah gets even more action this time."}
-  ]
 },
 {
   id:"tantara", poster:"tantara", month:"dec", kind:"series", dateISO:"2026-12-11", status:"upcoming",
-  likes:2043,
   ko:{
     title:"천천히 강렬하게", sub:"Tantara · 22부작", badge:"12.11 공개",
     genre:"시대극 · 음악", runtime:"시리즈 22부작 (3주 분할 공개)",
@@ -481,14 +496,9 @@ const TITLES = [
     ]
   },
   trailer:{ko:"천천히 강렬하게 | 공식 예고편 | 넷플릭스", en:"Tantara | Official Trailer | Netflix Korea", url:"https://www.youtube.com/watch?v=S-RAaQZHpws"},
-  seeds:[
-    {name:"@retro_lp", rating:5, ko:"노희경 작가 + 7080 음악이라니. 예고편 음악만으로도 벌써 좋아요. 3주 나눠서 올라오는 것도 기다리는 맛이 있네요.", en:"Noh Hee-gyoung plus 1970s-80s music — the trailer alone did it for me. Splitting it over three weeks gives us something to wait for."},
-    {name:"@anna.k", rating:5, ko:"송혜교·공유가 멜로가 아니라는 게 오히려 기대돼요. 의상이랑 세트가 얼마나 고증됐는지도 궁금.", en:"Glad they're not doing a straight romance. Curious how faithful the costumes and sets are."}
-  ]
 },
 {
   id:"blueroad", poster:"blueroad", month:"nov", kind:"series", dateISO:"2026-11-20", status:"released",
-  likes:1467,
   ko:{
     title:"푸른길", sub:"The Blue Road", badge:"11.20 공개",
     genre:"범죄 · 스릴러", runtime:"시리즈",
@@ -521,14 +531,9 @@ const TITLES = [
     ]
   },
   trailer:{ko:"푸른길 | 공식 예고편 | 넷플릭스", en:"The Blue Road | Official Trailer | Netflix Korea", url:"https://www.youtube.com/watch?v=KR4FSCGPtLM"},
-  seeds:[
-    {name:"@noon_choi", rating:5, ko:"3화까지 보고 멈출 수 없었어요. 두 형사 사이 긴장감이 진짜 좋고, 설원 씬은 화면이 넓어서 태블릿보다 TV로 보세요.", en:"Three episodes in and I couldn't stop. The tension between the two detectives is superb; watch the snow scenes on a TV, not a tablet."},
-    {name:"@eita_fan", rating:3, ko:"나가야마 에이타 일본어 연기가 좋아요. 다만 잔혹한 장면이 많아서 밤에 보긴 좀 무서웠습니다.", en:"Eita Nagayama is great. Fair warning: the violence is heavy — not a late-night-alone watch."}
-  ]
 },
 {
   id:"hon", poster:"hon", month:"soon", kind:"series", dateISO:null, status:"production",
-  likes:3182,
   ko:{
     title:"혼: 삼각의 시간", sub:"The Twilight Between Us", badge:"제작 확정", release:"공개일 미정",
     genre:"사극 · 로맨스 · 액션", runtime:"시리즈",
@@ -561,14 +566,9 @@ const TITLES = [
     ]
   },
   trailer:null,
-  seeds:[
-    {name:"@sageuk_only", rating:4, ko:"강동원X김고은X김원석X박지은이라니. 공개일만 나오면 바로 달력에 표시할게요.", en:"Gang Dong-won, Kim Go-eun, Kim Won-suk, Park Ji-eun in one show. The moment a date drops, it goes in my calendar."},
-    {name:"@drama_watch", rating:4, ko:"제목 뜻(결혼과 황혼) 설명 듣고 더 기대돼요. 사극 액션이 제대로 나오길.", en:"Knowing the double meaning of 'hon' made me want it more. Hoping the period action actually delivers."}
-  ]
 },
 {
   id:"cliff", poster:"cliff", month:"dec", kind:"movie", dateISO:"2026-12-23", status:"upcoming",
-  likes:2610,
   ko:{
     title:"클리프 부스의 더 뻔뻔한 모험", sub:"The Further Mis-Adventures of Cliff Booth", badge:"12.23 공개",
     genre:"범죄 · 코미디 드라마", runtime:"143분 · 청소년관람불가",
@@ -600,14 +600,9 @@ const TITLES = [
     ]
   },
   trailer:{ko:"공식 예고편 (Netflix)", en:"Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=RjEZaUBbUvU"},
-  seeds:[
-    {name:"@pitt_forever", rating:5, ko:"아이맥스로 먼저 봤는데 클리프가 조용히 웃는 장면들이 다 좋았어요. 넷플릭스로 또 볼 예정.", en:"Caught it in IMAX first — the quiet smiles are the best part. I'll rewatch on Netflix."},
-    {name:"@noir_room", rating:4, ko:"핀처가 타란티노 대사를 이렇게 정리할 줄은 몰랐네요. 1977년 미술이 특히 좋습니다.", en:"Didn't expect Fincher to tighten Tarantino like this. The 1977 production design is the star."}
-  ]
 },
 {
   id:"raygunn", poster:"raygunn", month:"dec", kind:"movie", dateISO:"2026-12-18", status:"upcoming",
-  likes:1893,
   ko:{
     title:"레이 건", sub:"Ray Gunn", badge:"12.18 공개",
     genre:"애니메이션 · SF 누아르", runtime:"1시간 59분 · PG",
@@ -639,10 +634,6 @@ const TITLES = [
     ]
   },
   trailer:{ko:"공식 예고편 (Netflix)", en:"Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=VL-xjzQFWsY"},
-  seeds:[
-    {name:"@bird_fan", rating:5, ko:"<인크레더블> 감독이 누아르를 한다고? 극장에서 봤는데 그림자가 진짜 예술이에요.", en:"The Incredibles director doing noir? Saw it in theatres — the shadows are genuinely art."},
-    {name:"@kimbra_stan", rating:4, ko:"비너스 노바 노래가 계속 생각나요. 사운드트랙 먼저 듣고 본 것도 좋은 방법일 듯.", en:"Venus Nova's songs are stuck in my head. Listening to the soundtrack first would be a good way in."}
-  ]
 }
 ];
 
@@ -663,6 +654,70 @@ const nf = n => n.toLocaleString(lang==="ko"?"ko-KR":"en-US");
 
 function t(k){ return S[lang][k]; }
 
+/* ─────────────── 실제 유튜브 좋아요 수 ───────────────
+   웹(Vercel·GitHub Pages)에서는 열 때마다 stats.json을 다시 읽어 덮어쓰고,
+   미니앱(오프라인)에서는 아래에 내장된 마지막 조회값을 그대로 씁니다. */
+const YTSTATS = {
+  updatedAt: "2026-12-09T04:42:00Z",
+  source: "youtube.com/watch — 공식 예고편 페이지",
+  titles: {
+    cross2:  {videoId:"bAygxXqKlLk", likes:547,    updatedAt:"2026-12-09T04:42:00Z"},
+    tantara: {videoId:"S-RAaQZHpws", likes:3693,   updatedAt:"2026-12-09T04:42:00Z"},
+    blueroad:{videoId:"KR4FSCGPtLM", likes:4498,   updatedAt:"2026-12-09T04:42:00Z"},
+    hon:     {videoId:null,          likes:null,   updatedAt:null},
+    cliff:   {videoId:"RjEZaUBbUvU", likes:75061,  updatedAt:"2026-12-09T04:42:00Z"},
+    raygunn: {videoId:"VL-xjzQFWsY", likes:161766, updatedAt:"2026-12-09T04:42:00Z"}
+  }
+};
+function ytOf(item){
+  const row = (YTSTATS.titles && YTSTATS.titles[item.id]) || {};
+  const n = row.likes==null ? NaN : Number(row.likes);
+  return {videoId:row.videoId||null, likes:isNaN(n)?null:n, updatedAt:row.updatedAt||null};
+}
+function fmtAsOf(iso){
+  if(!iso) return "";
+  const d = new Date(iso);
+  if(isNaN(d.getTime())) return "";
+  try{
+    const p = new Intl.DateTimeFormat("en-US",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(d);
+    const g = k => ((p.find(x=>x.type===k)||{}).value || "");
+    return lang==="ko"
+      ? `${g("year")}.${g("month")}.${g("day")} ${g("hour")}:${g("minute")} KST`
+      : `${g("month")}/${g("day")}/${g("year")} ${g("hour")}:${g("minute")} KST`;
+  }catch(e){ return iso.replace("T"," ").slice(0,16) + " UTC"; }
+}
+function asofText(iso){
+  const a = fmtAsOf(iso);
+  if(!a) return "";
+  return lang==="ko" ? `${a} ${t("ytAsOf")}` : `${t("ytAsOf")} ${a}`;
+}
+async function loadLiveStats(){
+  if(!/^https?:$/.test(location.protocol)) return; // 미니앱·파일로 열면 내장 값 그대로
+  try{
+    const res = await fetch("stats.json?v="+new Date().toISOString().slice(0,10),{cache:"no-store"});
+    if(!res.ok) return;
+    const data = await res.json();
+    if(!data || !data.titles) return;
+    let changed = false;
+    Object.keys(YTSTATS.titles).forEach(id=>{
+      const row = data.titles[id];
+      if(!row || row.likes==null) return;
+      const n = Number(row.likes);
+      if(isNaN(n)) return;
+      YTSTATS.titles[id] = {videoId:row.videoId || YTSTATS.titles[id].videoId, likes:n, updatedAt:row.updatedAt || data.updatedAt || null};
+      changed = true;
+    });
+    if(data.updatedAt){ YTSTATS.updatedAt = data.updatedAt; changed = true; }
+    if(!changed) return;
+    renderChrome(); renderGrid();
+    const wrap = $("#ytPanelWrap");
+    if(wrap && currentId){
+      const cur = TITLES.find(x=>x.id===currentId);
+      if(cur) wrap.innerHTML = ytSectionHTML(cur);
+    }
+  }catch(e){ /* 오프라인·파일 없음: 내장 값 유지 */ }
+}
+
 /* ─────────────── helpers ─────────────── */
 function statusLine(item){
   if(item.status==="production") return t("production");
@@ -681,28 +736,11 @@ function shortDate(item){
     ? `${d.getMonth()+1}.${String(d.getDate()).padStart(2,"0")}`
     : d.toLocaleDateString("en-US",{month:"short",day:"numeric"});
 }
-function likeCount(item){
-  const mine = LS.get("np_like_"+item.id,"0")==="1";
-  return item.likes + (mine?1:0);
-}
 function userComments(item){
   const arr = LS.getJSON("np_comments_"+item.id,[]);
   return Array.isArray(arr)?arr:[];
 }
-function allRatings(item){
-  const seed = item.seeds.map(s=>s.rating);
-  const user = userComments(item).map(c=>c.rating).filter(r=>r>0);
-  return seed.concat(user);
-}
-function avgRating(item){
-  const r = allRatings(item);
-  if(!r.length) return null;
-  return (r.reduce((a,b)=>a+b,0)/r.length);
-}
-function stars(r){
-  const full = Math.round(r);
-  return "★★★★★".slice(0,full) + "☆☆☆☆☆".slice(0,5-full);
-}
+function voted(id){ return LS.get("np_vote_"+id,"0")==="1"; }
 function monthLabel(m){
   return m==="nov"? S[lang].monthNov : m==="dec"? S[lang].monthDec : S[lang].monthSoon;
 }
@@ -737,6 +775,8 @@ function renderChrome(){
   $("#stGood").textContent = goods;
   $("#adLabel").textContent = t("ad");
   $("#adSizeTxt").textContent = t("adSize");
+  const asof = asofText(YTSTATS.updatedAt);
+  $("#ytAsOfLine").textContent = t("ytLine") + (asof ? " · " + asof : "");
   $$(".lang button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.lang===lang)));
   $("#foot").innerHTML = `<p>${t("foot1")}</p><p>${t("foot2")}</p><p>${t("foot3")}</p>
     <p style="margin-top:10px;opacity:.75">Netflix · Media Center / Tudum · <a href="https://media.netflix.com/ko/" target="_blank" rel="noopener">media.netflix.com</a></p>`;
@@ -765,8 +805,7 @@ function renderFilters(){
 
 function cardHTML(item){
   const L = item[lang];
-  const liked = LS.get("np_like_"+item.id,"0")==="1";
-  const avg = avgRating(item);
+  const on = voted(item.id);
   const badgeCls = item.status==="production" ? "gold" : (item.status==="released" ? "ghost" : "");
   return `
   <article class="card" data-id="${item.id}">
@@ -788,10 +827,10 @@ function cardHTML(item){
       </span>
     </button>
     <div class="cfoot">
-      <button class="likebtn" type="button" data-like="${item.id}" aria-pressed="${liked}">
-        <span class="hrt">${liked?"♥":"♡"}</span><span>${nf(likeCount(item))}</span>
+      ${ytCardHTML(item)}
+      <button class="likebtn" type="button" data-vote="${item.id}" aria-pressed="${on}" aria-label="${t("vote")}">
+        <span class="hrt">${on?"♥":"♡"}</span><span>${on?t("voted"):t("vote")}</span>
       </button>
-      <span class="score">${avg?stars(avg):"· · ·"} <span>${avg?avg.toFixed(1):t("none")}</span></span>
     </div>
   </article>`;
 }
@@ -804,26 +843,54 @@ function renderGrid(){
   } else {
     grid.innerHTML = list.map(cardHTML).join("");
     $$("[data-open]",grid).forEach(b=>b.onclick=()=>openSheet(b.dataset.open));
-    $$("[data-like]",grid).forEach(b=>b.onclick=()=>toggleLike(b.dataset.like,true));
+    $$("[data-vote]",grid).forEach(b=>b.onclick=()=>toggleVote(b.dataset.vote));
   }
 }
 
-/* ─────────────── likes ─────────────── */
-function toggleLike(id, rerender){
-  const key = "np_like_"+id;
-  const next = LS.get(key,"0")==="1" ? "0" : "1";
-  LS.set(key,next);
-  if(rerender){ renderGrid(); }
-  const lb = $$('[data-like="'+id+'"]').forEach(b=>{
-    b.setAttribute("aria-pressed", String(next==="1"));
-    b.querySelector(".hrt").textContent = next==="1" ? "♥" : "♡";
-    b.querySelector("span:last-child").textContent = nf(likeCount(TITLES.find(x=>x.id===id)));
+/* ─────────────── 나도 기대해요 (개인 북마크 · 집계 숫자 없음) ─────────────── */
+function toggleVote(id){
+  const key = "np_vote_"+id;
+  const on = LS.get(key,"0")==="1" ? false : true;
+  LS.set(key, on ? "1" : "0");
+  $$('[data-vote="'+id+'"]').forEach(b=>{
+    b.setAttribute("aria-pressed", String(on));
+    b.innerHTML = `<span class="hrt">${on?"♥":"♡"}</span><span>${on?t("voted"):t("vote")}</span>`;
   });
-  const big = $('[data-biglike="'+id+'"]');
+  const big = $('[data-bigvote="'+id+'"]');
   if(big){
-    big.setAttribute("aria-pressed", String(next==="1"));
-    big.innerHTML = `<span>${next==="1"?"♥":"♡"}</span> ${next==="1"?t("liked"):t("like")} <b>${nf(likeCount(TITLES.find(x=>x.id===id)))}</b>`;
+    big.setAttribute("aria-pressed", String(on));
+    big.innerHTML = `<span class="hrt">${on?"♥":"♡"}</span> ${on?t("voted"):t("vote")}`;
   }
+}
+
+/* ─────────────── 유튜브 좋아요 표시 조각 ─────────────── */
+const ICON_THUMB = `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 10h4v11H2zm6 11h9.4a2.8 2.8 0 0 0 2.72-2.13l1.62-6.5A2.2 2.2 0 0 0 19.55 9.6H14.3l.52-3.4A2.6 2.6 0 0 0 12.3 3.3L8 9.35V21z"/></svg>`;
+const ICON_PLAY = `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M8 5v14l11-7z"/></svg>`;
+function ytCardHTML(item){
+  const y = ytOf(item);
+  if(y.likes==null){
+    return `<span class="ytstat tba" title="${t("ytTba")}">${ICON_PLAY}<span class="t">${t("ytTba")}</span></span>`;
+  }
+  return `<span class="ytstat" title="${t("youtube")} ${nf(y.likes)}" aria-label="${t("youtube")} ${nf(y.likes)}">${ICON_THUMB}<b>${nf(y.likes)}</b><span class="src">${t("ytTag")}</span></span>`;
+}
+function ytSectionHTML(item){
+  const y = ytOf(item);
+  const asof = asofText(y.updatedAt || YTSTATS.updatedAt);
+  if(y.likes==null){
+    return `<div class="ytpanel tba"><p>${t("ytTbaLong")}</p><p>${t("ytTba")}</p></div>`;
+  }
+  const tr = item.trailer;
+  return `<div class="ytpanel">
+      <div>
+        <div class="num">${nf(y.likes)}</div>
+        <div class="cap">${t("youtube")}</div>
+      </div>
+      <div class="side">
+        ${tr?`<a href="${tr.url}" target="_blank" rel="noopener">${t("ytVid")} ↗</a><br>`:""}
+        <span>${asof}</span>
+      </div>
+    </div>
+    <p class="ytnote">${t("ytSrcNote")}</p>`;
 }
 
 /* ─────────────── detail sheet ─────────────── */
@@ -846,20 +913,13 @@ function goodsHTML(item){
 }
 
 function reviewsHTML(item){
-  const seeds = item.seeds;
   const mine = userComments(item);
-  const rows = seeds.map(s=>`
+  if(!mine.length) return `<p class="empty">${t("emptyRev")}</p>`;
+  return `<ul class="reviews">${mine.map(c=>`
     <li class="rv">
-      <div class="rh"><span class="who">${s.name}</span><span class="st">${stars(s.rating)}</span><span class="seedtag">${t("seed")}</span></div>
-      <p>${s[lang]}</p>
-    </li>`).join("");
-  const mineRows = mine.map(c=>`
-    <li class="rv">
-      <div class="rh"><span class="who">${escapeHtml(c.name||t("me"))}</span><span class="st">${stars(c.rating||0)}</span><span class="tm">${timeAgo(c.ts)}</span></div>
+      <div class="rh"><span class="who">${escapeHtml(c.name||t("me"))}</span><span class="tm">${timeAgo(c.ts)}</span></div>
       <p>${escapeHtml(c.text)}</p>
-    </li>`).join("");
-  const empty = (!seeds.length && !mine.length) ? `<p class="empty">${t("emptyRev")}</p>` : "";
-  return `<ul class="reviews">${mineRows}${rows}</ul>${empty}`;
+    </li>`).join("")}</ul>`;
 }
 
 function escapeHtml(s){
@@ -871,8 +931,7 @@ function openSheet(id){
   if(!item) return;
   currentId = id;
   const L = item[lang];
-  const liked = LS.get("np_like_"+id,"0")==="1";
-  const avg = avgRating(item);
+  const on = voted(id);
   const tr = item.trailer;
   const ytid = tr ? ((tr.url.match(/[?&]v=([\w-]{11})/) || [])[1] || null) : null;
   const linkHTML = tr
@@ -925,28 +984,20 @@ function openSheet(id){
       <section class="sec">${trHTML}</section>
 
       <section class="sec">
+        <h3>${t("ytTitle")}</h3>
+        <div id="ytPanelWrap">${ytSectionHTML(item)}</div>
+      </section>
+
+      <section class="sec">
         <h3>${t("goodsTitle")}</h3>
         ${goodsHTML(item)}
       </section>
 
       <section class="sec">
         <h3>${t("commTitle")}</h3>
-        <button class="likebig" type="button" data-biglike="${item.id}" aria-pressed="${liked}">
-          <span>${liked?"♥":"♡"}</span> ${liked?t("liked"):t("like")} <b>${nf(likeCount(item))}</b>
+        <button class="likebig" type="button" data-bigvote="${item.id}" aria-pressed="${on}">
+          <span class="hrt">${on?"♥":"♡"}</span> ${on?t("voted"):t("vote")}
         </button>
-
-        <div class="ratebar">
-          <div>
-            <div class="lab">${t("rateLab")}</div>
-            <div class="stars5" id="rateStars">
-              ${[1,2,3,4,5].map(n=>`<button type="button" data-rate="${n}" data-on="0" aria-label="${n}">★</button>`).join("")}
-            </div>
-          </div>
-          <div style="text-align:right">
-            <div class="lab">${t("avgLab")}</div>
-            <div class="avg">${avg?avg.toFixed(1):"—"}<span style="font-size:11px;color:var(--muted2)"> / 5</span></div>
-          </div>
-        </div>
 
         <form class="rev" id="revForm">
           <div class="fieldrow">
@@ -960,16 +1011,8 @@ function openSheet(id){
       </section>
     </div>`;
 
-  let chosen = 0;
-  $$("#rateStars button").forEach(b=>{
-    b.onclick = ()=>{
-      chosen = Number(b.dataset.rate);
-      $$("#rateStars button").forEach(x=>x.dataset.on = (Number(x.dataset.rate)<=chosen)?"1":"0");
-    };
-  });
-
-  const big = $('[data-biglike="'+item.id+'"]');
-  if(big) big.onclick = ()=>toggleLike(item.id,true);
+  const big = $('[data-bigvote="'+item.id+'"]');
+  if(big) big.onclick = ()=>toggleVote(item.id);
 
   const form = $("#revForm");
   form.onsubmit = (e)=>{
@@ -978,15 +1021,10 @@ function openSheet(id){
     if(!txt) return;
     const name = $("#revName").value.trim();
     const arr = userComments(item);
-    arr.unshift({name:name||t("me"), rating:chosen, text:txt, ts:Date.now()});
+    arr.unshift({name:name||t("me"), text:txt, ts:Date.now()});
     LS.setJSON("np_comments_"+item.id, arr.slice(0,60));
     $("#revText").value = "";
     $("#revList").innerHTML = reviewsHTML(item);
-    renderGrid();
-    // refresh avg display
-    const a2 = avgRating(item);
-    const avgEl = $(".ratebar .avg");
-    if(avgEl) avgEl.innerHTML = `${a2?a2.toFixed(1):"—"}<span style="font-size:11px;color:var(--muted2)"> / 5</span>`;
   };
 
   const pl = $(".player");
@@ -1033,6 +1071,7 @@ document.addEventListener("keydown", e=>{
 renderChrome();
 renderFilters();
 renderGrid();
+loadLiveStats();
 </script>
 </body>
 </html>

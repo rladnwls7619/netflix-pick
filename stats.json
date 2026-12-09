@@ -1,0 +1,36 @@
+{
+  "updatedAt": "2026-12-09T04:42:00Z",
+  "source": "youtube.com/watch — 공식 예고편 페이지의 실제 좋아요 수",
+  "titles": {
+    "cross2": {
+      "videoId": "bAygxXqKlLk",
+      "likes": 547,
+      "updatedAt": "2026-12-09T04:42:00Z"
+    },
+    "tantara": {
+      "videoId": "S-RAaQZHpws",
+      "likes": 3693,
+      "updatedAt": "2026-12-09T04:42:00Z"
+    },
+    "blueroad": {
+      "videoId": "KR4FSCGPtLM",
+      "likes": 4498,
+      "updatedAt": "2026-12-09T04:42:00Z"
+    },
+    "hon": {
+      "videoId": null,
+      "likes": null,
+      "updatedAt": null
+    },
+    "cliff": {
+      "videoId": "RjEZaUBbUvU",
+      "likes": 75061,
+      "updatedAt": "2026-12-09T04:42:00Z"
+    },
+    "raygunn": {
+      "videoId": "VL-xjzQFWsY",
+      "likes": 161766,
+      "updatedAt": "2026-12-09T04:42:00Z"
+    }
+  }
+}

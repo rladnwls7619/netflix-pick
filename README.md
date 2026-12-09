@@ -1,7 +1,7 @@
 # PICKLIST — 넷플릭스 이달의 픽
 
 넷플릭스 공식 자료(Media Center · Tudum · About Netflix)를 확인해 만든 **월간 기대작 큐레이션 페이지**입니다.
-작품 정보 · 공식 예고편 · 어울리는 추천 아이템 · 기대해요 투표 · 한줄 관람평을 한 화면에 담았습니다.
+작품 정보 · 공식 예고편 · 어울리는 추천 아이템 · 공식 예고편의 실제 유튜브 좋아요 수 · 한줄 관람평을 한 화면에 담았습니다.
 
 - **라이브 사이트**
   - https://netflix-pick.vercel.app (Vercel · 프로젝트 `netflix-pick` · main 푸시 시 자동 배포)
@@ -13,9 +13,14 @@
 
 ```
 index.html          페이지 전체 (HTML + CSS + JS 한 파일, 빌드 없음)
+stats.json          작품별 유튜브 예고편 videoId · 실제 좋아요 수 · 갱신 시각
 posters/            작품 이미지 (1280×720 원본 + 640×360 모바일용)
   cross2.jpg / cross2-640.jpg
   tantara.jpg ...
+scripts/
+  update-youtube-likes.mjs   유튜브 좋아요 수 수집 스크립트 (Node 20, 의존성 없음)
+.github/workflows/
+  update-youtube-likes.yml   매일 00:00 UTC(= 09:00 KST) + 수동 실행
 README.md
 .nojekyll           GitHub Pages가 파일을 그대로 서빙하도록
 ```
@@ -39,13 +44,24 @@ python3 -m http.server 8000
   id:"cross2", poster:"cross2",            // posters/<poster>.jpg 를 씁니다
   month:"dec", kind:"movie",               // 필터: nov | dec | soon
   dateISO:"2026-12-25", status:"upcoming", // upcoming | released | production
-  likes:1284,                              // 기대해요 기본 수
   ko:{ title, sub, badge, genre, runtime, maker, cast[], syn, pts[], products[] },
   en:{ ...같은 항목 영문... },
-  trailer:{ url:"https://www.youtube.com/watch?v=..." },  // 없으면 null
-  seeds:[ {name, rating, ko, en} ]         // 예시 관람평
+  trailer:{ ko, en, url:"https://www.youtube.com/watch?v=..." }  // 없으면 null
 }
 ```
+
+별점·가짜 좋아요 수·예시 관람평은 없습니다. 관람평은 페이지에서 사용자가 직접 쓴 것만 `localStorage`에 저장되고,
+기대해요 버튼도 개인 표시(♥)만 할 뿐 집계 숫자를 만들지 않습니다.
+
+## 유튜브 좋아요 수 자동 갱신
+
+- `stats.json`의 `titles[작품ID]`에 `videoId`·`likes`·`updatedAt`이 들어 있습니다. 예고편이 없는 작품은 `null`.
+- `.github/workflows/update-youtube-likes.yml`이 **매일 00:00 UTC(09:00 KST)** 에 `scripts/update-youtube-likes.mjs`를 돌려
+  유튜브 시청 페이지의 실제 좋아요 수를 다시 읽고, 값이 바뀌면 `stats.json`을 커밋합니다(수동 실행 `workflow_dispatch`도 있음).
+  한 작품을 못 읽으면 그 작품의 이전 값을 유지하고, 전부 실패하면 워크플로가 실패로 표시됩니다.
+- 페이지는 웹(`http`/`https`)에서 열리면 `fetch('stats.json')`으로 최신 값을 덮어쓰고,
+  미니앱처럼 오프라인으로 열리면 `index.html` 안에 내장된 마지막 조회값(`YTSTATS`)을 그대로 씁니다.
+- 값을 손으로 고칠 때는 `stats.json`과 `index.html`의 `YTSTATS`를 함께 맞춰 주세요.
 
 - **이미지 추가**: `posters/<id>.jpg`(1280×720)와 `posters/<id>-640.jpg`(640×360) 두 장을 넣고 `poster:"<id>"`로 지정합니다.
 - **상품 링크**: `store:"coupang"`이면 `q`(검색어)로 쿠팡 검색 링크, `store:"amazon"`이면 `url`을 그대로 씁니다. 제휴 링크에는 `rel="sponsored"`가 붙어 있습니다.

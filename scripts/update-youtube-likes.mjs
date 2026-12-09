@@ -49,12 +49,14 @@ async function fetchLikes(videoId) {
   });
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   const html = await res.text();
-  if (/This video isn't available anymore|Video unavailable/.test(html)) {
-    throw new Error("영상을 찾을 수 없음");
-  }
   const likes = parseLikes(html);
-  if (likes === null) throw new Error("좋아요 수를 찾지 못함(페이지 형식 변경 또는 차단 의심)");
-  return likes;
+  if (likes !== null) return likes;
+  // 페이지 어디에나 들어 있는 일반 문구로는 판단하지 않고, 플레이어 상태 값으로만 구분합니다.
+  const status = (html.match(/"playabilityStatus"\s*:\s*\{\s*"status"\s*:\s*"([A-Z_]+)"/) || [])[1];
+  if (status === "ERROR" || status === "UNPLAYABLE" || status === "LOGIN_REQUIRED") {
+    throw new Error(`재생 불가 상태(${status}) — 영상 삭제·비공개이거나 차단됨`);
+  }
+  throw new Error("좋아요 수를 찾지 못함(페이지 형식 변경 또는 차단 의심)");
 }
 
 let updated = 0;

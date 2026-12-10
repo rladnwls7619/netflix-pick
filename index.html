@@ -2177,8 +2177,8 @@ function renderCalendar(){
       <span class="cdn">${d}</span>
       <span class="cev">${evs.map(item=>{
         const L = item[lang];
-        return `<button class="cevbtn" type="button" data-open="${item.id}" title="${escapeHtml(L.title)} — ${t("open")}">
-          <img src="${IMG}${item.poster}-640.jpg" alt="${escapeHtml(L.title)}" loading="lazy" decoding="async">
+        return `<button class="cevbtn" type="button" data-open="${item.id}" aria-label="${escapeHtml(L.title)} — ${t("open")}" title="${escapeHtml(L.title)}">
+          <img src="${IMG}${item.poster}-640.jpg" alt="" loading="lazy" decoding="async">
           <span class="cevt">${escapeHtml(L.title)}</span>
         </button>`;
       }).join("")}</span>
@@ -2189,7 +2189,7 @@ function renderCalendar(){
   const lineup = $("#calLineup");
   lineup.innerHTML = inThis.length
     ? `<span class="cllab">${t("calLineup")}</span>` + inThis.map(x=>
-        `<button class="cline" type="button" data-open="${x.id}"><b>${x.dateISO.slice(5,7)}.${x.dateISO.slice(8,10)}</b><i>${escapeHtml(x[lang].title)}</i></button>`).join("")
+        `<button class="cline" type="button" data-open="${x.id}" aria-label="${escapeHtml(x[lang].title)} — ${t("open")}"><b>${x.dateISO.slice(5,7)}.${x.dateISO.slice(8,10)}</b><i>${escapeHtml(x[lang].title)}</i></button>`).join("")
     : `<span class="clempty">${t("calEmpty")}</span>`;
 
   const tba = base.filter(x=>!x.dateISO).sort((a,b)=> (a.status==="production"?0:1)-(b.status==="production"?0:1));

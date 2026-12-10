@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>PICKLIST mobile check</title>
+<style>
+  body{margin:0;background:#1b1b22;color:#bbb;font:12px/1.4 system-ui,sans-serif;display:flex;gap:20px;padding:18px;align-items:flex-start}
+  figure{margin:0}
+  figcaption{padding:4px 2px 8px;font-family:ui-monospace,monospace}
+  iframe{border:1px solid #444;background:#000;width:390px;height:1500px;display:block}
+  iframe.narrow{width:360px}
+</style>
+</head>
+<body>
+<figure><figcaption>390 × 1500 — 달력</figcaption><iframe id="f390" src="./index.html"></iframe></figure>
+<figure><figcaption>360 × 1500 — 달력</figcaption><iframe id="f360" class="narrow" src="./index.html"></iframe></figure>
+<script>
+  // 미리보기용: iframe 안에서 달력 탭을 눌러 준다 (실사이트 동작에는 영향 없음)
+  ["f390","f360"].forEach(function(id){
+    var f = document.getElementById(id);
+    f.addEventListener("load", function(){
+      try{
+        var d = f.contentDocument;
+        var btn = d.querySelector('[data-view="cal"]');
+        if(btn) btn.click();
+      }catch(e){}
+    });
+  });
+</script>
+</body>
+</html>

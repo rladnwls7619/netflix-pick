@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>넷플릭스 이달의 픽 — 2026년 12월 · 2027년 1월 기대작 13편</title>
-<meta name="description" content="넷플릭스 2026년 12월과 2027년 1월 공개작 13편을 공식 예고편·출연진·줄거리와 함께 정리했습니다. 거주국가·월별 필터, 유저 좋아요와 유튜브 예고편 좋아요 순위 대시보드, 작품별 추천 아이템까지.">
+<title>넷플릭스 이달의 픽 — 2026년 12월 ~ 2027년 2월 기대작 17편</title>
+<meta name="description" content="넷플릭스 2026년 12월부터 2027년 2월까지 공개작 17편을 공식 예고편·출연진·줄거리와 함께 정리했습니다. 거주국가·월별 필터, 달력 보기, 유저 좋아요와 유튜브 예고편 좋아요 순위 대시보드, 작품별 추천 아이템까지.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PICKLIST">
-<meta property="og:title" content="넷플릭스 이달의 픽 — 2026년 12월 · 2027년 1월 기대작 13편">
-<meta property="og:description" content="크로스 2, 천천히 강렬하게, 흑백요리사 시즌3, 푸른길, 클리프 부스, 레이 건, 오만과 편견, 국민 퀴즈, 푸른 눈의 사무라이… 국가·월별 필터와 좋아요 순위 대시보드까지.">
+<meta property="og:title" content="넷플릭스 이달의 픽 — 2026년 12월 ~ 2027년 2월 기대작 17편">
+<meta property="og:description" content="나니아: 마법사의 조카(2.12), THE ONE PIECE(2.4), 순수의 시대(2.18), 파이트 포 84(2.19)까지 — 달력으로 공개일을 훑고, 좋아요 순위로 나란히 비교하세요.">
 <meta property="og:url" content="https://netflix-pick.vercel.app/">
 <meta property="og:image" content="https://netflix-pick.vercel.app/posters/cross2.jpg">
 <link rel="canonical" href="https://netflix-pick.vercel.app/">
@@ -387,6 +387,73 @@
     font-size:12.5px;color:var(--muted);line-height:1.65}
   .rankempty b{display:block;color:var(--text);font-size:13px;margin-bottom:6px}
   .rankfoot{margin:14px 0 0;font-size:10.5px;color:var(--muted2);line-height:1.65}
+  /* ── 달력 뷰 ── */
+  .calwrap{padding:6px 0 10px}
+  .calhead{display:flex;align-items:center;gap:10px;margin:0 0 12px}
+  .cnav{appearance:none;width:36px;height:36px;flex:0 0 auto;border-radius:50%;border:1px solid var(--line);
+    background:rgba(255,255,255,.04);color:var(--text);font:400 19px/1 Pretendard,sans-serif;cursor:pointer;display:grid;place-items:center;transition:.18s}
+  .cnav:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28)}
+  .cnav:disabled{opacity:.28;cursor:default}
+  .clab{flex:1;min-width:0;text-align:center}
+  .clab b{display:block;font-family:'Black Han Sans',Pretendard,sans-serif;font-weight:400;font-size:clamp(18px,5.4vw,24px);letter-spacing:-.01em;line-height:1.15}
+  .clab span{display:block;font-family:'Barlow Condensed',sans-serif;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted2);margin-top:2px}
+  .ctoday{appearance:none;flex:0 0 auto;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);
+    font:600 11px/1 Pretendard,sans-serif;padding:9px 11px;border-radius:999px;cursor:pointer;transition:.18s}
+  .ctoday:hover{color:var(--text);border-color:rgba(255,255,255,.26)}
+  .caldow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:5px}
+  .caldow span{text-align:center;font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted2)}
+  .caldow span:first-child{color:rgba(229,9,20,.75)}
+  .calgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+  .calcell{min-height:112px;border:1px solid var(--line2);border-radius:10px;background:rgba(255,255,255,.02);
+    padding:5px;display:flex;flex-direction:column;gap:3px;min-width:0}
+  .calcell.blank{border:0;background:none}
+  .calcell.today{border-color:rgba(232,195,122,.5);background:rgba(232,195,122,.07)}
+  .cdn{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:.06em;color:var(--muted2);line-height:1}
+  .calcell.today .cdn{color:var(--gold);font-weight:700}
+  .cev{display:grid;gap:3px;min-width:0}
+  .cevbtn{display:block;appearance:none;border:0;background:none;padding:0;margin:0;cursor:pointer;color:inherit;text-align:left;min-width:0}
+  .cevbtn img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:5px;border:1px solid rgba(255,255,255,.1)}
+  .cevbtn .cevt{display:block;font-size:9px;line-height:1.2;color:var(--muted);margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .cevbtn:hover img{border-color:rgba(255,255,255,.4)}
+  .cevbtn:focus-visible{outline:2px solid rgba(229,9,20,.9);outline-offset:2px;border-radius:6px}
+  .calrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0}
+  .calrow .cllab{font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);margin-right:2px}
+  .cline{appearance:none;display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:rgba(255,255,255,.035);
+    color:var(--text);font:600 11.5px/1 Pretendard,sans-serif;padding:8px 11px;border-radius:999px;cursor:pointer;max-width:100%;transition:.18s}
+  .cline:hover{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.08)}
+  .cline b{font-family:'Barlow Condensed',sans-serif;font-size:11px;color:var(--gold);letter-spacing:.06em;font-weight:700}
+  .cline i{font-style:normal;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .clempty{font-size:11.5px;color:var(--muted2)}
+  .caltba{margin:16px 0 0}
+  .cth{font-family:'Barlow Condensed',sans-serif;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted2);
+    display:flex;align-items:center;gap:9px;margin-bottom:9px}
+  .cth::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(255,255,255,.14),transparent)}
+  .cthrow{display:flex;gap:8px;flex-wrap:wrap}
+  .ctcard{appearance:none;display:flex;align-items:center;gap:9px;border:1px dashed var(--line);background:rgba(255,255,255,.02);
+    color:var(--text);padding:7px 11px 7px 7px;border-radius:11px;cursor:pointer;text-align:left;max-width:100%;transition:.18s}
+  .ctcard:hover{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.06)}
+  .ctcard img{width:58px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;flex:0 0 auto}
+  .ctcard .ctn{font-size:12px;font-weight:700;line-height:1.25;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:block;max-width:46vw}
+  .ctcard .ctm{display:block;font-size:10px;color:var(--muted2);margin-top:2px;font-family:'Barlow Condensed',sans-serif;letter-spacing:.1em;text-transform:uppercase}
+  .ctnote{margin:10px 0 0;font-size:10.5px;color:var(--muted2);line-height:1.6}
+  @media(max-width:620px){
+    .calhead{gap:7px;margin-bottom:10px}
+    .cnav{width:32px;height:32px;font-size:17px}
+    .ctoday{padding:8px 9px;font-size:10.5px}
+    .calgrid,.caldow{gap:3px}
+    .calcell{min-height:58px;padding:3px;border-radius:8px;gap:2px}
+    .cdn{font-size:9.5px}
+    .cev{gap:2px}
+    .cevbtn img{border-radius:3px;border:0}
+    .cevbtn .cevt{display:none}
+    .cline{font-size:11px;padding:7px 10px}
+    .ctcard img{width:48px}
+  }
+  @media(max-width:400px){
+    .calcell{min-height:52px;padding:2px}
+    .clab b{font-size:17px}
+  }
+
   @media(max-width:560px){
     #countryRow,#monthRow,#kindRow{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none;padding-bottom:0}
     .chiprow + .chiprow{margin-top:6px}
@@ -445,6 +512,7 @@
   <nav class="filters" aria-label="필터 / Filters">
     <div class="viewtabs" id="viewTabs" role="tablist">
       <button type="button" data-view="grid" role="tab" aria-pressed="true">🎬 <span id="tabGrid">작품</span></button>
+      <button type="button" data-view="cal" role="tab" aria-pressed="false">📅 <span id="tabCal">달력</span></button>
       <button type="button" data-view="rank" role="tab" aria-pressed="false">🏆 <span id="tabRank">인기 순위</span></button>
     </div>
     <div class="chiprow" id="countryRow"></div>
@@ -469,6 +537,19 @@
     <div class="rankscope" id="rankScope"></div>
     <div id="rankBody"></div>
     <p class="rankfoot" id="rankFoot"></p>
+  </section>
+
+  <section class="calwrap" id="calView" hidden aria-live="polite">
+    <div class="calhead">
+      <button class="cnav" type="button" data-calprev id="calPrevBtn" aria-label="이전 달">‹</button>
+      <div class="clab"><b id="calLabel"></b><span id="calSub"></span></div>
+      <button class="cnav" type="button" data-calnext id="calNextBtn" aria-label="다음 달">›</button>
+      <button class="ctoday" type="button" data-caltoday id="calTodayBtn">이번 달</button>
+    </div>
+    <div class="caldow" id="calDow" aria-hidden="true"></div>
+    <div class="calgrid" id="calGrid"></div>
+    <div class="calrow" id="calLineup"></div>
+    <div class="caltba" id="calTba"></div>
   </section>
 
   <section class="adzone" aria-label="광고 영역">
@@ -516,9 +597,9 @@
 const S = {
   ko:{
     brand:"넷플릭스 이달의 기대작",
-    kicker:"DEC 2026 – JAN 2027 · 넷플릭스",
+    kicker:"DEC 2026 – FEB 2027 · 넷플릭스",
     h1:"이달의 <em>기대작</em>",
-    sub:"Netflix 미디어센터(en·ja·ko)와 Tudum, 보도자료에서 2026년 12월 10일 직접 확인한 13편. 한국 5편 · 미국 6편 · 일본 2편을 국가·월로 걸러 보고, 유저 좋아요와 유튜브 예고편 좋아요 순위로 나란히 비교해 보세요.",
+    sub:"Netflix 미디어센터(en·ja·ko)와 Tudum, 보도자료에서 2026년 12월 10일 직접 확인한 17편. 한국 5편 · 미국 9편 · 일본 3편을 국가·월로 걸러 보거나 달력에서 공개일을 훑어보세요. 유저 좋아요와 유튜브 예고편 좋아요 순위도 나란히 비교할 수 있습니다.",
     stCount:"작품", stKr:"한국 작품", stGood:"추천 아이템",
     fMonth:"공개 시기", fKind:"분류",
     mAll:"전체", mNov:"11월", mDec:"12월", mSoon:"제작 중",
@@ -551,7 +632,11 @@ const S = {
     foot2:"<b>고지</b> · 예고편은 넷플릭스 공식 채널 영상만 연결했습니다. 상품 링크는 쿠팡·아마존 제휴 링크이며, 가격·재고는 확인 시점 기준으로 달라질 수 있습니다.",
     foot3:"<b>안내</b> · 줄거리와 관전 포인트는 공개된 작품 정보를 바탕으로 직접 정리한 큐레이션입니다.",
     monthNov:"2026.11", monthDec:"2026.12", monthJan:"2027.01", monthSoon:"제작 중", soonBadge:"COMING",
-    tabGrid:"작품", tabRank:"인기 순위",
+    tabGrid:"작품", tabRank:"인기 순위", tabCal:"달력",
+    calToday:"이번 달", calPrev:"이전 달", calNext:"다음 달",
+    calTba:"공개일 미정", calTbaNote:"넷플릭스가 아직 공개일을 발표하지 않은 작품입니다. 날짜가 나오면 그 달 달력에 바로 올라갑니다.",
+    calEmpty:"이 달에는 아직 공개 확정된 작품이 없습니다.", calLineup:"이 달 공개",
+    calCount:"편", calWeeks:["일","월","화","수","목","금","토"],
     cAll:"전체", cKR:"대한민국", cUS:"미국", cJP:"일본",
     ctyLabel:"거주국가",
     rankKicker:"RANKING · 좋아요 순위",
@@ -587,9 +672,9 @@ const S = {
   },
   en:{
     brand:"This Month on Netflix",
-    kicker:"DEC 2026 – JAN 2027 · NETFLIX",
-    h1:"December's <em>must-sees</em>",
-    sub:"Thirteen titles confirmed on Netflix Media Center (en, ja, ko), Tudum and the Netflix newsroom on Dec 10, 2026 — five from Korea, six from the US and two from Japan. Filter by country and month, then compare them in two like-based rankings.",
+    kicker:"DEC 2026 – FEB 2027 · NETFLIX",
+    h1:"What's coming <em>next</em>",
+    sub:"Seventeen titles confirmed on Netflix Media Center (en, ja, ko), Tudum and the Netflix newsroom on Dec 10, 2026 — five from Korea, nine from the US and three from Japan. Filter by country and month, scan the calendar for release dates, then compare them in two like-based rankings.",
     stCount:"titles", stKr:"Korean", stGood:"picks",
     fMonth:"Release", fKind:"Type",
     mAll:"All", mNov:"Nov", mDec:"Dec", mSoon:"In production",
@@ -622,7 +707,11 @@ const S = {
     foot2:"<b>Disclosure</b> · Trailers link only to official Netflix channels. Product links are Coupang and Amazon affiliate links; prices and stock may change.",
     foot3:"<b>Note</b> · Synopses and viewing notes are original curation based on published title information.",
     monthNov:"Nov 2026", monthDec:"Dec 2026", monthJan:"Jan 2027", monthSoon:"In production", soonBadge:"COMING",
-    tabGrid:"Titles", tabRank:"Rankings",
+    tabGrid:"Titles", tabRank:"Rankings", tabCal:"Calendar",
+    calToday:"This month", calPrev:"Previous month", calNext:"Next month",
+    calTba:"Release date TBA", calTbaNote:"Netflix has not announced a release date for these yet. They move onto the calendar as soon as one is dated.",
+    calEmpty:"No confirmed releases this month yet.", calLineup:"Out this month",
+    calCount:"titles", calWeeks:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
     cAll:"All", cKR:"Korea", cUS:"US", cJP:"Japan",
     ctyLabel:"Country",
     rankKicker:"RANKING · BY LIKES",
@@ -1143,6 +1232,134 @@ const TITLES = [
     ]
   },
   trailer:{ko:"사카모토 데이즈 2기 | 공식 예고편 | Netflix Anime", en:"SAKAMOTO DAYS Season 2 | Official Trailer | Netflix Anime", url:"https://www.youtube.com/watch?v=EwWkyHaSmkE"},
+},
+{
+  id:"narnia", poster:"narnia", month:"feb", kind:"movie", dateISO:"2027-02-12", status:"upcoming", countries:["US","GLOBAL"],
+  ko:{
+    title:"나니아: 마법사의 조카", sub:"Narnia: The Magician's Nephew · 넷플릭스 4.02", badge:"2027.02.12 극장",
+    genre:"판타지 · 모험", runtime:"장편 영화 (IMAX·극장 개봉)",
+    maker:"그레타 거윅 (각본·연출) · C. S. 루이스 원작 · 마크 고든·에이미 파스칼 제작",
+    cast:["데이비드 매케나 (디고리)","베아트리스 캠벨 (폴리)","에마 매키 (자디스)","대니얼 크레이그 (앤드루 커털리)","메릴 스트립 (아슬란 목소리)","캐리 멀리건","키어런 하인즈","코브나 홀드브룩스미스"],
+    syn:"어머니가 앓아누운 소년 디고리와 이웃집 소녀 폴리가 집 사이 다락벽을 지나 삼촌 앤드루 커털리의 서재로 들어간다. 그곳에서 이상한 반지 두 개를 발견하고, 반지는 두 아이를 세계들 사이의 숲으로 데려간다. 숲의 연못 하나가 아직 이름도 없는 세계로 통한다는 걸 안 디고리는 호기심에 반지를 건드리고, 죽어가는 세계의 마지막 여왕 자디스를 런던 한복판으로 불러들인다. 아이들은 자기 실수를 되돌리려 다시 어둠 속으로 향하고, 그곳에서 사자 아슬란이 노래를 시작한다. 노래가 빛과 풀과 강을 만들고, 그 노래가 나니아가 된다.",
+    pts:[
+      "《나니아 연대기》에서 시간상 맨 처음 이야기다. 옷장도, 하얀 마녀의 겨울도 아직 없다. 영화는 세계가 태어나는 장면, 아슬란이 노래로 나니아를 만들어 내는 장면을 클라이맥스로 둔다. 원작을 아는 사람에게는 배경 설명이, 처음 보는 사람에게는 기원 그 자체가 되는 구조다.",
+      "그레타 거윅이 각본과 연출을 맡고, 음악은 《바비》의 마크 론슨과 앤드루 와이엇이 썼다. 예고편에 레드 제플린의 Stairway to Heaven이 깔린 것도 이 영화의 성격을 말해 준다. 밴드가 영화 예고편에 이 곡을 내준 첫 사례이고, 거윅이 직접 로버트 플랜트와 지미 페이지를 설득해 얻어낸 허락이라고 한다.",
+      "넷플릭스가 처음으로 전 세계에 넓게 거는 극장 개봉작이다. 한국에서는 2월 12일 극장에서 먼저 보고, 넷플릭스 공개는 4월 2일이다. 넷플릭스 영화로는 처음으로 45일 이상의 극장 상영 기간을 두는 방식이라, 극장에 못 갔을 때 아쉬움이 오래 남을 수 있다. 프랑스만 규제 때문에 극장 개봉 없이 4월 2일 서비스로 바로 풀린다."
+    ],
+    products:[
+      {name:"나니아 나라 이야기 세트 (전7권) — 시공주니어", price:"90,000원", why:"영화가 옮긴 『마법사의 조카』가 이 일곱 권의 첫 번째 이야기다. 극장에서 본 장면이 어디서 시작됐는지 궁금해지면 1권부터 펴면 된다.", store:"coupang", q:"나니아 나라 이야기 세트 시공주니어"},
+      {name:"The Chronicles of Narnia Boxed Set (HarperCollins, 영문 7권)", price:"$54.04", why:"영어 원서로 읽으면 아슬란의 노래와 자디스의 대사가 번역에서 빠진 리듬 그대로 남는다. 예고편의 Have you ever seen a world born?도 원문 그대로다.", store:"amazon", url:"https://www.amazon.com/dp/0064471195?tag=oscartechnews-20"}
+    ]
+  },
+  en:{
+    title:"Narnia: The Magician's Nephew", sub:"나니아: 마법사의 조카 · Netflix Apr 2", badge:"In theatres Feb 12",
+    genre:"Fantasy · Adventure", runtime:"Feature film (IMAX and theatres)",
+    maker:"Greta Gerwig (writer/director) · based on C. S. Lewis · produced by Mark Gordon, Amy Pascal, Vincent Sieber-Smith and Gerwig",
+    cast:["David McKenna (Digory)","Beatrice Campbell (Polly)","Emma Mackey (Jadis)","Daniel Craig (Uncle Andrew)","Meryl Streep (voice of Aslan)","Carey Mulligan","Ciarán Hinds","Kobna Holdbrook-Smith"],
+    syn:"Digory, whose mother is ill, and his neighbour Polly crawl through the attic wall into his uncle Andrew's study and find two strange rings. The rings carry them to a wood between the worlds, where a pool leads somewhere that does not exist yet. Curious, Digory wakes Jadis — the last queen of a dying world — and brings her back into London, and the children have to undo it by walking into the dark. There, Aslan begins to sing, and the song becomes Narnia.",
+    pts:[
+      "This is the Narnia story that comes before the wardrobe: no lamppost, no endless winter, just a world being made. Gerwig builds to the creation itself — Aslan singing light, grass and rivers into being — so the film is an origin story for people who read the books and an explanation for everyone else.",
+      "Gerwig wrote and directed; the score is by Mark Ronson and Andrew Wyatt, who did Barbie with her. The trailer runs on Led Zeppelin's Stairway to Heaven — the first time the band has licensed the song for a film trailer, after Gerwig asked Robert Plant and Jimmy Page herself.",
+      "It is Netflix's first wide global theatrical release: in theatres from Feb 12, with a minimum 45-day window, then on Netflix Apr 2. France is the exception — local rules keep it off French screens, so it lands there on the service on the same day."
+    ],
+    products:[
+      {name:"The Chronicles of Narnia Boxed Set (HarperCollins, 7 paperbacks)", price:"$54.04", why:"The Magician's Nephew is book one of the seven, and the one this film adapts. Read it first and the wardrobe in the trailer stops being a prop and starts being a promise.", store:"amazon", url:"https://www.amazon.com/dp/0064471195?tag=oscartechnews-20"},
+      {name:"나니아 나라 이야기 세트 (Korean, 7 volumes, Sigong Junior)", price:"₩90,000", why:"The Korean edition readers are going back to this winter; volume one is the film's source, in a translation written for children and adults both.", store:"coupang", q:"나니아 나라 이야기 세트 시공주니어"}
+    ]
+  },
+  trailer:{ko:"나니아: 마법사의 조카 | 공식 예고편 | Netflix", en:"NARNIA: THE MAGICIAN'S NEPHEW | Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=gDJ-ini7fF0"},
+},
+{
+  id:"onepiece", poster:"onepiece", month:"feb", kind:"series", dateISO:"2027-02-04", status:"upcoming", countries:["JP","GLOBAL"],
+  ko:{
+    title:"THE ONE PIECE", sub:"ONE PIECE 리메이크 · 7부작", badge:"2027.02.04 공개",
+    genre:"애니메이션 · 모험", runtime:"7부작 (약 300분, 전편 동시 공개)",
+    maker:"코이즈카 마사시 (연출) · WIT 스튜디오 · 슈에이샤·후지TV·토에이 애니메이션 공동 제작",
+    cast:["자이리 (루피 · 영어 음성)","조너선 하 (조로)","캣 프로타노 (나미)","제노 로빈슨 (우솝)","라이언 콜트 레비 (상디)","블라이드 멜린 (샹크스)","벤 디스킨 (버기)"],
+    syn:"해적왕 골 D. 로저가 남긴 보물 원피스를 둘러싸고 대해적 시대가 열린 바다. 고무처럼 늘어나는 몸을 갖게 된 소년 몽키 D. 루피는 밀짚모자를 쓰고 자기 배를 구해 바다로 나가려 한다. 첫 항해에서 해적 사냥꾼 조로, 도둑 나미, 거짓말쟁이 우솝, 요리사 상디를 차례로 만나 밀짚모자 해적단을 만드는 것까지가 이번 시즌이다.",
+    pts:[
+      "1999년에 시작한 원작 애니메이션은 지금도 방영 중이다. 이 작품은 그 리메이크로, 1화부터 다시 시작해 첫 50화(East Blue 사가)를 7개 에피소드, 약 300분에 담는다. 1,100화가 넘는 원작을 앞에 두고 시작을 망설였던 사람에게는 이만한 입구가 없다.",
+      "제작은 WIT 스튜디오(《진격의 거인》 1~3기, 《스파이 패밀리》)가 맡았고 연출은 코이즈카 마사시, 각본 구성은 다키시모토 타쿠, 캐릭터 디자인은 아사노 쿄지와 혼다 타카토시다. 슈에이샤·후지TV·토에이 애니메이션과 함께 만든다고 공식 발표에 적혀 있다.",
+      "2월 4일 7개 에피소드가 한꺼번에 공개된다. 같은 해 넷플릭스 실사판 시즌3도 예고돼 있어서, 2027년에는 원작 만화와 리메이크 애니메이션, 실사판 세 가지가 동시에 도는 해가 된다. 영어 음성은 루피 역에 자이리(《스티븐 유니버스》)를 비롯해 새로 캐스팅됐다."
+    ],
+    products:[
+      {name:"원피스 1: 동터오는 모험 시대 (대원씨아이)", price:"4,950원", why:"리메이크가 다시 시작하는 지점이 정확히 이 1권이다. 새 애니메이션을 보기 전에 원작 첫 권의 속도를 먼저 확인해 보면 비교가 재미있어진다.", store:"coupang", q:"원피스 1 동터오는 모험 시대 대원씨아이"},
+      {name:"One Piece, Vol. 1 (VIZ Media, 영문판)", price:"$8.93", why:"East Blue 사가의 시작. 새 시리즈가 50화까지 간다고 하니, 영어로는 이 한 권이 그 출발점이다.", store:"amazon", url:"https://www.amazon.com/dp/1569319014?tag=oscartechnews-20"}
+    ]
+  },
+  en:{
+    title:"THE ONE PIECE", sub:"ONE PIECE, remade from chapter one · 7 episodes", badge:"Feb 4",
+    genre:"Animation · Adventure", runtime:"7 episodes (about 300 min, all at once)",
+    maker:"Masashi Koizuka (director) · WIT Studio · with Shueisha, Fuji TV and Toei Animation",
+    cast:["Zyri (Luffy)","Jonathon Ha (Zoro)","Cat Protano (Nami)","Zeno Robinson (Usopp)","Ryan Colt Levy (Sanji)","Blythe Melin (Shanks)","Ben Diskin (Buggy)"],
+    syn:"A great pirate era opened over the treasure One Piece, left behind by the pirate king Gol D. Roger. Monkey D. Luffy, a boy whose body stretches like rubber, sets out to save his own boat and find it. Along the first stretch of the voyage he picks up the pirate hunter Zoro, the thief Nami, the liar Usopp and the cook Sanji — and the Straw Hats exist.",
+    pts:[
+      "The original anime started in 1999 and is still running. This is a remake that begins again at chapter one and compresses the first 50 chapters — the East Blue saga — into seven episodes and about 300 minutes. If 1,100-plus episodes were the reason you never started, this is the way in.",
+      "WIT Studio (Attack on Titan seasons 1–3, Spy x Family) produces, with Masashi Koizuka directing, Taku Kishimoto on series composition and Kyoji Asano and Takatoshi Honda on character design. Shueisha, Fuji TV and Toei Animation are credited as partners.",
+      "All seven episodes arrive on Feb 4. The live-action series returns for season 3 the same year, which makes 2027 the year One Piece runs in three versions at once — manga, remake, live action. The English dub is newly cast, with Zyri (Steven Universe) as Luffy."
+    ],
+    products:[
+      {name:"One Piece, Vol. 1 — Eiichiro Oda (VIZ Media)", price:"$8.93", why:"The remake restarts exactly here. Read volume one first and the new series becomes a comparison rather than a substitute.", store:"amazon", url:"https://www.amazon.com/dp/1569319014?tag=oscartechnews-20"},
+      {name:"원피스 1: 동터오는 모험 시대 (Korean, Daewon CI)", price:"₩4,950", why:"The Korean volume one — same starting point, and the edition most Korean readers grew up with.", store:"coupang", q:"원피스 1 동터오는 모험 시대 대원씨아이"}
+    ]
+  },
+  trailer:{ko:"THE ONE PIECE | 공식 예고편 | Netflix", en:"THE ONE PIECE | Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=Dh8wBxUv3Is"},
+},
+{
+  id:"ageinnocence", poster:"ageinnocence", month:"feb", kind:"series", dateISO:"2027-02-18", status:"upcoming", countries:["US","GLOBAL"],
+  ko:{
+    title:"순수의 시대", sub:"The Age of Innocence · 8부작", badge:"2027.02.18 공개",
+    genre:"시대극 · 로맨스", runtime:"8부작 (전편 동시 공개)",
+    maker:"엠마 프로스트 (각본·총괄제작) · 에디스 워튼 원작",
+    cast:["카밀라 모론 (엘런 올렌스카)","크리스틴 프로세스 (메이 웰랜드)","벤 래드클리프 (뉴랜드 아처)","마고 마틴데일","피오나 글래스콧","존 라이트","벨린다 브로밀로"],
+    syn:"1870년대 뉴욕. 변호사 뉴랜드 아처는 사교계가 인정하는 약혼녀 메이 웰랜드와 결혼을 앞두고 있다. 그 사이 메이의 사촌 엘런 올렌스카 백작부인이 폴란드 귀족 남편과의 결혼을 끝내겠다며 스캔들 속에 뉴욕으로 돌아온다. 어릴 적부터 알던 엘런에게 마음이 움직이지만, 뉴랜드는 매번 사교계가 정해 둔 규칙 쪽으로 한 걸음 물러난다.",
+    pts:["원작은 에디스 워튼이 1920년에 쓴 소설이고, 이듬해 여성 최초로 퓰리처상을 받았다. 드라마는 8부작으로 늘려 삼각관계의 대화와 침묵을 오래 들여다본다. 각본과 총괄제작은 《더 화이트 퀸》의 엠마 프로스트가 맡았다.","카밀라 모론이 스캔들 속의 백작부인 엘런, 크리스틴 프로세스가 약혼녀 메이, 벤 래드클리프가 뉴랜드를 맡았다. 프로스트는 공개 인터뷰에서 이 이야기를 마음을 따를지 의무와 관습에 머물지의 선택이라고 요약했다. 드라마가 어디에 무게를 두는지 그 한 문장에 다 있다.","1870년대 뉴욕을 세우는 데 들어간 드레스와 오페라 박스, 촛불 조명은 그 자체로 볼거리다. 그런데 이 드라마가 던지는 질문은 지금 것에 가깝다. 결혼을 앞둔 사람의 마음이 다른 곳으로 갔을 때, 사회가 허락하는 선택지는 몇 개인가."],
+    products:[
+      {name:"순수의 시대 — 이디스 워튼 (민음사 세계문학전집 183)", price:"12,600원", why:"드라마가 8부작으로 늘여 놓은 삼각관계의 원형. 460쪽이라 주말 하나면 결말까지 가고, 결말을 알아도 마지막 장면이 아프다.", store:"coupang", q:"순수의 시대 민음사"},
+      {name:"The Age of Innocence (Wordsworth Classics, 영문판)", price:"$6.32", why:"8부작을 다 본 뒤 원작의 문장으로 돌아가기 좋은 얇은 판본. 뉴욕 사교계의 대화는 번역보다 원문이 더 독하다.", store:"amazon", url:"https://www.amazon.com/dp/1853262102?tag=oscartechnews-20"}
+    ]
+  },
+  en:{
+    title:"The Age of Innocence", sub:"순수의 시대 · 8 episodes", badge:"Feb 18",
+    genre:"Period drama · Romance", runtime:"8 episodes (all at once)",
+    maker:"Emma Frost (writer/showrunner) · based on Edith Wharton",
+    cast:["Camila Morrone (Ellen Olenska)","Kristine Froseth (May Welland)","Ben Radcliffe (Newland Archer)","Margo Martindale","Fiona Glascott","John Light","Belinda Bromilow"],
+    syn:"New York in the 1870s. Newland Archer, a gentleman lawyer, is engaged to May Welland — the right girl, from the right family. Then May's cousin, Countess Ellen Olenska, comes home under a cloud of scandal, having left a Polish nobleman and wanting a divorce. Newland knew Ellen as a child, falls in love with her, and each time steps back toward what society has already decided for him.",
+    pts:["Edith Wharton published the novel in 1920 and became the first woman to win the Pulitzer for it the next year. Emma Frost (The White Queen) writes and showruns all eight episodes, which stretch the triangle out so the silences get as much room as the arguments.","Camila Morrone is Ellen, the countess with a scandal attached; Kristine Froseth is May; Ben Radcliffe is Newland. Frost has described the story as the choice between following your heart and staying with duty and convention — one sentence that tells you where this adaptation puts its weight.","The 1870s New York on screen — the dresses, the opera boxes, the candlelight — is a pleasure on its own. The question underneath is a current one: when your heart goes somewhere else just before a wedding, how many choices does society actually allow?"],
+    products:[
+      {name:"The Age of Innocence — Edith Wharton (Wordsworth Classics)", price:"$6.32", why:"A slim edition to read after the finale. On the page the society talk cuts harder than it can on screen.", store:"amazon", url:"https://www.amazon.com/dp/1853262102?tag=oscartechnews-20"},
+      {name:"순수의 시대 — 이디스 워튼 (Korean, Minumsa World Literature 183)", price:"₩12,600", why:"The Korean translation of the novel the series is built on, in the edition most Korean readers own.", store:"coupang", q:"순수의 시대 민음사"}
+    ]
+  },
+  trailer:null,
+},
+{
+  id:"fight84", poster:"fight84", month:"feb", kind:"movie", dateISO:"2027-02-19", status:"upcoming", countries:["US","GLOBAL"],
+  ko:{
+    title:"파이트 포 84", sub:"Fight for '84 · 실화", badge:"2027.02.19 공개",
+    genre:"스포츠 · 드라마", runtime:"장편 영화",
+    maker:"안드레스 바이스 (연출) · 안드레아 버로프·존 게이틴스·앤디 와이스 (각본)",
+    cast:["제이미 폭스 (루즈벨트 샌더스)","말라카이 비즐리","셰이 위검","댄 페롤트"],
+    syn:"1980년, 미국 올림픽 복싱 대표팀을 태운 비행기가 추락해 선수들이 숨진다. 4년 뒤 로스앤젤레스 올림픽을 앞두고 코치 루즈벨트 샌더스가 팀을 처음부터 다시 세우라는 요청을 받는다. 링에 세울 선수도, 예산도, 시간도 넉넉하지 않은 상태에서 그는 4년을 훈련에 건다. 1984년 대표팀은 올림픽 복싱 역사상 가장 많은 메달을 가져온다.",
+    pts:["실화가 바탕이다. 1980년 비행기 사고로 미국 올림픽 복싱 대표팀이 숨진 뒤, 새로 온 코치가 팀을 재건해 1984년 LA 올림픽에서 올림픽 복싱 사상 최다 메달을 냈다는 이야기다.","제이미 폭스가 코치 루즈벨트 샌더스를 맡고, 《나르코스》와 《그리셀다》의 안드레스 바이스가 연출했다. 각본은 《스트레이트 아웃 오브 컴턴》의 안드레아 버로프, 《플라이트》의 존 게이틴스, 앤디 와이스가 함께 썼다.","그래서 이 영화의 긴장은 결승전 한 경기보다 4년을 버틸 사람을 고르는 일에 걸린다. 권투 장면을 기다리기보다 체육관에서 누가 남는지를 보게 되는 영화다."],
+    products:[
+      {name:"에버라스트 파워락 V2 트레이닝 글러브 (14온스)", price:null, why:"영화 속 체육관 훈련 장면을 보고 나면 손이 근질거린다. 14온스는 샌드백 기본 훈련에 가장 무난한 무게다.", store:"coupang", q:"에버라스트 파워락 V2 트레이닝 글러브"},
+      {name:"Everlast Powerlock 2 Hook & Loop Boxing Gloves", price:"$64.99", why:"The glove shape the gym scenes are built around; 14oz is the standard training size if you want to hit a bag after the credits.", store:"amazon", url:"https://www.amazon.com/dp/B08XZTPB7K?tag=oscartechnews-20"}
+    ]
+  },
+  en:{
+    title:"Fight for '84", sub:"파이트 포 84 · based on a true story", badge:"Feb 19",
+    genre:"Sports · Drama", runtime:"Feature film",
+    maker:"Andrés Baiz (director) · Andrea Berloff, John Gatins and Andy Weiss (writers)",
+    cast:["Jamie Foxx (Roosevelt Sanders)","Malachi Beasley","Shea Whigham","Dan Perrault"],
+    syn:"In 1980 the plane carrying the US Olympic boxing team goes down and the team is gone. Four years out from Los Angeles, a coach named Roosevelt Sanders is asked to rebuild it from nothing — no roster, no budget, no time to spare — and puts the four years into training. At the 1984 Games the team wins more medals than any boxing team in Olympic history.",
+    pts:["It is a true story: after the 1980 plane crash killed the US Olympic boxing team, a new coach rebuilt the programme and took it to the 1984 Los Angeles Games, where it won the most medals in Olympic boxing history.","Jamie Foxx plays coach Roosevelt Sanders, with Andrés Baiz (Narcos, Griselda) directing and a script by Andrea Berloff (Straight Outta Compton), John Gatins (Flight) and Andy Weiss.","Which is why the tension sits in the four years rather than the final bout: choosing who can still be there in 1984 is the drama. You end up watching who stays in the gym, not who wins the fight."],
+    products:[
+      {name:"Everlast Powerlock 2 Hook & Loop Boxing Gloves", price:"$64.99", why:"The training glove the gym scenes are built around. 14oz is the standard size for bag work if the film leaves you wanting a round.", store:"amazon", url:"https://www.amazon.com/dp/B08XZTPB7K?tag=oscartechnews-20"},
+      {name:"에버라스트 파워락 V2 트레이닝 글러브 (Coupang, Korea)", price:null, why:"The Korean listing of the same training glove, for anyone who would rather not import a pair.", store:"coupang", q:"에버라스트 파워락 V2 트레이닝 글러브"}
+    ]
+  },
+  trailer:null,
 }
 ];
 
@@ -1168,7 +1385,7 @@ function t(k){ return S[lang][k]; }
    웹(Vercel·GitHub Pages)에서는 열 때마다 stats.json을 다시 읽어 덮어쓰고,
    미니앱(오프라인)에서는 아래에 내장된 마지막 조회값을 그대로 씁니다. */
 const YTSTATS = {
-  updatedAt: "2026-12-10T00:21:56.000Z",
+  updatedAt: "2026-12-10T01:05:00.000Z",
   source: "youtube.com/watch — 공식 예고편 페이지",
   titles: {
     cross2:{videoId:"bAygxXqKlLk", likes:548, updatedAt:"2026-12-10T00:05:48.000Z"},
@@ -1183,7 +1400,11 @@ const YTSTATS = {
     thetake:{videoId:"XR0zx5NUu-I", likes:149606, updatedAt:"2026-12-10T00:06:03.000Z"},
     blueeye:{videoId:"fW6mHTk-XAk", likes:24251, updatedAt:"2026-12-10T00:06:05.000Z"},
     sakamoto:{videoId:"EwWkyHaSmkE", likes:24649, updatedAt:"2026-12-10T00:06:07.000Z"},
-    ccw3:{videoId:"orboqg1oHnI", likes:7150, updatedAt:"2026-12-10T00:21:56.000Z"}
+    ccw3:{videoId:"orboqg1oHnI", likes:7150, updatedAt:"2026-12-10T00:21:56.000Z"},
+    narnia:{videoId:"gDJ-ini7fF0", likes:117832, updatedAt:"2026-12-10T01:05:00.000Z"},
+    onepiece:{videoId:"Dh8wBxUv3Is", likes:94109, updatedAt:"2026-12-10T01:05:00.000Z"},
+    ageinnocence:{videoId:null, likes:null, updatedAt:null},
+    fight84:{videoId:null, likes:null, updatedAt:null}
   }
 };
 function ytOf(item){
@@ -1704,8 +1925,23 @@ function voted(id){
   if(ONLINE_DB() && u) return !!COMMUNITY.likeMine[id];
   return LS.get("np_vote_"+id,"0")==="1";
 }
+const MONTH_WORDS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+function monthISO(m){
+  const d = TITLES.filter(x=>x.month===m && x.dateISO).map(x=>x.dateISO).sort()[0];
+  return d ? d.slice(0,7) : null;
+}
 function monthLabel(m){
-  return m==="nov"? S[lang].monthNov : m==="dec"? S[lang].monthDec : m==="jan"? S[lang].monthJan : S[lang].monthSoon;
+  if(m==="soon") return S[lang].monthSoon;
+  const iso = monthISO(m);
+  if(!iso) return String(m).toUpperCase();
+  return lang==="ko" ? iso.replace("-",".") : MONTH_WORDS[(+iso.slice(5,7))-1] + " " + iso.slice(0,4);
+}
+/* 데이터에 있는 달만 순서대로 뽑아 씀. 2027.02처럼 새 달이 생기면 탭도 저절로 생긴다. */
+function monthKeys(){
+  const keys = [];
+  TITLES.forEach(x=>{ if(keys.indexOf(x.month)<0) keys.push(x.month); });
+  const sortKey = m => monthISO(m) || "9999-12";
+  return keys.sort((a,b)=>{ const x=sortKey(a), y=sortKey(b); return x<y ? -1 : x>y ? 1 : 0; });
 }
 const COUNTRY_LABEL = () => ({all:t("cAll"), KR:t("cKR"), US:t("cUS"), JP:t("cJP")});
 const COUNTRY_FLAG = {all:"🌐", KR:"🇰🇷", US:"🇺🇸", JP:"🇯🇵"};
@@ -1785,7 +2021,7 @@ function renderFilters(){
     k, l:ctyLabel(k),
     n: k==="all" ? cBase.length : cBase.filter(x=>(x.countries||[]).indexOf(k)>=0).length
   }));
-  const months = ["all","nov","dec","jan","soon"].map(k=>({
+  const months = ["all"].concat(monthKeys()).map(k=>({
     k, l: k==="all" ? t("mAll") : monthLabel(k),
     n: k==="all" ? mBase.length : mBase.filter(x=>x.month===k).length
   }));
@@ -1798,13 +2034,13 @@ function renderFilters(){
   $("#countryRow").innerHTML = countries.map(c=>
     `<button class="chip cty" type="button" data-fc="${c.k}" aria-pressed="${fCountry===c.k}" aria-label="${t("ctyLabel")} ${c.l}">${c.l}<span class="n">${c.n}</span></button>`).join("");
   $("#monthRow").innerHTML = months.map(m=>
-    `<button class="chip" type="button" data-fm="${m.k}" aria-pressed="${fMonth===m.k}">${m.l}<span class="n">${m.n}</span></button>`).join("");
-  $("#kindRow").innerHTML = kinds.map(k=>
+    `<button class="chip" type="button" data-fm="${m.k}" aria-pressed="${fMonth===m.k}">${m.l}<span class="n">${m.n}</span></button>`).join("");  $("#kindRow").innerHTML = kinds.map(k=>
     `<button class="chip" type="button" data-fk="${k.k}" aria-pressed="${fKind===k.k}">${k.l}<span class="n">${k.n}</span></button>`).join("");
   $$("#countryRow .chip").forEach(b=>b.onclick=()=>{ fCountry=b.dataset.fc; renderFilters(); renderGrid(); });
-  $$("#monthRow .chip").forEach(b=>b.onclick=()=>{ fMonth=b.dataset.fm; renderFilters(); renderGrid(); });
+  $$("#monthRow .chip").forEach(b=>b.onclick=()=>{ fMonth=b.dataset.fm; if(view==="cal") jumpCalToMonth(fMonth); renderFilters(); renderGrid(); });
   $$("#kindRow .chip").forEach(b=>b.onclick=()=>{ fKind=b.dataset.fk; renderFilters(); renderGrid(); });
   $("#tabGrid").textContent = t("tabGrid");
+  $("#tabCal").textContent = t("tabCal");
   $("#tabRank").textContent = t("tabRank");
   $$("#viewTabs button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.view===view)));
 }
@@ -1844,11 +2080,13 @@ function cardHTML(item){
 
 function renderGrid(){
   const list = filterList();
-  const grid = $("#grid"), rv = $("#rankView");
-  const isRank = view === "rank";
+  const grid = $("#grid"), rv = $("#rankView"), cv = $("#calView");
+  const isRank = view === "rank", isCal = view === "cal";
   if(rv) rv.hidden = !isRank;
-  if(grid) grid.hidden = isRank;
+  if(cv) cv.hidden = !isCal;
+  if(grid) grid.hidden = isRank || isCal;
   if(isRank){ renderRanking(); return; }
+  if(isCal){ renderCalendar(); return; }
   if(!list.length){
     grid.innerHTML = `<div style="grid-column:1/-1;padding:34px 0;text-align:center;color:var(--muted2);font-size:13px">${lang==="ko"?"해당 조건의 작품이 없습니다.":"No titles match this filter."}</div>`;
   } else {
@@ -1856,6 +2094,117 @@ function renderGrid(){
     $$("[data-open]",grid).forEach(b=>b.onclick=()=>openSheet(b.dataset.open));
     $$("[data-vote]",grid).forEach(b=>b.onclick=()=>toggleVote(b.dataset.vote));
   }
+}
+
+/* ─────────────── 달력 뷰 ─────────────── */
+const pad2 = n => String(n).padStart(2,"0");
+let calY = 0, calM = 0, calReady = false;
+function calBounds(){
+  const ms = [];
+  TITLES.forEach(x=>{ if(x.dateISO){ const k = x.dateISO.slice(0,7); if(ms.indexOf(k)<0) ms.push(k); } });
+  ms.sort();
+  return ms;
+}
+function setCalCursor(y, m){ calY = y; calM = m; }
+function jumpCalToMonth(m){
+  if(m==="all") return;
+  const iso = monthISO(m);
+  if(!iso) return;
+  setCalCursor(+iso.slice(0,4), (+iso.slice(5,7))-1);
+}
+function initCalCursor(){
+  const ms = calBounds();
+  const now = new Date();
+  if(!ms.length){ setCalCursor(now.getFullYear(), now.getMonth()); calReady = true; return; }
+  const cur = `${now.getFullYear()}-${pad2(now.getMonth()+1)}`;
+  let pick = ms[0];
+  if(fMonth!=="all"){
+    const fm = monthISO(fMonth);
+    if(fm) pick = fm;
+  } else if(cur >= ms[0] && cur <= ms[ms.length-1]){
+    pick = cur;
+  } else if(cur > ms[ms.length-1]){
+    pick = ms[ms.length-1];
+  }
+  setCalCursor(+pick.slice(0,4), (+pick.slice(5,7))-1);
+  calReady = true;
+}
+function shiftCal(step){
+  const ms = calBounds();
+  const d = new Date(calY, calM + step, 1);
+  const key = `${d.getFullYear()}-${pad2(d.getMonth()+1)}`;
+  if(ms.length && (key < ms[0] || key > ms[ms.length-1])) return;
+  setCalCursor(d.getFullYear(), d.getMonth());
+  renderCalendar();
+}
+function renderCalendar(){
+  const wrap = $("#calView");
+  if(!wrap) return;
+  if(!calReady) initCalCursor();
+  const base = TITLES.filter(x=>inCountry(x) && inKind(x));
+  const mKey = `${calY}-${pad2(calM+1)}`;
+  const inThis = base.filter(x=>x.dateISO && x.dateISO.slice(0,7)===mKey)
+    .sort((a,b)=>a.dateISO.localeCompare(b.dateISO));
+  const ms = calBounds();
+  const prevKey = ms.length ? (()=>{ const d=new Date(calY,calM-1,1); return `${d.getFullYear()}-${pad2(d.getMonth()+1)}`; })() : mKey;
+  const nextKey = ms.length ? (()=>{ const d=new Date(calY,calM+1,1); return `${d.getFullYear()}-${pad2(d.getMonth()+1)}`; })() : mKey;
+
+  $("#calLabel").textContent = lang==="ko"
+    ? `${calY}년 ${calM+1}월`
+    : new Date(calY, calM, 1).toLocaleDateString("en-US",{month:"long", year:"numeric"});
+  $("#calSub").textContent = lang==="ko"
+    ? `${inThis.length}${t("calCount")}`
+    : `${inThis.length} ${t("calCount")}`;
+  const pv = $("#calPrevBtn"), nx = $("#calNextBtn");
+  if(pv){ pv.disabled = ms.length ? (prevKey < ms[0]) : true; pv.setAttribute("aria-label", t("calPrev")); }
+  if(nx){ nx.disabled = ms.length ? (nextKey > ms[ms.length-1]) : true; nx.setAttribute("aria-label", t("calNext")); }
+  $("#calTodayBtn").textContent = t("calToday");
+
+  $("#calDow").innerHTML = t("calWeeks").map(w=>`<span>${w}</span>`).join("");
+
+  const first = new Date(calY, calM, 1);
+  const startDow = first.getDay();
+  const days = new Date(calY, calM+1, 0).getDate();
+  const now = new Date();
+  const todayKey = `${now.getFullYear()}-${pad2(now.getMonth()+1)}-${pad2(now.getDate())}`;
+  let html = "";
+  for(let i=0;i<startDow;i++) html += `<div class="calcell blank" aria-hidden="true"></div>`;
+  for(let d=1; d<=days; d++){
+    const iso = `${mKey}-${pad2(d)}`;
+    const evs = inThis.filter(x=>x.dateISO===iso);
+    const isToday = iso===todayKey;
+    html += `<div class="calcell${isToday?" today":""}"${isToday?' aria-current="date"':""}>
+      <span class="cdn">${d}</span>
+      <span class="cev">${evs.map(item=>{
+        const L = item[lang];
+        return `<button class="cevbtn" type="button" data-open="${item.id}" title="${escapeHtml(L.title)} — ${t("open")}">
+          <img src="${IMG}${item.poster}-640.jpg" alt="${escapeHtml(L.title)}" loading="lazy" decoding="async">
+          <span class="cevt">${escapeHtml(L.title)}</span>
+        </button>`;
+      }).join("")}</span>
+    </div>`;
+  }
+  $("#calGrid").innerHTML = html;
+
+  const lineup = $("#calLineup");
+  lineup.innerHTML = inThis.length
+    ? `<span class="cllab">${t("calLineup")}</span>` + inThis.map(x=>
+        `<button class="cline" type="button" data-open="${x.id}"><b>${x.dateISO.slice(5,7)}.${x.dateISO.slice(8,10)}</b><i>${escapeHtml(x[lang].title)}</i></button>`).join("")
+    : `<span class="clempty">${t("calEmpty")}</span>`;
+
+  const tba = base.filter(x=>!x.dateISO).sort((a,b)=> (a.status==="production"?0:1)-(b.status==="production"?0:1));
+  const tbaBox = $("#calTba");
+  tbaBox.innerHTML = tba.length
+    ? `<div class="cth">${t("calTba")}</div>
+       <div class="cthrow">${tba.map(x=>`
+         <button class="ctcard" type="button" data-open="${x.id}">
+           <img src="${IMG}${x.poster}-640.jpg" alt="" loading="lazy" decoding="async">
+           <span><span class="ctn">${escapeHtml(x[lang].title)}</span><span class="ctm">${monthLabel(x.month)}</span></span>
+         </button>`).join("")}</div>
+       <p class="ctnote">${t("calTbaNote")}</p>`
+    : "";
+
+  $$("#calView [data-open]").forEach(b=>b.onclick=()=>openSheet(b.dataset.open));
 }
 
 /* ─────────────── 순위 대시보드 ─────────────── */
@@ -2117,11 +2466,15 @@ $$(".lang button").forEach(b=>{
 $$("#viewTabs button").forEach(b=>{
   b.onclick = ()=>{
     view = b.dataset.view;
+    if(view==="cal") initCalCursor();
     renderFilters();
     renderGrid();
     window.scrollTo({top:0, behavior:"smooth"});
   };
 });
+$("#calPrevBtn").onclick = ()=> shiftCal(-1);
+$("#calNextBtn").onclick = ()=> shiftCal(1);
+$("#calTodayBtn").onclick = ()=>{ const d=new Date(); setCalCursor(d.getFullYear(), d.getMonth()); renderCalendar(); };
 $$(".ranktabs button").forEach(b=>{
   b.onclick = ()=>{ rankTab = b.dataset.rank; renderRanking(); };
 });
@@ -2152,6 +2505,7 @@ document.addEventListener("keydown", e=>{
 });
 
 /* ─────────────── boot ─────────────── */
+initCalCursor();
 renderChrome();
 renderFilters();
 renderGrid();

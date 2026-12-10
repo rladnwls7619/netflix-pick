@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-10T00:21:56.000Z",
+  "updatedAt": "2026-12-10T01:05:00.000Z",
   "source": "youtube.com/watch — 공식 예고편 페이지의 실제 좋아요 수",
   "titles": {
     "cross2": {
@@ -66,6 +66,26 @@
       "videoId": "orboqg1oHnI",
       "likes": 7150,
       "updatedAt": "2026-12-10T00:21:56.000Z"
+    },
+    "narnia": {
+      "videoId": "gDJ-ini7fF0",
+      "likes": 117832,
+      "updatedAt": "2026-12-10T01:05:00.000Z"
+    },
+    "onepiece": {
+      "videoId": "Dh8wBxUv3Is",
+      "likes": 94109,
+      "updatedAt": "2026-12-10T01:05:00.000Z"
+    },
+    "ageinnocence": {
+      "videoId": null,
+      "likes": null,
+      "updatedAt": null
+    },
+    "fight84": {
+      "videoId": null,
+      "likes": null,
+      "updatedAt": null
     }
   }
 }

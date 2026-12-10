@@ -6,11 +6,15 @@
 - **라이브 사이트**
   - https://netflix-pick.vercel.app (Vercel · 프로젝트 `netflix-pick` · main 푸시 시 자동 배포)
   - https://rladnwls7619.github.io/netflix-pick/ (GitHub Pages · 같은 파일, 백업용)
-- **현재 수록작(2026년 12월 · 2027년 1월, 13편)**
+- **현재 수록작(2026년 11월 ~ 2027년 2월, 17편)**
   - 🇰🇷 대한민국: 크로스 2 · 천천히 강렬하게 · 푸른길 · 혼: 삼각의 시간 · 흑백요리사: 요리 계급 전쟁 시즌3
-  - 🇺🇸 미국: 클리프 부스의 더 뻔뻔한 모험 · 레이 건 · 오만과 편견 · 존베네 램지 살인 사건 · 더 테이크 · 푸른 눈의 사무라이 시즌 2
-  - 🇯🇵 일본: 국민 퀴즈(Quiztopia) · 사카모토 데이즈 시즌 2
-- **필터**: 거주국가(전체·대한민국·미국·일본) × 공개 시기(전체 · 2026.11 · 2026.12 · 2027.01 · 제작 중) × 분류(영화·시리즈·기대작)
+  - 🇺🇸 미국: 클리프 부스의 더 뻔뻔한 모험 · 레이 건 · 오만과 편견 · 존베네 램지 살인 사건 · 더 테이크 · 푸른 눈의 사무라이 시즌 2 · 나니아: 마법사의 조카 · 순수의 시대 · 파이트 포 84
+  - 🇯🇵 일본: 국민 퀴즈(Quiztopia) · 사카모토 데이즈 시즌 2 · THE ONE PIECE
+  - 2027년 2월은 공식 확정 4편(나니아 2.12 극장·넷플릭스 4.02 / THE ONE PIECE 2.04 / 순수의 시대 2.18 / 파이트 포 84 2.19)
+- **필터**: 거주국가(전체·대한민국·미국·일본) × 공개 시기(전체 · 2026.11 · 2026.12 · 2027.01 · 2027.02 · 제작 중) × 분류(영화·시리즈·기대작)
+  - 월 탭은 작품 데이터에서 **자동 생성**됩니다. `month` 값에 새 달이 생기면 그 달 탭과 달력이 같이 늘어납니다.
+- **보기 3종**: 🎬 작품(그리드) · 📅 달력 · 🏆 인기 순위
+- **달력 보기**: 월 단위로 이동(‹ ›, 이번 달)하며 공개일이 확정된 작품을 날짜 칸에 미니 포스터로 표시(누르면 작품 상세). 공개일이 없는 작품은 달력 아래 **공개일 미정** 영역에 모아 둡니다. 거주국가·분류 필터를 함께 따릅니다.
 - **인기 순위 대시보드**: 유저 좋아요(Supabase 실시간)와 유튜브 예고편 좋아요, 두 기준 순위를 같은 화면에서 비교. 행을 누르면 작품 상세가 열립니다.
 - **언어**: 한국어 / 영어 (우측 상단 KO·EN)
 
@@ -22,7 +26,8 @@ stats.json          작품별 유튜브 예고편 videoId · 실제 좋아요 �
 posters/            작품 이미지 (1280×720 원본 + 640×360 모바일용)
   cross2.jpg / cross2-640.jpg
   tantara.jpg · blueroad · hon · cliff · raygunn
-  pride · jonbenet · quiztopia · thetake · blueeye · sakamoto · ccw3 (같은 규칙)
+  pride · jonbenet · quiztopia · thetake · blueeye · sakamoto · ccw3
+  narnia · onepiece · ageinnocence · fight84 (같은 규칙)
 scripts/
   update-youtube-likes.mjs   유튜브 좋아요 수 수집 스크립트 (Node 20, 의존성 없음)
 .github/workflows/
@@ -48,7 +53,7 @@ python3 -m http.server 8000
 ```js
 {
   id:"cross2", poster:"cross2",            // posters/<poster>.jpg 를 씁니다
-  month:"dec", kind:"movie",               // 필터: nov | dec | jan | soon
+  month:"feb", kind:"movie",                  // 필터: nov | dec | jan | feb … (새 달은 자유롭게 추가)
   countries:["KR","GLOBAL"],               // 거주국가 필터: KR | US | JP (+ GLOBAL)
   dateISO:"2026-12-25", status:"upcoming", // upcoming | released | production
   ko:{ title, sub, badge, genre, runtime, maker, cast[], syn, pts[], products[] },
@@ -63,7 +68,7 @@ python3 -m http.server 8000
 ## 유튜브 좋아요 수 자동 갱신
 
 - `stats.json`의 `titles[작품ID]`에 `videoId`·`likes`·`updatedAt`이 들어 있습니다. 예고편이 없는 작품은 `null`.
-  현재 13편 중 12편이 예고편을 갖고 있고(혼: 삼각의 시간은 제작 확정 단계라 없음), 스크립트가 12편을 모두 갱신합니다.
+  현재 17편 중 15편이 예고편을 갖고 있고(혼: 삼각의 시간, 순수의 시대, 파이트 포 84는 예고편 미공개), 스크립트가 그 15편을 모두 갱신합니다.
   `scripts/update-youtube-likes.mjs`(node)와 같은 동작의 `scripts/update-youtube-likes.py`(python3)가 함께 있습니다 — node가 없는 실행 환경에서는 python3 판을 씁니다.
 - `.github/workflows/update-youtube-likes.yml`이 **매일 00:00 UTC(09:00 KST)** 에 `scripts/update-youtube-likes.mjs`를 돌려
   유튜브 시청 페이지의 실제 좋아요 수를 다시 읽고, 값이 바뀌면 `stats.json`을 커밋합니다(수동 실행 `workflow_dispatch`도 있음).
@@ -108,7 +113,7 @@ python3 -m http.server 8000
 
 - 작품 이미지는 **넷플릭스 공식 예고편 썸네일**(YouTube `i.ytimg.com`)과 **넷플릭스 보도 자료 이미지**(About Netflix)를 사용했습니다. 저작권은 넷플릭스에 있으며, 작품 소개 목적의 큐레이션으로만 씁니다.
 - NETFLIX 로고·작품명은 넷플릭스의 상표입니다. 이 사이트는 넷플릭스가 운영·후원하는 공식 사이트가 아닙니다.
-- 상품 링크는 쿠팡·아마존 제휴(어필리에이트) 링크이며, 구매 시 일정 수수료가 발생할 수 있습니다. 가격은 2026-12-09 확인 기준입니다.
+- 상품 링크는 쿠팡·아마존 제휴(어필리에이트) 링크이며, 구매 시 일정 수수료가 발생할 수 있습니다. 가격은 2026-12-10 확인 기준입니다.
 
 ## 협업
 

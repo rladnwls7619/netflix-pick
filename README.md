@@ -68,7 +68,7 @@ python3 -m http.server 8000
 ## 유튜브 좋아요 수 자동 갱신
 
 - `stats.json`의 `titles[작품ID]`에 `videoId`·`likes`·`updatedAt`이 들어 있습니다. 예고편이 없는 작품은 `null`.
-  현재 17편 중 15편이 예고편을 갖고 있고(혼: 삼각의 시간, 순수의 시대, 파이트 포 84는 예고편 미공개), 스크립트가 그 15편을 모두 갱신합니다.
+  현재 17편 중 14편이 예고편을 갖고 있고(혼: 삼각의 시간, 순수의 시대, 파이트 포 84는 예고편 미공개), 스크립트가 그 14편을 모두 갱신합니다.
   `scripts/update-youtube-likes.mjs`(node)와 같은 동작의 `scripts/update-youtube-likes.py`(python3)가 함께 있습니다 — node가 없는 실행 환경에서는 python3 판을 씁니다.
 - `.github/workflows/update-youtube-likes.yml`이 **매일 00:00 UTC(09:00 KST)** 에 `scripts/update-youtube-likes.mjs`를 돌려
   유튜브 시청 페이지의 실제 좋아요 수를 다시 읽고, 값이 바뀌면 `stats.json`을 커밋합니다(수동 실행 `workflow_dispatch`도 있음).

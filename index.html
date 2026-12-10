@@ -147,11 +147,16 @@
   .adbox b{font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:.22em;color:var(--muted)}
   .adbox span{font-size:10.5px;letter-spacing:.02em}
   .adbox i{font-style:normal;font-family:'JetBrains Mono',monospace;font-size:10px;opacity:.6}
+  .adslot{min-height:104px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .adslot .adsbygoogle{width:100%;max-width:728px;margin:0 auto}
 
   /* ── footer ── */
   footer{margin:22px 0 0;padding:18px 0 8px;border-top:1px solid var(--line2);color:var(--muted2);font-size:11.5px;line-height:1.7}
   footer b{color:var(--muted);font-weight:600}
   footer a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+  .footnav{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line2)}
+  .footnav a{color:var(--muted);text-decoration:none;font-size:11.5px;border-bottom:1px solid transparent}
+  .footnav a:hover{color:var(--text);border-bottom-color:rgba(255,255,255,.35)}
 
   /* ── sheet ── */
   .sheet{position:fixed;inset:0;z-index:80;display:none}
@@ -467,6 +472,8 @@
     .rkval{font-size:15px}
   }
 </style>
+<!-- Google AdSense (게시자 ID: pub-4403933447678778) -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4403933447678778" crossorigin="anonymous"></script>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
@@ -557,10 +564,14 @@
 
   <section class="adzone" aria-label="광고 영역">
     <div class="adlabel" id="adLabel">Advertisement</div>
-    <div class="adbox">
-      <b>AD · GOOGLE ADSENSE</b>
-      <span id="adSizeTxt">모바일 배너 320 × 100</span>
-      <i>ad-slot #np-bottom</i>
+    <div class="adslot">
+      <ins class="adsbygoogle"
+           style="display:block"
+           data-ad-client="ca-pub-4403933447678778"
+           data-ad-slot="4689408130"
+           data-ad-format="auto"
+           data-full-width-responsive="true"></ins>
+      <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
     </div>
   </section>
 
@@ -2007,13 +2018,20 @@ function renderChrome(){
   $("#stComms").textContent = nf(COMMUNITY.commTotal || 0);
   renderAuth();
   $("#adLabel").textContent = t("ad");
-  $("#adSizeTxt").textContent = t("adSize");
   const asof = asofText(YTSTATS.updatedAt);
   $("#ytAsOfLine").textContent = t("ytLine") + (asof ? " · " + asof : "");
   $$(".lang button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.lang===lang)));
+  const L = lang==="ko"
+    ? {about:"소개", terms:"이용약관", privacy:"개인정보처리방침", contact:"문의", nav:"사이트 안내"}
+    : {about:"About", terms:"Terms of Use", privacy:"Privacy Policy", contact:"Contact", nav:"Site information"};
   $("#foot").innerHTML = `<p>${t("foot1")}</p><p>${t("foot2")}</p><p>${t("foot3")}</p>
     <p style="margin-top:10px;opacity:.75">Netflix · Media Center / Tudum · <a href="https://media.netflix.com/ko/" target="_blank" rel="noopener">media.netflix.com</a></p>
-    <p style="margin-top:6px;opacity:.75"><a href="privacy.html">${lang==="ko"?"개인정보처리방침":"Privacy Policy"}</a></p>`;
+    <nav class="footnav" aria-label="${L.nav}">
+      <a href="about.html">${L.about}</a>
+      <a href="terms.html">${L.terms}</a>
+      <a href="privacy.html">${L.privacy}</a>
+      <a href="contact.html">${L.contact}</a>
+    </nav>`;
 }
 
 function renderFilters(){

@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>소개 · About — PICKLIST 넷플릭스 이달의 픽</title>
+<meta name="description" content="PICKLIST(넷플릭스 이달의 픽)는 넷플릭스 공식 자료를 직접 확인해 월별 기대작을 정리하는 큐레이션 사이트입니다. 만드는 이유, 자료 출처, 정리 기준과 매일 갱신 방식을 소개합니다.">
+<link rel="canonical" href="https://netflix-pick.vercel.app/about.html">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="소개 · About — PICKLIST">
+<meta property="og:url" content="https://netflix-pick.vercel.app/about.html">
+<meta property="og:image" content="https://netflix-pick.vercel.app/posters/cross2.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23E50914'/%3E%3Ctext x='32' y='46' font-family='Helvetica,Arial' font-size='38' font-weight='bold' fill='%23fff' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+<style>
+  :root{--ink:#0B0B0F;--line:rgba(255,255,255,.10);--text:#F2F0EA;--muted:#9B9BA7;--muted2:#6f6f7d;--red:#E50914;--gold:#E8C37A;color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--ink);color:var(--text);line-height:1.7;letter-spacing:-.01em;
+    font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+    background-image:radial-gradient(120% 70% at 12% -8%, rgba(229,9,20,.18), transparent 60%);background-attachment:fixed;
+    padding-bottom:calc(40px + env(safe-area-inset-bottom))}
+  .wrap{max-width:760px;margin:0 auto;padding:0 20px}
+  header{padding:calc(env(safe-area-inset-top) + 22px) 0 6px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
+  .mark{width:7px;height:26px;background:var(--red);border-radius:2px;box-shadow:0 0 18px rgba(229,9,20,.8)}
+  .wm{font-family:'Barlow Condensed',Pretendard,sans-serif;font-weight:700;font-size:19px;letter-spacing:.14em;text-transform:uppercase;line-height:1}
+  .back{font-size:12.5px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 13px}
+  .back:hover{color:var(--text);border-color:rgba(255,255,255,.3)}
+  h1{font-family:'Black Han Sans',Pretendard,sans-serif;font-weight:400;font-size:clamp(26px,7vw,36px);margin:20px 0 4px;line-height:1.15}
+  .lead{color:var(--muted);font-size:13.5px;margin:0 0 6px}
+  .meta{color:var(--muted2);font-size:11.5px;letter-spacing:.04em;margin:8px 0 26px}
+  h2{font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);
+    margin:30px 0 10px;display:flex;align-items:center;gap:10px}
+  h2::after{content:"";flex:1;height:1px;background:linear-gradient(90deg, rgba(232,195,122,.35), transparent)}
+  p,li{font-size:13.5px;color:#d9d6df}
+  ul{padding-left:18px;margin:8px 0}
+  li{margin:5px 0}
+  a{color:#f2b7ba;text-decoration:underline;text-underline-offset:2px}
+  .box{border:1px solid var(--line);border-radius:13px;padding:14px 16px;background:rgba(255,255,255,.035);margin:14px 0}
+  .box p{margin:0;font-size:12.5px;color:var(--muted)}
+  .box p + p{margin-top:8px}
+  .stats{display:flex;gap:22px;flex-wrap:wrap;margin:16px 0 4px}
+  .stats div{border-left:2px solid rgba(229,9,20,.55);padding-left:10px}
+  .stats b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:20px;line-height:1.1}
+  .stats span{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted2)}
+  table{width:100%;border-collapse:collapse;margin:10px 0;font-size:12.5px}
+  th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.08)}
+  th{color:var(--muted2);font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;width:30%}
+  section.en{margin-top:44px;padding-top:22px;border-top:1px solid rgba(255,255,255,.09)}
+  .en h1{font-size:clamp(22px,6vw,30px)}
+  footer{margin-top:40px;padding-top:16px;border-top:1px solid rgba(255,255,255,.08);color:var(--muted2);font-size:11.5px}
+  footer a{color:var(--muted);text-decoration:none;margin-right:10px}
+  footer a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="top">
+      <a class="brand" href="./"><span class="mark" aria-hidden="true"></span><span class="wm">PICKLIST</span></a>
+      <a class="back" href="./">← 작품 목록으로 / Back to picks</a>
+    </div>
+  </header>
+
+  <main>
+    <h1>PICKLIST 소개</h1>
+    <p class="lead">“이번 달에 넷플릭스에서 뭐 볼까?”를 한 화면에서 끝내려고 만든 월간 기대작 정리 페이지입니다.</p>
+    <p class="meta">운영 김우진 · 최초 공개 2026년 12월 9일 · 매일 오전 9시 갱신</p>
+
+    <p>PICKLIST(넷플릭스 이달의 픽)는 넷플릭스가 공개한 작품 정보를 사람이 직접 읽고, 국내 이용자에게 필요한 것만 골라 다시 정리하는 <strong>큐레이션 사이트</strong>입니다. 단순 검색으로는 알기 어려운 “언제 공개되는지”, “어느 나라 작품인지”, “지금 화제인지”를 한 번에 비교할 수 있게 하는 것이 목적입니다.</p>
+
+    <div class="stats">
+      <div><b>17편</b><span>수록 작품 (11월~2월)</span></div>
+      <div><b>3개국</b><span>한국 · 미국 · 일본</span></div>
+      <div><b>매일 09:00</b><span>예고편 지표 갱신</span></div>
+    </div>
+
+    <h2>무엇을 볼 수 있나요</h2>
+    <ul>
+      <li><strong>월별·국가별 기대작</strong> — 거주국가(대한민국·미국·일본)와 공개 시기(월)로 걸러 봅니다. 같은 작품이라도 공개일과 공개 방식이 국가마다 다를 수 있어 국가 필터를 따로 두었습니다.</li>
+      <li><strong>달력 보기</strong> — 공개일이 확정된 작품을 날짜 칸에 모아, 이번 달에 무엇이 나오는지 한눈에 봅니다.</li>
+      <li><strong>인기 순위</strong> — 이 사이트 방문자의 ‘나도 기대해요’와 공식 예고편의 실제 유튜브 좋아요 수를 나란히 놓고 비교합니다.</li>
+      <li><strong>작품 상세</strong> — 공식 예고편, 출연·연출, 공개일, 그리고 공개된 정보를 바탕으로 직접 쓴 줄거리·관전 포인트를 담았습니다.</li>
+      <li><strong>추천 아이템</strong> — 작품 분위기와 어울리는 책·굿즈를 골라 쿠팡·아마존 링크로 연결했습니다. 제휴 링크이며, 구매 시 운영자에게 소정의 수수료가 지급될 수 있습니다(가격은 구매자에게 동일합니다).</li>
+    </ul>
+
+    <h2>자료는 어디서 가져오나요</h2>
+    <table>
+      <tr><th>작품·공개일</th><td>Netflix Media Center(media.netflix.com, 한국어·영어·일본어), About Netflix 보도자료, Netflix Tudum</td></tr>
+      <tr><th>예고편·좋아요 수</th><td>넷플릭스 공식 유튜브 채널의 예고편. 좋아요 수는 YouTube 공개 데이터에서 매일 수집합니다.</td></tr>
+      <tr><th>이미지</th><td>넷플릭스가 배포한 공식 키아트(포스터)만 사용하며, 영상은 임베드로만 연결합니다.</td></tr>
+      <tr><th>줄거리·관전 포인트</th><td>공개된 작품 소개를 읽고 운영자가 직접 요약·작성합니다. 공식 소개문을 그대로 옮기지 않습니다.</td></tr>
+    </table>
+
+    <h2>정리 원칙</h2>
+    <ul>
+      <li>확인하지 못한 정보는 쓰지 않습니다. 공개일이 정해지지 않은 작품은 ‘제작 중’으로 표시하고, 예고편이 없으면 좋아요 수를 비워 둡니다.</li>
+      <li>별점이나 임의의 좋아요 수를 만들어 넣지 않습니다. 화면에 보이는 숫자는 실제 유튜브 지표이거나, 방문자가 직접 누른 집계입니다.</li>
+      <li>작품 정보가 바뀌면(공개일 변경·연기·캐스팅 변경) 해당 작품을 먼저 고칩니다.</li>
+    </ul>
+
+    <h2>만드는 사람</h2>
+    <p>프로그래밍을 전공하지 않은 직장인이 부업으로 만들고 운영합니다. 넷플릭스와는 아무런 제휴 관계가 없는 <strong>비공식 팬 큐레이션</strong>이며, 넷플릭스의 상표와 작품 이미지는 각 권리자에게 있습니다. 사이트에 잘못된 정보가 있다면 <a href="contact.html">문의 페이지</a>로 알려 주세요. 확인 후 바로 고칩니다.</p>
+
+    <div class="box">
+      <p>운영: 김우진 · 문의: <a href="mailto:rladnwls7619@gmail.com">rladnwls7619@gmail.com</a></p>
+      <p>광고: Google AdSense를 통해 게재되며, 광고 수익은 사이트 운영비로 사용됩니다. 개인정보 처리에 관한 내용은 <a href="privacy.html">개인정보처리방침</a>에서 확인할 수 있습니다.</p>
+    </div>
+
+    <section class="en" lang="en">
+      <h1>About PICKLIST</h1>
+      <p class="lead">A monthly Netflix picks page built to answer one question in a single screen: “What should I watch this month?”</p>
+      <p class="meta">Run by Woojin Kim · Launched 9 December 2026 · Updated daily at 09:00 KST</p>
+
+      <h2>What this is</h2>
+      <p>PICKLIST collects release information Netflix publishes on its Media Center, Tudum and press releases, then re-writes it for viewers in Korea. Every title has an official trailer, a release date, cast and credits, a synopsis and viewing notes written by the editor — not copied from the official logline.</p>
+
+      <h2>What you can do here</h2>
+      <ul>
+        <li>Filter by country (Korea, US, Japan) and by release month, because the same title can premiere on different dates in different regions.</li>
+        <li>Switch to the calendar view to see which confirmed titles land this month.</li>
+        <li>Compare the visitor “I'm in” count with the trailer's real YouTube like count on one leaderboard.</li>
+        <li>Open a title for its official trailer, cast, release date and recommended books or goods. Product links are Coupang and Amazon affiliate links; purchases may earn the operator a small commission at no extra cost to you.</li>
+      </ul>
+
+      <h2>Editorial rules</h2>
+      <ul>
+        <li>No invented numbers. Ratings and fake like counts are not used; every figure shown is either a real YouTube metric or a count of real visitor clicks.</li>
+        <li>Titles with no confirmed date are labelled “in production”; titles with no trailer show no like count.</li>
+        <li>When a release date or cast changes, that title is corrected first.</li>
+      </ul>
+
+      <h2>Independence</h2>
+      <p>PICKLIST is an unofficial fan curation project, not affiliated with or endorsed by Netflix. Netflix and title artwork belong to their respective owners. Spotted a mistake? <a href="contact.html">Tell us</a> and it will be fixed.</p>
+
+      <div class="box">
+        <p>Contact: <a href="mailto:rladnwls7619@gmail.com">rladnwls7619@gmail.com</a> · Privacy: <a href="privacy.html">Privacy Policy</a></p>
+        <p>This site is supported by Google AdSense advertising.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    © 2026 PICKLIST ·
+    <a href="./">작품 목록</a><a href="about.html">소개</a><a href="terms.html">이용약관</a><a href="privacy.html">개인정보처리방침</a><a href="contact.html">문의</a>
+  </footer>
+</div>
+</body>
+</html>

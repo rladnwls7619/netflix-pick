@@ -22,6 +22,12 @@
 
 ```
 index.html          페이지 전체 (HTML + CSS + JS 한 파일, 빌드 없음)
+about.html          소개 (자료 출처·정리 원칙·운영자)
+terms.html          이용약관 (제휴·광고 고지, 관람평 규칙)
+contact.html        문의 (메일 안내·FAQ)
+privacy.html        개인정보처리방침 (AdSense 광고 쿠키 포함)
+ads.txt             AdSense 게시자 확인용 (google.com, pub-4403933447678778, DIRECT, ...)
+sitemap.xml         검색엔진 제출용 (5개 URL)
 stats.json          작품별 유튜브 예고편 videoId · 실제 좋아요 수 · 갱신 시각
 posters/            작품 이미지 (1280×720 원본 + 640×360 모바일용)
   cross2.jpg / cross2-640.jpg

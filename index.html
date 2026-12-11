@@ -2289,7 +2289,7 @@ function renderCalendar(){
     : new Date(calY, calM, 1).toLocaleDateString("en-US",{month:"long", year:"numeric"});
   $("#calSub").textContent = lang==="ko"
     ? `${inThis.length}${t("calCount")}`
-    : `${inThis.length} ${t("calCount")}`;
+    : `${inThis.length} ${inThis.length===1 ? "title" : t("calCount")}`;
   const pv = $("#calPrevBtn"), nx = $("#calNextBtn");
   if(pv){ pv.disabled = ms.length ? (prevKey < ms[0]) : true; pv.setAttribute("aria-label", t("calPrev")); }
   if(nx){ nx.disabled = ms.length ? (nextKey > ms[ms.length-1]) : true; nx.setAttribute("aria-label", t("calNext")); }

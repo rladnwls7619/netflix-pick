@@ -370,7 +370,7 @@
   .rankscope button{appearance:none;border:1px solid var(--line);background:transparent;color:var(--text);
     font:700 11px/1 Pretendard,sans-serif;padding:6px 9px;border-radius:999px;cursor:pointer}
   .ranklist{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-  .rankrow{display:grid;grid-template-columns:30px 62px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;text-align:left;
+  .rankrow{display:grid;grid-template-columns:30px 62px minmax(0,1fr);gap:10px;align-items:center;width:100%;text-align:left;
     padding:9px;border-radius:13px;background:rgba(255,255,255,.035);border:1px solid var(--line2);color:var(--text);
     font:inherit;cursor:pointer;transition:.18s}
   .rankrow:hover{border-color:rgba(255,255,255,.24);background:rgba(255,255,255,.07)}
@@ -386,8 +386,18 @@
   .rkbar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#a5121b,var(--red-soft));transition:width .5s cubic-bezier(.2,.7,.2,1)}
   .rkbar.yt i{background:linear-gradient(90deg,var(--gold-dim),var(--gold))}
   .rkbar.zero i{background:rgba(255,255,255,.18)}
-  .rkval{font-family:'Barlow Condensed',sans-serif;font-size:17px;text-align:right;white-space:nowrap;line-height:1.1}
-  .rkval small{display:block;font-family:'Barlow Condensed',sans-serif;font-size:9px;letter-spacing:.14em;color:var(--muted2);text-transform:uppercase;margin-top:3px}
+  /* 행마다 유저 좋아요(♥)와 유튜브 좋아요(▶)를 나란히 — 정렬 기준 쪽만 밝게 */
+  .rkstats{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:7px;line-height:1;
+    font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:12.5px;letter-spacing:.02em;color:var(--muted2)}
+  .rkst{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;opacity:.62;transition:opacity .18s}
+  .rkst i{font-style:normal;font-size:10px;line-height:1}
+  .rkst.u i{color:var(--red-soft)}
+  .rkst.y i{color:var(--gold)}
+  .rkst b{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:700;color:var(--muted);letter-spacing:.01em}
+  .rkst.on{opacity:1}
+  .rkst.on.u b{color:var(--red-soft)}
+  .rkst.on.y b{color:var(--gold)}
+  .rkdot{color:rgba(255,255,255,.22);font-size:10px}
   .rankempty{margin:16px 0 0;padding:18px 16px;border:1px dashed var(--line);border-radius:13px;background:rgba(255,255,255,.02);
     font-size:12.5px;color:var(--muted);line-height:1.65}
   .rankempty b{display:block;color:var(--text);font-size:13px;margin-bottom:6px}
@@ -467,9 +477,10 @@
     .chiprow + .chiprow{margin-top:6px}
   }
   @media(max-width:420px){
-    .rankrow{grid-template-columns:26px 52px minmax(0,1fr) auto;gap:8px;padding:8px}
+    .rankrow{grid-template-columns:26px 52px minmax(0,1fr);gap:8px;padding:8px}
     .rankrow > img{width:52px}
-    .rkval{font-size:15px}
+    .rkstats{font-size:11.5px;gap:6px;margin-top:6px}
+    .rkst b{font-size:13px}
   }
 </style>
 <!-- Google AdSense (게시자 ID: pub-4403933447678778) -->
@@ -654,7 +665,7 @@ const S = {
     ctyLabel:"거주국가",
     rankKicker:"RANKING · 좋아요 순위",
     rankTitle:"인기 순위 <em>대시보드</em>",
-    rankSub:"같은 작품들을 두 가지 기준으로 나란히 줄 세웁니다. 유저 좋아요는 ‘나도 기대해요’ 실시간 집계, 유튜브 좋아요는 공식 예고편의 실제 수치입니다.",
+    rankSub:"같은 작품을 두 가지 기준으로 줄 세웁니다. 어느 탭에서든 행마다 ♥ 유저 좋아요(‘나도 기대해요’ 실시간 집계)와 ▶ 유튜브 좋아요(공식 예고편 실제 수치)가 함께 보이고, 지금 고른 기준으로 정렬됩니다.",
     rankTabUser:"♥ 유저 좋아요 순위",
     rankTabYt:"▶ 유튜브 예고편 좋아요",
     rankScopeFilter:"현재 필터",
@@ -662,6 +673,9 @@ const S = {
     rankCount:"편",
     rankUserCap:"유저 좋아요",
     rankYtCap:"유튜브 좋아요",
+    rankUserShort:"유저",
+    rankYtShort:"유튜브",
+    rankBothNote:"밝게 표시된 수치가 지금 정렬 기준입니다.",
     rankZeroTitle:"아직 0표입니다",
     rankZero:"첫 투표를 기다리는 중이에요. 작품을 열어 ‘나도 기대해요’를 누르면 이 순위에 바로 반영됩니다.",
     rankEmpty:"이 조건에 맞는 작품이 없어 순위를 만들 수 없습니다. 필터를 ‘전체’로 바꿔 보세요.",
@@ -729,7 +743,7 @@ const S = {
     ctyLabel:"Country",
     rankKicker:"RANKING · BY LIKES",
     rankTitle:"Like <em>rankings</em>",
-    rankSub:"The same titles, ranked two ways. User likes are live ‘I'm in’ votes; YouTube likes are the real counts on each official trailer.",
+    rankSub:"The same titles, ranked two ways. Every row shows both ♥ user likes (live ‘I'm in’ votes) and ▶ YouTube likes (real counts on each official trailer); the tab you pick sets the order.",
     rankTabUser:"♥ User likes",
     rankTabYt:"▶ Trailer YouTube likes",
     rankScopeFilter:"Current filter",
@@ -737,6 +751,9 @@ const S = {
     rankCount:"titles",
     rankUserCap:"user likes",
     rankYtCap:"YouTube likes",
+    rankUserShort:"user",
+    rankYtShort:"YouTube",
+    rankBothNote:"The highlighted number is the current sort.",
     rankZeroTitle:"No votes yet",
     rankZero:"Waiting for the first vote. Open a title and press ‘I'm in’ — it lands in this ranking right away.",
     rankEmpty:"No titles match this filter, so there is no ranking to show. Try ‘All’.",
@@ -2351,16 +2368,25 @@ function rankRowHTML(item, i, value, max, isYt){
   const pct = (value>0 && max>0) ? Math.max(4, Math.round(value / max * 100)) : 0;
   const cty = (item.countries || [])[0] || "GLOBAL";
   const ctyTxt = cty==="GLOBAL" ? ctyLabel("all").replace(/^\S+\s/,"") : ctyLabel(cty);
+  const uVotes = likeCount(item.id) || 0;
+  const y = ytOf(item);
+  const yNum = y.likes==null ? "–" : nf(y.likes);
+  const yAria = y.likes==null ? t("ytTba") : t("rankYtCap") + " " + nf(y.likes);
+  const aria = `${i+1}. ${escapeHtml(L.title)} — ${t("rankUserCap")} ${nf(uVotes)} · ${escapeHtml(yAria)}`;
   return `<li>
-    <button class="rankrow" type="button" data-rankopen="${item.id}" aria-label="${i+1}. ${escapeHtml(L.title)} — ${value>0?nf(value)+" "+(isYt?t("rankYtCap"):t("rankUserCap")):t("rankZeroTitle")}">
+    <button class="rankrow" type="button" data-rankopen="${item.id}" aria-label="${aria}">
       <span class="rk ${rankMedal(i)}">${i+1}</span>
       <img src="${IMG}${item.poster}-640.jpg" alt="" loading="lazy" decoding="async">
       <span class="rkbody">
         <span class="rktitle">${escapeHtml(L.title)}</span>
         <span class="rksub">${escapeHtml(L.badge)} · ${escapeHtml(ctyTxt)} · ${monthLabel(item.month)}</span>
         <span class="rkbar ${isYt?"yt":""} ${value>0?"":"zero"}"><i style="width:${pct}%"></i></span>
+        <span class="rkstats">
+          <span class="rkst u ${isYt?"":"on"}" title="${escapeHtml(t("rankUserCap"))} ${nf(uVotes)}"><i aria-hidden="true">♥</i>${t("rankUserShort")} <b>${nf(uVotes)}</b></span>
+          <span class="rkdot" aria-hidden="true">·</span>
+          <span class="rkst y ${isYt?"on":""}" title="${escapeHtml(yAria)}"><i aria-hidden="true">▶</i>${t("rankYtShort")} <b>${yNum}</b></span>
+        </span>
       </span>
-      <span class="rkval">${value>0 ? nf(value) : "0"}<small>${isYt ? t("rankYtCap") : t("rankUserCap")}</small></span>
     </button>
   </li>`;
 }
@@ -2400,7 +2426,7 @@ function renderRanking(){
     $$("[data-rankopen]", body).forEach(b=>b.onclick=()=>openSheet(b.dataset.rankopen));
   }
   const foot = $("#rankFoot");
-  if(foot) foot.textContent = (isYt ? t("rankFootYt") : t("rankFootUser")) + " " + t("rankClickHint");
+  if(foot) foot.textContent = (isYt ? t("rankFootYt") : t("rankFootUser")) + " " + t("rankBothNote") + " " + t("rankClickHint");
 }
 function refreshRankView(){ if(view === "rank") renderRanking(); }
 

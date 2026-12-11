@@ -302,6 +302,74 @@
   .pchip .av img{width:100%;height:100%;object-fit:cover}
   .pchip .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:24vw}
   .pchip .dot{width:6px;height:6px;border-radius:50%;background:var(--red-soft);flex:0 0 auto}
+
+  /* ── 알림 종 ── */
+  .notifbtn{position:relative;appearance:none;width:36px;height:36px;flex:0 0 auto;display:grid;place-items:center;
+    border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);cursor:pointer;transition:.18s}
+  .notifbtn:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.3)}
+  .notifbtn:focus-visible{outline:2px solid rgba(229,9,20,.9);outline-offset:2px}
+  .notifbtn svg{width:17px;height:17px;display:block}
+  .notifbtn[data-on="1"]{border-color:rgba(229,9,20,.55);background:rgba(229,9,20,.16);color:#fff}
+  .notifbtn .nbadge{position:absolute;top:-3px;right:-3px;min-width:17px;height:17px;padding:0 4px;border-radius:999px;
+    background:var(--red);color:#fff;font:800 10px/17px 'Barlow Condensed',Pretendard,sans-serif;letter-spacing:.02em;text-align:center;
+    box-shadow:0 0 0 2px rgba(11,11,15,.92),0 2px 8px rgba(229,9,20,.5)}
+  .ntwrap{padding:2px 18px 8px}
+  .nthead{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:2px 0 12px;border-bottom:1px solid var(--line2)}
+  .nthead h2{font-family:'Black Han Sans',Pretendard,sans-serif;font-weight:400;font-size:23px;margin:0;line-height:1.1}
+  .nthead .ntsub{font-size:11.5px;color:var(--muted2);margin:5px 0 0;line-height:1.5}
+  .ntall{appearance:none;flex:0 0 auto;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);
+    border-radius:999px;padding:8px 12px;font:700 11.5px/1 Pretendard,sans-serif;cursor:pointer;transition:.18s;white-space:nowrap}
+  .ntall:hover:not(:disabled){border-color:rgba(229,9,20,.5);color:#fff}
+  .ntall:disabled{opacity:.35;cursor:default}
+  .ntgroup{margin:16px 0 0}
+  .ntgroup > h3{font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--gold);margin:0 0 8px;display:flex;align-items:center;gap:9px;font-weight:700}
+  .ntgroup > h3::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,rgba(232,195,122,.32),transparent)}
+  .ntlist{display:grid;gap:7px}
+  .ntitem{display:grid;grid-template-columns:54px minmax(0,1fr) 8px;gap:10px;align-items:center;width:100%;text-align:left;
+    background:rgba(255,255,255,.035);border:1px solid var(--line2);border-radius:12px;padding:8px;color:var(--text);
+    font:inherit;cursor:pointer;transition:.18s}
+  .ntitem:hover{border-color:rgba(255,255,255,.24);background:rgba(255,255,255,.065)}
+  .ntitem:focus-visible{outline:2px solid rgba(229,9,20,.85);outline-offset:2px}
+  .ntitem img{width:54px;aspect-ratio:16/9;object-fit:cover;border-radius:7px;display:block;background:#08080b}
+  .ntitem .ntb{min-width:0;display:block}
+  .ntitem .ntt{display:block;font-size:12.5px;font-weight:700;line-height:1.35;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ntitem .ntt em{display:inline-block;font-style:normal;font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:10.5px;letter-spacing:.1em;
+    text-transform:uppercase;color:var(--red-soft);background:rgba(229,9,20,.14);border:1px solid rgba(229,9,20,.32);
+    padding:2px 6px;border-radius:4px;margin-right:6px;vertical-align:1px;font-weight:700}
+  .ntitem .ntm{display:block;font-size:10.5px;color:var(--muted2);margin-top:3px;font-family:'Barlow Condensed',Pretendard,sans-serif;letter-spacing:.05em}
+  .ntitem .ntq{display:block;font-size:11.5px;color:#cfccd6;margin-top:4px;line-height:1.45;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;white-space:normal;word-break:keep-all;overflow-wrap:break-word}
+  .ntitem .ntdot{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 8px rgba(229,9,20,.75);justify-self:end}
+  .ntitem:not(.unread) .ntdot{opacity:0}
+  .ntitem.unread{background:rgba(229,9,20,.07);border-color:rgba(229,9,20,.28)}
+  .ntitem.unread .ntt{color:#fff}
+  .ntempty{text-align:center;padding:34px 10px 26px;border:1px dashed var(--line);border-radius:14px;margin-top:16px;background:rgba(255,255,255,.02)}
+  .ntempty .ic{font-size:28px;line-height:1;display:block;margin-bottom:10px;opacity:.85}
+  .ntempty p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.6}
+  .ntempty p + p{margin-top:7px;font-size:11.5px;color:var(--muted2)}
+  .ntlogin{display:grid;gap:10px;justify-items:center;text-align:center;padding:30px 14px 26px;border:1px dashed rgba(229,9,20,.42);
+    background:rgba(229,9,20,.06);border-radius:14px;margin-top:16px}
+  .ntlogin p{margin:0;font-size:12.5px;color:#e7cbcd;line-height:1.6;max-width:30ch}
+  .ntlogin .gbtn{box-shadow:none}
+  @media(max-width:520px){
+    .tb-right{gap:6px}
+    .notifbtn{width:34px;height:34px}
+    .notifbtn svg{width:16px;height:16px}
+    .lang button{padding:8px 9px}
+  }
+  @media(max-width:420px){
+    .tb-in{padding:0 14px 10px;gap:8px}
+    .tb-right{gap:5px}
+    .brand{gap:8px}
+    .wm{font-size:18px;letter-spacing:.12em}
+    .wm small{font-size:9px;max-width:112px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .notifbtn{width:33px;height:33px}
+    .pchip .nm{max-width:20vw}
+    .ntwrap{padding:2px 14px 8px}
+    .ntitem{grid-template-columns:48px minmax(0,1fr) 8px;gap:9px}
+    .ntitem img{width:48px}
+  }
   .likebtn .cnt{font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:.02em;opacity:.85;
     border-left:1px solid var(--line);padding-left:6px;margin-left:1px}
   .likebtn .cnt.zero{display:none}
@@ -502,6 +570,10 @@
         <button type="button" data-lang="ko" aria-pressed="true">KO</button>
         <button type="button" data-lang="en" aria-pressed="false">EN</button>
       </div>
+      <button class="notifbtn" type="button" id="bellBtn" aria-label="알림" aria-haspopup="dialog" aria-controls="notif">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+        <span class="nbadge" id="bellBadge" hidden>0</span>
+      </button>
       <div class="auth" id="authArea">
         <button class="gbtn" type="button" id="loginBtn">
           <svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.7 1.22 9.2 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>
@@ -613,6 +685,19 @@
   </div>
 </div>
 
+<!-- 알림 (좋아요한 작품의 개봉 임박 · 새 관람평) -->
+<div class="sheet" id="notif" data-open="0" role="dialog" aria-modal="true" aria-labelledby="notifTitle">
+  <div class="scrim" data-close-notif="1"></div>
+  <div class="panel" id="notifPanel" tabindex="-1">
+    <div class="sheetbar">
+      <div class="grip" aria-hidden="true"></div>
+      <button class="xbtn" type="button" data-close-notif="1" aria-label="닫기">✕</button>
+    </div>
+    <h2 class="sr" id="notifTitle">알림</h2>
+    <div id="notifBody"></div>
+  </div>
+</div>
+
 <div class="toast" id="npToast" role="status" aria-live="polite"></div>
 
 <script>
@@ -695,7 +780,16 @@ const S = {
     del:"삭제", delConfirm:"이 관람평을 삭제할까요?", openWeb:"웹 버전(netflix-pick.vercel.app)에서 로그인할 수 있어요.",
     viewTitle:"작품 보기", voteOn:"‘기대해요’에 담았어요", voteOff:"‘기대해요’에서 뺐어요",
     loginFailed:"구글 로그인이 완료되지 않았어요. 다시 시도해 주세요.",
-    justNow:"방금", minAgo:"분 전", hourAgo:"시간 전", dayAgo:"일 전"
+    justNow:"방금", minAgo:"분 전", hourAgo:"시간 전", dayAgo:"일 전",
+    notifAria:"알림", notifTitle:"알림",
+    notifSub:"좋아요한 작품의 개봉 임박과 새 관람평",
+    notifAll:"모두 읽음", notifAllRead:"모두 읽음으로 표시했어요",
+    notifReleaseGroup:"개봉 임박", notifCommentGroup:"새 관람평",
+    notifToday:"오늘 공개", notifNewComment:"새 관람평",
+    notifEmpty:"좋아요를 누른 작품의 개봉일이나 새 댓글이 여기에 모여요.",
+    notifEmptyHint:"작품을 열어 ‘나도 기대해요’를 누르면 개봉 알림부터 차곡차곡 쌓입니다.",
+    notifLogin:"구글 로그인하면 좋아요한 작품의 개봉 알림과 새 관람평이 여기 모여요.",
+    notifLoginCta:"Google 로그인"
   },
   en:{
     brand:"This Month on Netflix",
@@ -773,7 +867,16 @@ const S = {
     del:"Delete", delConfirm:"Delete this review?", openWeb:"Sign in on the web version (netflix-pick.vercel.app).",
     viewTitle:"View title", voteOn:"Added to your picks", voteOff:"Removed from your picks",
     loginFailed:"Google sign-in didn't complete. Please try again.",
-    justNow:"just now", minAgo:"m ago", hourAgo:"h ago", dayAgo:"d ago"
+    justNow:"just now", minAgo:"m ago", hourAgo:"h ago", dayAgo:"d ago",
+    notifAria:"Notifications", notifTitle:"Notifications",
+    notifSub:"Release reminders and new reviews for the titles you like",
+    notifAll:"Mark all read", notifAllRead:"Everything marked as read",
+    notifReleaseGroup:"Coming up", notifCommentGroup:"New reviews",
+    notifToday:"Out today", notifNewComment:"New review",
+    notifEmpty:"Release dates and new comments for the titles you like show up here.",
+    notifEmptyHint:"Open a title and press ‘I'm in’ — its release reminders start piling up here.",
+    notifLogin:"Sign in with Google and release reminders plus new reviews for your picks gather here.",
+    notifLoginCta:"Sign in with Google"
   }
 };
 
@@ -1720,6 +1823,7 @@ async function loadCommunity(){
   }catch(e){ COMMUNITY.error = true; }
   renderChrome(); renderGrid(); refreshSheetCommunity();
   if(activityOpen()) renderActivity();
+  if(notifOpen()) renderNotif();
 }
 
 let sbChannel = null;
@@ -2043,6 +2147,189 @@ function L_date(item){
     : d.toLocaleDateString("en-US", {year:"numeric", month:"short", day:"numeric"});
 }
 
+/* ───────────── 알림 (개봉 임박 · 새 관람평) ─────────────
+   알림은 DB에 따로 쌓지 않고 좋아요·댓글 데이터에서 그때그때 만들어 냅니다.
+   읽음 표시만 localStorage `picklist_notif_read_<userId>` 에 남겨 마이그레이션 없이 동작합니다. */
+const NOTIF_KEEP = 400;
+
+function notifUserId(){
+  const u = curUser();
+  return u ? u.id : "local";
+}
+function notifReadKey(){ return "picklist_notif_read_" + notifUserId(); }
+function notifReadMap(){
+  const v = LS.getJSON(notifReadKey(), {});
+  return (v && typeof v === "object" && !Array.isArray(v)) ? v : {};
+}
+function notifRead(id){
+  return Object.prototype.hasOwnProperty.call(notifReadMap(), id);
+}
+function markNotifRead(ids){
+  const m = notifReadMap(), now = Date.now();
+  (Array.isArray(ids) ? ids : [ids]).forEach(id=>{ if(id) m[id] = now; });
+  const keep = Object.keys(m).sort((a,b)=> (m[b]||0) - (m[a]||0)).slice(0, NOTIF_KEEP);
+  const out = {};
+  keep.forEach(k=>{ out[k] = m[k]; });
+  LS.setJSON(notifReadKey(), out);
+  renderNotifBadge();
+  if(notifOpen()) renderNotif();
+}
+function markAllNotifRead(){
+  const ids = notifItems().map(n=>n.id);
+  if(!ids.length) return;
+  markNotifRead(ids);
+  toast(t("notifAllRead"));
+}
+
+/* 오늘 날짜·공개일 모두 KST(Asia/Seoul) 기준으로 계산 */
+function kstTodayISO(){
+  try{
+    const p = new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul",year:"numeric",month:"2-digit",day:"2-digit"}).format(new Date());
+    if(/^\d{4}-\d{2}-\d{2}$/.test(p)) return p;
+  }catch(e){}
+  const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+function kstDaysUntil(iso){
+  if(!iso) return NaN;
+  const a = Date.parse(kstTodayISO() + "T00:00:00+09:00");
+  const b = Date.parse(iso + "T00:00:00+09:00");
+  if(isNaN(a) || isNaN(b)) return NaN;
+  return Math.round((b - a) / 86400000);
+}
+
+function notifTouchedIds(){
+  const ids = new Set();
+  TITLES.forEach(it=>{ if(voted(it.id)) ids.add(it.id); });
+  const u = curUser();
+  if(ONLINE_DB() && u) COMMUNITY.comments.forEach(c=>{ if(c.user_id === u.id) ids.add(c.title_id); });
+  return ids;
+}
+
+function notifItems(){
+  const out = [];
+  if(ONLINE && !curUser()) return out;      // 웹 비로그인: 패널에 로그인 안내만
+  const ids = notifTouchedIds();
+  if(!ids.size) return out;
+  // ① 좋아요한 작품의 개봉 임박 — 오늘(D-Day)부터 D-7까지
+  TITLES.forEach(it=>{
+    if(!ids.has(it.id) || !it.dateISO) return;
+    const d = kstDaysUntil(it.dateISO);
+    if(!(d >= 0) || d > 7) return;
+    out.push({ id:"rel:" + it.id + ":" + it.dateISO, kind:"release", titleId:it.id, days:d, ts:Date.now() });
+  });
+  out.sort((a,b)=> a.days - b.days);
+  // ② 좋아요·관람평을 남긴 작품에 다른 사람이 쓴 최신 관람평 (본인 것 제외, 최근 30일)
+  if(ONLINE_DB() && curUser()){
+    const u = curUser();
+    const since = Date.now() - 30*86400000;
+    COMMUNITY.comments
+      .filter(c=> c.user_id !== u.id && ids.has(c.title_id) && (c.ts || 0) >= since)
+      .slice(0, 20)
+      .forEach(c=>{
+        out.push({ id:"cm:" + c.id, kind:"comment", titleId:c.title_id, author:c.author_name || t("me"), body:c.body || "", ts:c.ts || 0 });
+      });
+  }
+  return out;
+}
+function notifUnreadCount(){
+  const read = notifReadMap();
+  return notifItems().filter(n=> !Object.prototype.hasOwnProperty.call(read, n.id)).length;
+}
+
+function renderNotifBadge(){
+  const btn = $("#bellBtn"), b = $("#bellBadge");
+  if(!btn) return;
+  const n = notifUnreadCount();
+  btn.setAttribute("aria-label", t("notifAria") + (n ? " — " + n : ""));
+  btn.dataset.on = n ? "1" : "0";
+  if(b){ b.textContent = n > 99 ? "99+" : String(n); b.hidden = n === 0; }
+}
+
+function notifOpen(){
+  const s = $("#notif");
+  return !!(s && s.dataset.open === "1");
+}
+function openNotif(){
+  renderNotif();
+  const s = $("#notif");
+  if(!s) return;
+  s.dataset.open = "1";
+  s.setAttribute("aria-hidden", "false");
+  document.body.style.overflow = "hidden";
+  const p = $("#notifPanel");
+  if(p){ p.scrollTop = 0; p.focus({preventScroll:true}); }
+}
+function closeNotif(){
+  const s = $("#notif");
+  if(!s) return;
+  s.dataset.open = "0";
+  s.setAttribute("aria-hidden", "true");
+  const sheetOpen = $("#sheet") && $("#sheet").dataset.open === "1";
+  if(!sheetOpen && !activityOpen()) document.body.style.overflow = "";
+}
+
+function notifItemHTML(n){
+  const it = TITLES.find(x=>x.id === n.titleId);
+  if(!it) return "";
+  const L = it[lang], read = notifRead(n.id);
+  const thumb = `<img src="${IMG}${it.poster}-640.jpg" alt="" loading="lazy" decoding="async">`;
+  const dot = `<span class="ntdot" aria-hidden="true"></span>`;
+  if(n.kind === "release"){
+    const tag = n.days === 0 ? t("notifToday") : t("dday") + n.days;
+    const when = lang === "ko" ? shortDate(it) + " 공개" : "Releases " + shortDate(it);
+    return `<button class="ntitem${read ? "" : " unread"}" type="button" data-ntopen="${it.id}" data-ntid="${n.id}">
+      ${thumb}
+      <span class="ntb">
+        <span class="ntt"><em>${escapeHtml(tag)}</em>${escapeHtml(L.title)}</span>
+        <span class="ntm">${escapeHtml(when)}</span>
+      </span>${dot}
+    </button>`;
+  }
+  return `<button class="ntitem${read ? "" : " unread"}" type="button" data-ntopen="${it.id}" data-ntid="${n.id}">
+      ${thumb}
+      <span class="ntb">
+        <span class="ntt"><em>💬 ${escapeHtml(t("notifNewComment"))}</em>${escapeHtml(L.title)}</span>
+        <span class="ntm">${escapeHtml(n.author)} · ${escapeHtml(timeAgo(n.ts))}</span>
+        <span class="ntq">${escapeHtml(n.body)}</span>
+      </span>${dot}
+    </button>`;
+}
+
+function renderNotif(){
+  const box = $("#notifBody");
+  if(!box) return;
+  const ttl = $("#notifTitle");
+  if(ttl) ttl.textContent = t("notifTitle");
+  renderNotifBadge();
+  const items = notifItems();
+  const rel = items.filter(x=>x.kind === "release");
+  const cmt = items.filter(x=>x.kind === "comment");
+  const unread = notifUnreadCount();
+  let inner = `<div class="ntwrap">
+      <div class="nthead">
+        <div style="min-width:0"><h2>${escapeHtml(t("notifTitle"))}</h2><p class="ntsub">${escapeHtml(t("notifSub"))}</p></div>
+        <button class="ntall" type="button" data-ntall${unread ? "" : " disabled"}>${escapeHtml(t("notifAll"))}</button>
+      </div>`;
+  if(ONLINE && !curUser()){
+    inner += `<div class="ntlogin">
+        <p>${escapeHtml(t("notifLogin"))}</p>
+        <button class="gbtn" type="button" data-ntlogin><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.7 1.22 9.2 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>${escapeHtml(t("notifLoginCta"))}</button>
+      </div>`;
+  } else if(!items.length){
+    inner += `<div class="ntempty">
+        <span class="ic" aria-hidden="true">🔔</span>
+        <p>${escapeHtml(t("notifEmpty"))}</p>
+        <p>${escapeHtml(t("notifEmptyHint"))}</p>
+      </div>`;
+  } else {
+    if(rel.length) inner += `<section class="ntgroup"><h3>${escapeHtml(t("notifReleaseGroup"))}</h3><div class="ntlist">${rel.map(notifItemHTML).join("")}</div></section>`;
+    if(cmt.length) inner += `<section class="ntgroup"><h3>${escapeHtml(t("notifCommentGroup"))}</h3><div class="ntlist">${cmt.map(notifItemHTML).join("")}</div></section>`;
+  }
+  inner += `</div>`;
+  box.innerHTML = inner;
+}
+
 /* ─────────────── helpers ─────────────── */
 function statusLine(item){
   if(item.status==="production") return t("production");
@@ -2148,6 +2435,7 @@ function renderChrome(){
   $("#stVotes").textContent = nf(totalLikes);
   $("#stComms").textContent = nf(COMMUNITY.commTotal || 0);
   renderAuth();
+  renderNotifBadge();
   $("#adLabel").textContent = t("ad");
   const asof = asofText(YTSTATS.updatedAt);
   $("#ytAsOfLine").textContent = t("ytLine") + (asof ? " · " + asof : "");
@@ -2622,6 +2910,7 @@ $$(".lang button").forEach(b=>{
     renderChrome(); renderFilters(); renderGrid();
     if(currentId) openSheet(currentId);
     if(activityOpen()) renderActivity();
+    if(notifOpen()) renderNotif();
   };
 });
 $$("#viewTabs button").forEach(b=>{
@@ -2644,6 +2933,19 @@ $("#sheet").addEventListener("click", e=>{
 });
 $("#loginBtn").onclick = ()=> signIn();
 $("#profileBtn").onclick = ()=> openActivity();
+$("#bellBtn").onclick = ()=> openNotif();
+$("#notif").addEventListener("click", e=>{
+  if(e.target.dataset.closeNotif) closeNotif();
+  if(e.target.closest("[data-ntall]")){ markAllNotifRead(); return; }
+  if(e.target.closest("[data-ntlogin]")){ closeNotif(); signIn(); return; }
+  const it = e.target.closest("[data-ntopen]");
+  if(it){
+    const id = it.dataset.ntopen, nid = it.dataset.ntid;
+    if(nid) markNotifRead(nid);
+    closeNotif();
+    openSheet(id);
+  }
+});
 $("#act").addEventListener("click", e=>{
   if(e.target.dataset.closeAct) closeActivity();
 });
@@ -2661,6 +2963,7 @@ $("#actBody").addEventListener("keydown", e=>{
 });
 document.addEventListener("keydown", e=>{
   if(e.key !== "Escape") return;
+  if(notifOpen()){ closeNotif(); return; }
   if(activityOpen()){ closeActivity(); return; }
   if($("#sheet").dataset.open==="1") closeSheet();
 });

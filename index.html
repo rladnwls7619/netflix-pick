@@ -103,14 +103,12 @@
   @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
   .poster{color:var(--text);font-family:inherit;display:block;width:100%;padding:0;border:0;background:transparent;cursor:pointer;text-align:left}
   .poster:focus-visible{outline:2px solid rgba(229,9,20,.9);outline-offset:2px}
-  .thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:#08080b}
+  .thumb{position:relative;display:block;width:100%;aspect-ratio:16/9;overflow:hidden;background:#08080b;
+    border-bottom:1px solid rgba(255,255,255,.07)}
   .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block;
     transition:transform .6s cubic-bezier(.2,.7,.2,1)}
   .card:hover .thumb img{transform:scale(1.05)}
-  .thumb .shade{position:absolute;inset:0;pointer-events:none;
-    background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,.10) 48%,rgba(0,0,0,.55) 74%,rgba(0,0,0,.92) 100%)}
-  .pbadges{position:absolute;left:9px;right:9px;bottom:8px;display:flex;gap:5px;flex-wrap:wrap;align-items:center}
-  .badge{display:inline-flex;align-items:center;gap:5px;font-family:'Barlow Condensed',sans-serif;font-size:10.5px;letter-spacing:.16em;
+  .badge{display:inline-flex;align-items:center;gap:5px;font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:10.5px;letter-spacing:.16em;
     text-transform:uppercase;color:#fff;background:rgba(229,9,20,.92);padding:3px 7px;border-radius:3px;font-weight:700}
   .badge.gold{background:rgba(232,195,122,.94);color:#20180a}
   .badge.ghost{background:rgba(255,255,255,.16);color:#eee;backdrop-filter:blur(4px)}
@@ -122,15 +120,25 @@
   .badge.plat.theater{background:#E8C37A;color:#20180a}
   .pdot{display:inline-block;width:6px;height:6px;border-radius:50%;flex:0 0 auto;background:#9B9BA7}
   .pdot.netflix{background:#E50914}.pdot.disney{background:#3B6BFF}.pdot.tving{background:#FF2E63}.pdot.theater{background:#E8C37A}
-  .rkplat{display:inline-flex;align-items:center;gap:5px;font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:.14em;
+  .rkplat{display:inline-flex;align-items:center;gap:5px;font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:10px;letter-spacing:.14em;
     text-transform:uppercase;color:#fff;border-radius:3px;padding:1px 5px;margin-right:5px;background:rgba(255,255,255,.14);vertical-align:1px}
   .rkplat.netflix{background:rgba(229,9,20,.9)}.rkplat.disney{background:rgba(31,87,224,.9)}
   .rkplat.tving{background:rgba(255,46,99,.9)}.rkplat.theater{background:rgba(232,195,122,.95);color:#20180a}
-  .pdate{color:var(--text);position:absolute;top:8px;right:8px;font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:.12em;
-    background:rgba(8,8,11,.66);border:1px solid rgba(255,255,255,.18);padding:4px 8px;border-radius:999px;backdrop-filter:blur(6px)}
-  .pflag{position:absolute;top:8px;left:9px;font-size:13px;line-height:1;background:rgba(8,8,11,.66);border:1px solid rgba(255,255,255,.18);
-    padding:4px 6px;border-radius:999px;backdrop-filter:blur(6px)}
+  /* 썸네일 위에는 국가 표시 하나만, 작게 (그림을 가리지 않게) */
+  .pflag{position:absolute;top:6px;right:6px;font-size:10.5px;line-height:1;color:#fff;
+    background:rgba(8,8,11,.52);border:1px solid rgba(255,255,255,.14);padding:2px 4px;border-radius:999px;
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:.9}
   .pmeta{display:block;padding:10px 12px 0}
+  /* 메타 줄 — 플랫폼 · 개봉일 · 형식을 썸네일 아래에 정렬 */
+  .prow{display:flex;align-items:center;gap:6px;min-width:0;margin:0 0 7px}
+  .prow .badge.plat{font-size:9.5px;padding:2px 5px;letter-spacing:.1em;border-radius:3px;flex:0 0 auto;opacity:.95}
+  .prow .when{font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.02em;
+    color:rgba(255,255,255,.92);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+  .prow .when.gold{color:var(--gold)}
+  .prow .when.past{color:rgba(255,255,255,.6)}
+  .prow .sep{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.26);flex:0 0 auto}
+  .prow .kind{font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
+    color:rgba(255,255,255,.52);white-space:nowrap;flex:0 0 auto}
   .ptitle{font-family:'Black Han Sans',Pretendard,sans-serif;font-size:clamp(15px,4vw,19px);line-height:1.16;margin:0;letter-spacing:-.02em;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .psub{display:block;font-family:'Barlow Condensed',sans-serif;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55);margin:4px 0 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -139,7 +147,11 @@
     .cfoot{gap:7px;padding:9px 10px 11px}
     .likebtn{padding:6px 9px;font-size:10.5px}
     .badge{font-size:9.5px;padding:2px 6px;letter-spacing:.08em}
-    .pdate{font-size:10px;padding:3px 7px}
+    .prow{gap:5px;margin:0 0 6px}
+    .prow .badge.plat{font-size:9px;padding:2px 4px;letter-spacing:.06em}
+    .prow .when{font-size:10.5px}
+    .prow .kind{font-size:9px;letter-spacing:.08em}
+    .pflag{font-size:10px;top:5px;right:5px;padding:2px 3px}
     .pmeta{padding:9px 10px 0}
     .ytstat b{font-size:14px}
   }
@@ -930,7 +942,7 @@ const TITLES = [
     ]
   },
   en:{
-    title:"Avengers: Doomsday", sub:"어벤져스: 둠스데이 · Marvel Studios", badge:"Dec 16",
+    title:"Avengers: Doomsday", sub:"Marvel Studios · in cinemas", badge:"Dec 16",
     genre:"Superhero · Sci-fi action", runtime:"Feature film (IMAX and theatres)",
     maker:"Anthony & Joe Russo (directors), Stephen McFeely & Michael Waldron (writers)",
     cast:["Robert Downey Jr.","Chris Evans","Chris Hemsworth","Anthony Mackie","Pedro Pascal","Tom Hiddleston","Letitia Wright","Florence Pugh"],
@@ -942,7 +954,7 @@ const TITLES = [
     ],
     products:[
       {name:"Urban Accents Movie Night Popcorn Gift Set — 3 kernel varieties + 5 seasonings", price:"$19.95", why:"Six-way popcorn for a two-hour-forty finale; mix sweet and savoury across the runtime.", store:"amazon", url:"https://www.amazon.com/dp/B07JN5467R?tag=oscartechnews-20"},
-      {name:"오마이팝 팝콘 종합 SET (6 flavours), 70g × 6", price:"₩25,200", why:"The Korean six-pack that covers both the sweet and the salty half of a long blockbuster.", store:"coupang", q:"오마이팝 팝콘 종합 세트"},
+      {name:"Omaipop popcorn variety set — 6 flavours, 70g × 6", price:"₩25,200", why:"The Korean six-pack that covers both the sweet and the salty half of a long blockbuster.", store:"coupang", q:"오마이팝 팝콘 종합 세트"},
       {name:"Marvel hero figure set (Iron Man, Thor, Captain America)", price:null, why:"The villain is the lead this time, which is a good excuse to bring the shelf heroes back out and keep the conversation going after the credits.", store:"coupang", q:"마블 히어로 피규어"}
     ]
   },
@@ -968,7 +980,7 @@ const TITLES = [
     ]
   },
   en:{
-    title:"Dune: Part Three", sub:"듄: 파트 3 · trilogy finale", badge:"Dec 16",
+    title:"Dune: Part Three", sub:"Trilogy finale · in cinemas", badge:"Dec 16",
     genre:"Sci-fi · Epic", runtime:"Feature film (IMAX and theatres)",
     maker:"Denis Villeneuve (director & writer), from Frank Herbert",
     cast:["Timothée Chalamet","Zendaya","Robert Pattinson","Florence Pugh","Anya Taylor-Joy","Jason Momoa","Rebecca Ferguson","Javier Bardem"],
@@ -980,8 +992,8 @@ const TITLES = [
     ],
     products:[
       {name:"Dune Messiah — Frank Herbert (Del Rey paperback)", price:"$10.90", why:"The novel this film adapts; read it to see how far the film follows Paul past his victory.", store:"amazon", url:"https://www.amazon.com/dp/0593201736?tag=oscartechnews-20"},
-      {name:"듄 1 — Frank Herbert (Korean edition)", price:null, why:"The first novel in Korean, for going back to the lines the films cut.", store:"coupang", q:"듄 프랭크 허버트"},
-      {name:"듄: 파트 2 4K UHD Blu-ray", price:null, why:"Rewatch Part Two at home before the third opens — the low end you missed in the cinema comes back with the volume up.", store:"coupang", q:"듄 파트2 블루레이"}
+      {name:"Dune — Frank Herbert (Korean edition)", price:null, why:"The first novel in Korean, for going back to the lines the films cut.", store:"coupang", q:"듄 프랭크 허버트"},
+      {name:"Dune: Part Two — 4K UHD Blu-ray", price:null, why:"Rewatch Part Two at home before the third opens — the low end you missed in the cinema comes back with the volume up.", store:"coupang", q:"듄 파트2 블루레이"}
     ]
   },
   trailer:{ko:"[듄: 파트 3] 1차 예고편", en:"Dune: Part Three | Official Trailer | Warner Bros. Korea", url:"https://www.youtube.com/watch?v=TZONHjWv5XQ"},
@@ -1006,7 +1018,7 @@ const TITLES = [
     ]
   },
   en:{
-    title:"Jumanji: Open World", sub:"쥬만지: 오픈 월드 · Korean dub available", badge:"Jan 13",
+    title:"Jumanji: Open World", sub:"Korean dub day-and-date · in cinemas", badge:"Jan 13",
     genre:"Action · Comedy adventure", runtime:"Feature film (theatres, Korean dub day-and-date)",
     maker:"Jake Kasdan (director)",
     cast:["Dwayne Johnson","Jack Black","Kevin Hart","Karen Gillan","Alex Wolff","Marin Hinkle"],
@@ -1018,7 +1030,8 @@ const TITLES = [
     ],
     products:[
       {name:"Spin Master Games Jumanji 30th Anniversary Edition Board Game", price:"$17.99", why:"Play the game the film is named after on the same night; the rules are simple enough to start with kids.", store:"amazon", url:"https://www.amazon.com/dp/B0G83WTMQJ?tag=oscartechnews-20"},
-      {name:"오마이팝 팝콘 종합 SET (6 flavours), 70g × 6", price:"₩25,200", why:"For the game night that follows the cinema trip — sweet and salty, kids and adults.", store:"coupang", q:"오마이팝 팝콘 종합 세트"}
+      {name:"Omaipop popcorn variety set — 6 flavours, 70g × 6", price:"₩25,200", why:"For the game night that follows the cinema trip — sweet and salty, kids and adults.", store:"coupang", q:"오마이팝 팝콘 종합 세트"},
+      {name:"Jumanji board game (Korean licensed edition)", price:null, why:"The tie-in board game that lands in Korea with the film — an easy birthday or get-together gift.", store:"coupang", q:"쥬만지 보드게임"}
     ]
   },
   trailer:{ko:"[쥬만지: 오픈 월드] 메인 예고편", en:"Jumanji: Open World | Main Trailer | Sony Pictures Korea", url:"https://www.youtube.com/watch?v=arW5Nt7JRKc"},
@@ -1043,7 +1056,7 @@ const TITLES = [
     ]
   },
   en:{
-    title:"Portraits of Delusion", sub:"현혹 · 9 episodes", badge:"Jan 6",
+    title:"Portraits of Delusion", sub:"Disney+ · 9 episodes", badge:"Jan 6",
     genre:"Period · Mystery · Vampire", runtime:"9 episodes (4 → 3 → 2 across three weeks)",
     maker:"Han Jae-rim (director & writer), from Hong's webtoon",
     cast:["Suzy","Kim Seon-ho","Choi Hyun-wook","Heo Joon-ho","Kim Young-kwang"],
@@ -1055,7 +1068,8 @@ const TITLES = [
     ],
     products:[
       {name:"The Red Palace — June Hur (Joseon-era palace mystery)", price:null, why:"A court mystery from the same peninsula; portraits, secrets and a woman moving through rooms she should not be in.", store:"amazon", url:"https://www.amazon.com/dp/1250800641?tag=oscartechnews-20"},
-      {name:"현혹 — the original webtoon in print (Korean)", price:null, why:"Compare what the series kept and cut before it premieres.", store:"coupang", q:"현혹 홍작가"}
+      {name:"Portraits of Delusion — the original webtoon in print (Korean edition)", price:null, why:"Compare what the series kept and cut before it premieres.", store:"coupang", q:"현혹 홍작가"},
+      {name:"Vintage wood picture frame, A4", price:null, why:"Portraits are the whole point here: print one still and hang it in a frame like this, and the mood follows you home.", store:"coupang", q:"빈티지 원목 액자 프레임 A4"}
     ]
   },
   trailer:{ko:"현혹 | 티저 예고편 | 디즈니+", en:"Portraits of Delusion | Teaser Trailer | Disney+ Korea", url:"https://www.youtube.com/watch?v=csBdXFyENq4"},
@@ -1080,7 +1094,7 @@ const TITLES = [
     ]
   },
   en:{
-    title:"Ahsoka — Season 2", sub:"아소카 시즌 2 · 8 episodes", badge:"Jan 20",
+    title:"Ahsoka — Season 2", sub:"Disney+ · 8 episodes", badge:"Jan 20",
     genre:"Sci-fi · Space opera", runtime:"8 episodes (about 46 min each)",
     maker:"Dave Filoni (creator & writer), Lucasfilm",
     cast:["Rosario Dawson","Natasha Liu Bordizzo","Mary Elizabeth Winstead","Lars Mikkelsen","Eman Esfandi","Hayden Christensen","Rory McCann"],
@@ -1092,7 +1106,8 @@ const TITLES = [
     ],
     products:[
       {name:"Thrawn — Timothy Zahn (Star Wars, Del Rey)", price:"$9.76", why:"The novel that introduced the villain this season is built around; read it and Thrawn's lines change.", store:"amazon", url:"https://www.amazon.com/dp/0593872762?tag=oscartechnews-20"},
-      {name:"Star Wars lightsaber toy (Ahsoka style)", price:null, why:"For Jedi games with kids on premiere week — pick her signature colour.", store:"coupang", q:"스타워즈 라이트세이버"}
+      {name:"Star Wars lightsaber toy (Ahsoka style)", price:null, why:"For Jedi games with kids on premiere week — pick her signature colour.", store:"coupang", q:"스타워즈 라이트세이버"},
+      {name:"Star Wars LEGO set (Mandalorian / Jedi range)", price:null, why:"Build the fight between Thrawn and the New Republic yourself; it stays on the desk until the next season.", store:"coupang", q:"스타워즈 레고"}
     ]
   },
   trailer:{ko:"[아소카 시즌 2] 티저 예고편", en:"Star Wars: Ahsoka Season 2 | Teaser Trailer", url:"https://www.youtube.com/watch?v=q8ZTkmBf6Aw"},
@@ -1117,7 +1132,7 @@ const TITLES = [
     ]
   },
   en:{
-    title:"Signal — Season 2", sub:"두번째 시그널 · 8 episodes", badge:"Dec 7",
+    title:"Signal — Season 2", sub:"TVING · 8 episodes", badge:"Dec 7",
     genre:"Crime · Thriller", runtime:"8 episodes (tvN Mon–Tue, TVING exclusive streaming)",
     maker:"Kim Eun-hee (writer), Ahn Tae-jin (director)",
     cast:["Kim Hye-soo","Lee Je-hoon","Cho Jin-woong","Ahn Jae-hong"],
@@ -1129,7 +1144,8 @@ const TITLES = [
     ],
     products:[
       {name:"The Devotion of Suspect X — Keigo Higashino (Detective Galileo #1)", price:"$10.48", why:"The standard for cold-case procedurals; a mystery that runs on logic with no radio required.", store:"amazon", url:"https://www.amazon.com/dp/1250002699?tag=oscartechnews-20"},
-      {name:"홍학의 자리 — Jeong Hae-yeon (Korean crime novel)", price:"₩14,400", why:"A Korean crime novel at the same temperature, for the nights after the finale.", store:"coupang", q:"홍학의 자리"}
+      {name:"The Seat of the Flamingo — Jeong Hae-yeon (Korean crime novel)", price:"₩14,400", why:"A Korean crime novel at the same temperature, for the nights after the finale.", store:"coupang", q:"홍학의 자리"},
+      {name:"Walkie-talkie toy set (pair)", price:null, why:"The walkie-talkie is the show's own device, and in a house that watches together it gets real use between rooms.", store:"coupang", q:"무전기 장난감"}
     ]
   },
   trailer:{ko:"[두번째 시그널] 무전이 울리고 모든 게 틀어졌다 | 종합 예고 | TVING", en:"Signal Season 2 | Official Trailer | TVING", url:"https://www.youtube.com/watch?v=x6yiw4Ch0W8"},
@@ -1154,7 +1170,7 @@ const TITLES = [
     ]
   },
   en:{
-    title:"The Great Escape: Urban Legends", sub:"대탈출 : 도시괴담 · variety", badge:"Dec 2",
+    title:"The Great Escape: Urban Legends", sub:"TVING · variety", badge:"Dec 2",
     genre:"Variety · Escape adventure", runtime:"Variety series (two episodes every Wednesday, TVING exclusive)",
     maker:"Lee Woo-hyung · Yang Seul-gi · Kim Jung-sun (directors)",
     cast:["Kim Jong-min","Kim Dong-hyun","Shindong","Yoo Byung-jae","Ko Kyung-pyo","Seungkwan"],
@@ -1166,7 +1182,8 @@ const TITLES = [
     ],
     products:[
       {name:"EXIT: The Abandoned Cabin — Kosmos escape-room game", price:"$17.95", why:"An at-home escape room with the same shape as the show: rules, clues, exit.", store:"amazon", url:"https://www.amazon.com/dp/B06WP2G52Z?tag=oscartechnews-20"},
-      {name:"크라임 퍼즐 100 (Korean mystery puzzle cards)", price:null, why:"A hundred short cases to solve one at a time, in the same bite-size spirit as the show's legends.", store:"coupang", q:"크라임 퍼즐 100"}
+      {name:"Crime Puzzle 100 — Korean mystery puzzle cards", price:null, why:"A hundred short cases to solve one at a time, in the same bite-size spirit as the show's legends.", store:"coupang", q:"크라임 퍼즐 100"},
+      {name:"Escape-room board game (Korean edition)", price:null, why:"One box, two to four players, finished inside an hour — playable with people who never saw the show.", store:"coupang", q:"방탈출 보드게임"}
     ]
   },
   trailer:{ko:"[대탈출 : 도시괴담] 당신은 이 규칙을 지켜낼 수 있겠습니까? | 티저 예고 | TVING", en:"The Great Escape: Urban Legends | Teaser | TVING", url:"https://www.youtube.com/watch?v=fbO48R9cDco"},
@@ -1191,7 +1208,7 @@ const TITLES = [
     ]
   },
   en:{
-    title:"The Substitute", sub:"대리수능 · 10 episodes", badge:"Nov 23",
+    title:"The Substitute", sub:"TVING · 10 episodes", badge:"Nov 23",
     genre:"Crime · Thriller", runtime:"10 episodes (two every Monday, TVING exclusive)",
     maker:"Park So-yeon (director), Choi Su (writer) — the Pyramid Game team",
     cast:["Bae Hyun-sung","Cha Kang-yoon","Park Yoon-ho","Uhm Ji-won","Park Hyuk-kwon","Baek Ji-won"],
@@ -1203,7 +1220,8 @@ const TITLES = [
     ],
     products:[
       {name:"The Cases That Haunt Us — John Douglas & Mark Olshaker", price:null, why:"How far one decision travels, read through real cases by a profiler — the aftertaste of the series.", store:"amazon", url:"https://www.amazon.com/dp/0671019816?tag=oscartechnews-20"},
-      {name:"스터디 타이머 (Korean study timer)", price:null, why:"In a show about one exam day, the desk item stands out; useful for kids timing their own revision.", store:"coupang", q:"스터디 타이머"}
+      {name:"Study timer (Korean edition)", price:null, why:"In a show about one exam day, the desk item stands out; useful for kids timing their own revision.", store:"coupang", q:"스터디 타이머"},
+      {name:"Study planner (six-month D-day plan)", price:null, why:"After an episode, fill one of these in with your kid: a plan for the year, not a transaction.", store:"coupang", q:"스터디 플래너"}
     ]
   },
   trailer:{ko:"[대리수능] 간절함이 불러온 최악의 선택? | 메인 예고 | TVING", en:"The Substitute | Main Trailer | TVING", url:"https://www.youtube.com/watch?v=ceAT7mPs5x0"},
@@ -1228,7 +1246,7 @@ const TITLES = [
     ]
   },
   en:{
-    title:"Mission: Cross 2", sub:"크로스 2 · Korean original", badge:"Dec 25",
+    title:"Mission: Cross 2", sub:"Korean original · action comedy", badge:"Dec 25",
     genre:"Action · Comedy", runtime:"Feature film",
     maker:"Lee Myung-hoon (director & writer)",
     cast:["Hwang Jung-min","Yum Jung-ah","Jung Man-sik","Yoon Kyung-ho","Im Seong-jae","Cha In-pyo","Kim Kuk-hee"],
@@ -1240,7 +1258,8 @@ const TITLES = [
     ],
     products:[
       {name:"Urban Accents Movie Night Popcorn Gift Set — 3 kernel varieties + 5 seasonings", price:"$19.95", why:"Mix-and-match theatre-style popcorn for a two-hour action night; the box also works as a host gift.", store:"amazon", url:"https://www.amazon.com/dp/B07JN5467R?tag=oscartechnews-20"},
-      {name:"Actto microwave popcorn, butter flavour, 78g × 18", price:"₩15,100", why:"The big-bag Korean option for a two-hour action night — theatre butter at a convenience-store price.", store:"coupang", q:"액트투 전자렌지용 팝콘 버터맛"}
+      {name:"Actto microwave popcorn, butter flavour, 78g × 18", price:"₩15,100", why:"The big-bag Korean option for a two-hour action night — theatre butter at a convenience-store price.", store:"coupang", q:"액트투 전자렌지용 팝콘 버터맛"},
+      {name:"Omaipop popcorn variety set — 6 flavours, 70g × 6", price:"₩25,200", why:"Six flavours to pass around between action beats — the movie-night staple.", store:"coupang", q:"오마이팝 팝콘 종합 세트"}
     ]
   },
   trailer:{ko:"크로스 2 | 티저 예고편 | 넷플릭스", en:"Mission: Cross 2 | Official Teaser | Netflix", url:"https://www.youtube.com/watch?v=bAygxXqKlLk"},
@@ -1265,7 +1284,7 @@ const TITLES = [
     ]
   },
   en:{
-    title:"Tantara", sub:"천천히 강렬하게 · 22 episodes", badge:"Dec 11",
+    title:"Tantara", sub:"22 episodes · weeknight drama", badge:"Dec 11",
     genre:"Period drama · Music", runtime:"Series, 22 eps (3 weekly parts)",
     maker:"Noh Hee-gyoung (writer) · Lee Yoon-jung (director)",
     cast:["Song Hye-kyo","Gong Yoo","Kim Seol-hyun","Cha Seung-won","Lee Hanee","Na Moon-hee"],
@@ -1277,7 +1296,8 @@ const TITLES = [
     ],
     products:[
       {name:"Audio-Technica AT-LP60X-BK Fully Automatic Belt-Drive Turntable", price:null, why:"A beginner-friendly way to bring the show's record-industry texture home; fully automatic, built-in phono preamp.", store:"amazon", url:"https://www.amazon.com/dp/B07N3XJ66N?tag=oscartechnews-20"},
-      {name:"Audio-Technica AT-LP60X turntable (Coupang, Korea)", price:"₩189,980", why:"The same entry-level deck as the Amazon pick, with Korean delivery and a local warranty.", store:"coupang", q:"오디오테크니카 AT-LP60X"}
+      {name:"Audio-Technica AT-LP60X turntable (Coupang, Korea)", price:"₩189,980", why:"The same entry-level deck as the Amazon pick, with Korean delivery and a local warranty.", store:"coupang", q:"오디오테크니카 AT-LP60X"},
+      {name:"Britz retro Bluetooth turntable BZ-TP1000 (brown)", price:"₩82,680", why:"A budget deck that doubles as wood-tone furniture — the least expensive way to put 1970s Seoul in the room.", store:"coupang", q:"브리츠 레트로 블루투스 턴테이블 BZ-TP1000"}
     ]
   },
   trailer:{ko:"천천히 강렬하게 | 공식 예고편 | 넷플릭스", en:"Tantara | Official Trailer | Netflix Korea", url:"https://www.youtube.com/watch?v=S-RAaQZHpws"},
@@ -1302,7 +1322,7 @@ const TITLES = [
     ]
   },
   en:{
-    title:"The Blue Road", sub:"푸른길 · Korean original", badge:"Nov 20",
+    title:"The Blue Road", sub:"Korean original · drama", badge:"Nov 20",
     genre:"Crime · Thriller", runtime:"Series",
     maker:"Han Jun-hee (director)",
     cast:["Son Suk-ku","Eita Nagayama","Kim Shin-rock","Choi Sung-eun","Jung Jae-young"],
@@ -1314,7 +1334,8 @@ const TITLES = [
     ],
     products:[
       {name:"The Devotion of Suspect X — Keigo Higashino (Detective Galileo #1)", price:"$10.48", why:"The cross-border detective novel that pairs naturally with a hardboiled two-hander.", store:"amazon", url:"https://www.amazon.com/dp/1250002699?tag=oscartechnews-20"},
-      {name:"홍학의 자리 (The Seat of the Flamingo) — Jeong Hae-yeon, Korean novel", price:"₩14,400", why:"Korean hardboiled at its best — the same temperature as the show, in the original language.", store:"coupang", q:"홍학의 자리"}
+      {name:"The Seat of the Flamingo — Jeong Hae-yeon, Korean novel", price:"₩14,400", why:"Korean hardboiled at its best — the same temperature as the show, in the original language.", store:"coupang", q:"홍학의 자리"},
+      {name:"The Murder in the Masked Mountain Lodge — Keigo Higashino", price:"₩15,120", why:"If you want more mystery set in Japan, this is the natural next book after the two detectives' teamwork.", store:"coupang", q:"가면산장 살인사건"}
     ]
   },
   trailer:{ko:"푸른길 | 공식 예고편 | 넷플릭스", en:"The Blue Road | Official Trailer | Netflix Korea", url:"https://www.youtube.com/watch?v=KR4FSCGPtLM"},
@@ -1339,7 +1360,7 @@ const TITLES = [
     ]
   },
   en:{
-    title:"The Twilight Between Us", sub:"혼: 삼각의 시간 · greenlit", badge:"Greenlit", release:"TBA",
+    title:"The Twilight Between Us", sub:"Greenlit · release date TBA", badge:"Greenlit", release:"TBA",
     genre:"Period · Romance · Action", runtime:"Series",
     maker:"Kim Won-suk (director) · Park Ji-eun (writer)",
     cast:["Gang Dong-won","Kim Go-eun"],
@@ -1351,7 +1372,8 @@ const TITLES = [
     ],
     products:[
       {name:"The Red Palace — June Hur (Joseon-era palace mystery)", price:null, why:"A palace-set page-turner for the wait: same Joseon walls, same court intrigue, with a mystery engine.", store:"amazon", url:"https://www.amazon.com/dp/1250800641?tag=oscartechnews-20"},
-      {name:"Sudam Hangwa premium gift set (traditional Korean sweets), 1kg", price:"₩21,900", why:"Courtly sweets in a two-tier box — the snack to put out for a sageuk night.", store:"coupang", q:"수담한과 고급지함1호"}
+      {name:"Sudam Hangwa premium gift set (traditional Korean sweets), 1kg", price:"₩21,900", why:"Courtly sweets in a two-tier box — the snack to put out for a sageuk night.", store:"coupang", q:"수담한과 고급지함1호"},
+      {name:"Changpyeong hangwa gift set “Maehwa”, 524g", price:"₩45,000", why:"A master confectioner's classic set — the tidy thing to have beside a cup of tea during a period drama.", store:"coupang", q:"창평한과 선물세트 매화"}
     ]
   },
   trailer:null,
@@ -1375,7 +1397,7 @@ const TITLES = [
     ]
   },
   en:{
-    title:"The Further Mis-Adventures of Cliff Booth", sub:"클리프 부스의 더 뻔뻔한 모험", badge:"Dec 23",
+    title:"The Further Mis-Adventures of Cliff Booth", sub:"Crime comedy drama · Netflix film", badge:"Dec 23",
     genre:"Crime · Comedy drama", runtime:"143 min · R",
     maker:"David Fincher (director) · Quentin Tarantino (writer)",
     cast:["Brad Pitt","Elizabeth Debicki","Scott Caan","Carla Gugino","Yahya Abdul-Mateen II","Peter Weller"],
@@ -1411,7 +1433,7 @@ const TITLES = [
     ]
   },
   en:{
-    title:"Ray Gunn", sub:"레이 건", badge:"Dec 18",
+    title:"Ray Gunn", sub:"Animation · sci-fi noir", badge:"Dec 18",
     genre:"Animation · Sci-fi noir", runtime:"1h 59m · PG",
     maker:"Brad Bird (director & writer) · Matthew Robbins (writer)",
     cast:["Sam Rockwell","Scarlett Johansson","Tom Waits","Bobby Cannavale","Alan Tudyk","Matt Berry"],
@@ -1423,7 +1445,7 @@ const TITLES = [
     ],
     products:[
       {name:"The Maltese Falcon — Dashiell Hammett (Dover Thrift Editions)", price:"$9.00", why:"Bird's own pitch was “The Maltese Falcon meets Buck Rogers” — this is the short, sharp noir he was pointing at.", store:"amazon", url:"https://www.amazon.com/dp/048685535X?tag=oscartechnews-20"},
-      {name:"몰타의 매 — Dashiell Hammett (Korean edition, 열린책들)", price:"₩11,520", why:"The Korean edition of the noir Bird pointed at when he pitched this film.", store:"coupang", q:"몰타의 매"}
+      {name:"The Maltese Falcon — Dashiell Hammett (Korean edition, Open Books)", price:"₩11,520", why:"The Korean edition of the noir Bird pointed at when he pitched this film.", store:"coupang", q:"몰타의 매"}
     ]
   },
   trailer:{ko:"공식 예고편 (Netflix)", en:"Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=VL-xjzQFWsY"},
@@ -1448,7 +1470,7 @@ const TITLES = [
     ]
   },
   en:{
-    title:"Pride and Prejudice", sub:"오만과 편견 · 6 episodes", badge:"Dec 3",
+    title:"Pride and Prejudice", sub:"6 episodes · period romance", badge:"Dec 3",
     genre:"Period · Romance", runtime:"Limited series, 6 episodes",
     maker:"Dolly Alderton (writer) · Euros Lyn (director)",
     cast:["Emma Corrin","Jack Lowden","Olivia Colman","Rufus Sewell","Freya Mavor","Jamie Demetriou","Daryl McCormack"],
@@ -1460,7 +1482,8 @@ const TITLES = [
     ],
     products:[
       {name:"Pride and Prejudice — Jane Austen (Penguin Classics)", price:null, why:"The edition to keep beside the remote if you want to check what the series kept.", store:"amazon", url:"https://www.amazon.com/dp/0141439513?tag=oscartechnews-20"},
-      {name:"Pride and Prejudice — Jane Austen (Minumsa Korean edition)", price:"₩11,700", why:"The translation most Korean readers know — handy for checking what the series kept.", store:"coupang", q:"오만과 편견 민음사"}
+      {name:"Pride and Prejudice — Jane Austen (Minumsa Korean edition)", price:"₩11,700", why:"The translation most Korean readers know — handy for checking what the series kept.", store:"coupang", q:"오만과 편견 민음사"},
+      {name:"Pride and Prejudice — 250th anniversary Hugh Thomson illustrated hardcover (Minumsa)", price:"₩18,000", why:"The illustrated hardback; if the costumes and colours of the series stayed with you, this is the one to keep.", store:"coupang", q:"오만과 편견 민음사 휴 톰슨 일러스트"}
     ]
   },
   trailer:{ko:"오만과 편견 | 공식 예고편 | 넷플릭스", en:"Pride and Prejudice | Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=KuRYRhP6kag"},
@@ -1485,7 +1508,7 @@ const TITLES = [
     ]
   },
   en:{
-    title:"The Murder of JonBenét Ramsey", sub:"존베네 램지 살인 사건 · 8 episodes", badge:"Dec 10",
+    title:"The Murder of JonBenét Ramsey", sub:"Limited series · 8 episodes", badge:"Dec 10",
     genre:"True crime · Drama", runtime:"Limited series, 8 episodes",
     maker:"Richard LaGravenese (showrunner) · Anne Sewitsky (director)",
     cast:["Melissa McCarthy","Clive Owen","Emily Mitchell","Garrett Hedlund","Alison Pill","Shea Whigham","Owen Teague"],
@@ -1497,7 +1520,8 @@ const TITLES = [
     ],
     products:[
       {name:"The Cases That Haunt Us — John Douglas & Mark Olshaker", price:null, why:"The FBI profiler's account of America's most famous unsolved cases; the natural next read after the series.", store:"amazon", url:"https://www.amazon.com/dp/0671019816?tag=oscartechnews-20"},
-      {name:"Crime Puzzle: 100 brain games (Korean edition)", price:"₩17,550", why:"A case to solve each night after the documentary — one puzzle at a time.", store:"coupang", q:"크라임 퍼즐 100"}
+      {name:"Crime Puzzle: 100 brain games (Korean edition)", price:"₩17,550", why:"A case to solve each night after the documentary — one puzzle at a time.", store:"coupang", q:"크라임 퍼즐 100"},
+      {name:"ThinkToy mystery deduction game", price:"₩10,070", why:"Ask questions until the case hidden on the cards comes apart — a good price for two to four players.", store:"coupang", q:"씽크토이 미스터리 추측게임"}
     ]
   },
   trailer:{ko:"존베네 램지 살인 사건 | 공식 예고편 | 넷플릭스", en:"The Murder of JonBenét Ramsey | Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=3cSNBmJxHhg"},
@@ -1522,7 +1546,7 @@ const TITLES = [
     ]
   },
   en:{
-    title:"Quiztopia", sub:"국민 퀴즈 · 8 episodes", badge:"Dec 17",
+    title:"Quiztopia", sub:"8 episodes · Japanese quiz show", badge:"Dec 17",
     genre:"Dystopian · Thriller", runtime:"Series, 8 episodes (all at once)",
     maker:"Teruyuki Yoshida (director) · Magy & Yoshida (writers)",
     cast:["Takayuki Yamada","Riko Ishida","Kana Kurashina","Koji Seto","Masahiro Takashima","Eiko Koike","Renji Ishibashi"],
@@ -1534,7 +1558,8 @@ const TITLES = [
     ],
     products:[
       {name:"Korea Board Games Sound Quiz Show", price:"₩25,690", why:"Guess the answer from sound alone — the closest thing to living inside the show's studio.", store:"coupang", q:"코리아보드게임즈 사운드 퀴즈쇼"},
-      {name:"Trivial Pursuit Classic Edition (Hasbro, 2–6 players)", price:"$32.99", why:"2,400 questions across six categories — the closest you can get to the show’s rule that only the correct survive.", store:"amazon", url:"https://www.amazon.com/dp/B01N4MXCK4?tag=oscartechnews-20"}
+      {name:"Trivial Pursuit Classic Edition (Hasbro, 2–6 players)", price:"$32.99", why:"2,400 questions across six categories — the closest you can get to the show’s rule that only the correct survive.", store:"amazon", url:"https://www.amazon.com/dp/B01N4MXCK4?tag=oscartechnews-20"},
+      {name:"Korea Board Games “Challenge Golden Bell” quiz game", price:"₩29,210", why:"Answer and survive — the same format as the show, best with four to six people.", store:"coupang", q:"코리아보드게임즈 도전 골든벨"}
     ]
   },
   trailer:{ko:"「국민 퀴즈」 메인 예고편 - Netflix", en:"Quiztopia | Main Trailer | Netflix Japan", url:"https://www.youtube.com/watch?v=PwhKysOKphA"},
@@ -1558,7 +1583,7 @@ const TITLES = [
     ]
   },
   en:{
-    title:"Emily in Paris: The Final Season", sub:"에밀리, 파리에 가다 · season 6, the last one", badge:"Dec 24",
+    title:"Emily in Paris: The Final Season", sub:"Season 6, the last one", badge:"Dec 24",
     genre:"Romance · Comedy", runtime:"Season 6, 10 episodes (all at once)",
     maker:"Darren Star (creator, executive producer) · Darren Star Productions · MTV Entertainment Studios",
     cast:["Lily Collins (Emily Cooper)","Philippine Leroy-Beaulieu (Sylvie Grateau)","Ashley Park (Mindy Chen)","Lucas Bravo (Gabriel)","Lucien Laviscount (Alfie)","Camille Razat (Camille)","Eugenio Franceschini (Marcello)","Paul Forman (Nicolas)"],
@@ -1569,7 +1594,7 @@ const TITLES = [
       "All 10 episodes arrive on Christmas Eve. The trailer also shows Emily quitting her job, which turns a holiday binge into a side-by-side of where she started and where she stops."
     ],
     products:[
-      {name:"프렌즈 파리 ('24~'25, Korean guidebook) — Joongang Books", price:"₩18,900", why:"The final season detours to Greece and Monaco, but Paris is where it returns. A Korean-language guide for putting the streets and cafés from the show on an actual map.", store:"coupang", q:"프렌즈 파리 중앙북스"},
+      {name:"Friends Paris — 2024–25 Korean guidebook (Joongang Books)", price:"₩18,900", why:"The final season detours to Greece and Monaco, but Paris is where it returns. A Korean-language guide for putting the streets and cafés from the show on an actual map.", store:"coupang", q:"프렌즈 파리 중앙북스"},
       {name:"Emily in Paris: The Official Cookbook — Kim Laidlaw", price:null, why:"Seventy-five recipes from the show — Gabriel's omelette, Pierre's crème brûlée — with stills and quotes. Something to cook the weekend after the binge.", store:"amazon", url:"https://www.amazon.com/dp/1681888815?tag=oscartechnews-20"}
     ]
   },
@@ -1595,7 +1620,7 @@ const TITLES = [
     ]
   },
   en:{
-    title:"Culinary Class Wars: Season 3", sub:"흑백요리사: 요리 계급 전쟁 시즌3 · Korean original", badge:"Jan 5",
+    title:"Culinary Class Wars: Season 3", sub:"Korean original · cooking competition", badge:"Jan 5",
     genre:"Cooking · Competition", runtime:"Series (restaurant vs. restaurant)",
     maker:"Kim Eun-ji & Wi Jae-hyuk (directors) · Mo Eun-seol (writer) · Studio Slam",
     cast:["Paik Jong-won (judge)","Ahn Sung-jae (judge)","Lee Yeon-bok","Lee Jun","Lee Won-il","Yoon Nam-no"],
@@ -1633,7 +1658,7 @@ const TITLES = [
     ]
   },
   en:{
-    title:"The Take", sub:"더 테이크", badge:"Jan 15",
+    title:"The Take", sub:"Crime thriller · Netflix film", badge:"Jan 15",
     genre:"Crime · Thriller", runtime:"1h 45m",
     maker:"Fernando Meirelles (director) · Simon Kinberg (writer)",
     cast:["Denzel Washington","Robert Pattinson","Daisy Edgar-Jones","Danai Gurira","Sean Harris","Moisés Arias"],
@@ -1645,7 +1670,8 @@ const TITLES = [
     ],
     products:[
       {name:"Korea Board Games 5 Second Rule (Korean edition)", price:"₩19,660", why:"Name three things in five seconds — a clock-driven party game that fits the film's “time is the most valuable thing” line.", store:"coupang", q:"코리아보드게임즈 5초 준다"},
-      {name:"The Hot Rock — Donald E. Westlake (Dortmunder #1)", price:null, why:"The heist novel that made the genre funny: the same vault, robbed twice, with the plan rebuilt every time it slips.", store:"amazon", url:"https://www.amazon.com/dp/0446677035?tag=oscartechnews-20"}
+      {name:"The Hot Rock — Donald E. Westlake (Dortmunder #1)", price:null, why:"The heist novel that made the genre funny: the same vault, robbed twice, with the plan rebuilt every time it slips.", store:"amazon", url:"https://www.amazon.com/dp/0446677035?tag=oscartechnews-20"},
+      {name:"Blitz speed word-association board game", price:"₩22,400", why:"Words against the clock — the same who-moves-first scramble as the film.", store:"coupang", q:"블리츠 스피드 단어연상 보드게임"}
     ]
   },
   trailer:{ko:"더 테이크 | 공식 티저 | 넷플릭스", en:"The Take | Official Teaser | Netflix", url:"https://www.youtube.com/watch?v=XR0zx5NUu-I"},
@@ -1670,7 +1696,7 @@ const TITLES = [
     ]
   },
   en:{
-    title:"Blue Eye Samurai", sub:"푸른 눈의 사무라이 · Season 2", badge:"Jan 19",
+    title:"Blue Eye Samurai", sub:"Season 2 · 6 episodes", badge:"Jan 19",
     genre:"Animation · Period action", runtime:"6 episodes",
     maker:"Amber Noizumi & Michael Green (creators & writers)",
     cast:["Maya Erskine","George Takei","Masi Oka","Brenda Song","Darren Barnet","Kenneth Branagh","Simu Liu","Charlie Cox"],
@@ -1682,7 +1708,8 @@ const TITLES = [
     ],
     products:[
       {name:"Practice shinai (bamboo kendo sword), 80cm", price:"₩17,660", why:"A light beginner shinai for shadow-practising the duels — also fine indoors.", store:"coupang", q:"검도 죽도 수련용 대나무 80cm"},
-      {name:"Musashi — Eiji Yoshikawa (Kodansha, hardcover)", price:null, why:"984 pages on a swordsman becoming one; the deeper read if Mizu’s borrowed name and borrowed country got under your skin.", store:"amazon", url:"https://www.amazon.com/dp/156836427X?tag=oscartechnews-20"}
+      {name:"Musashi — Eiji Yoshikawa (Kodansha, hardcover)", price:null, why:"984 pages on a swordsman becoming one; the deeper read if Mizu’s borrowed name and borrowed country got under your skin.", store:"amazon", url:"https://www.amazon.com/dp/156836427X?tag=oscartechnews-20"},
+      {name:"JeongA Store wooden sword (black)", price:"₩9,900", why:"Over a thousand reviews, cheap enough to hang on a wall or swing for light exercise.", store:"coupang", q:"정아스토어 목검"}
     ]
   },
   trailer:{ko:"푸른 눈의 사무라이 시즌 2 | 공식 예고편 | 넷플릭스", en:"Blue Eye Samurai: Season 2 | Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=fW6mHTk-XAk"},
@@ -1707,7 +1734,7 @@ const TITLES = [
     ]
   },
   en:{
-    title:"SAKAMOTO DAYS", sub:"사카모토 데이즈 · Season 2", badge:"Jan 18",
+    title:"SAKAMOTO DAYS", sub:"Weekly anime · Season 2", badge:"Jan 18",
     genre:"Action · Comedy anime", runtime:"Anime series (weekly)",
     maker:"Daisuke Nakajima (director) · TMS Entertainment",
     cast:["Tomokazu Sugita","Nobunaga Shimazaki","Ayane Sakura"],
@@ -1719,7 +1746,8 @@ const TITLES = [
     ],
     products:[
       {name:"SAKAMOTO DAYS, Vol. 1 (Korean edition, Daewon CI)", price:"₩5,850", why:"The fastest way to revisit season 1's material while waiting for the premiere.", store:"coupang", q:"사카모토 데이즈 1"},
-      {name:"Sakamoto Days, Vol. 1 — Yuto Suzuki (VIZ Media)", price:"$8.72", why:"Revisit season 1’s material in English while season 2 airs — 4.8 stars from 2,000+ readers.", store:"amazon", url:"https://www.amazon.com/dp/1974728943?tag=oscartechnews-20"}
+      {name:"Sakamoto Days, Vol. 1 — Yuto Suzuki (VIZ Media)", price:"$8.72", why:"Revisit season 1’s material in English while season 2 airs — 4.8 stars from 2,000+ readers.", store:"amazon", url:"https://www.amazon.com/dp/1974728943?tag=oscartechnews-20"},
+      {name:"SAKAMOTO DAYS trading card box, part 1", price:"₩16,700", why:"Animation stills straight onto the cards — the safest merch pick if you want something to hold.", store:"coupang", q:"사카모토 데이즈 트레이딩 카드"}
     ]
   },
   trailer:{ko:"사카모토 데이즈 2기 | 공식 예고편 | Netflix Anime", en:"SAKAMOTO DAYS Season 2 | Official Trailer | Netflix Anime", url:"https://www.youtube.com/watch?v=EwWkyHaSmkE"},
@@ -1740,11 +1768,12 @@ const TITLES = [
     products:[
       {name:"삼체 1부: 삼체문제 — 류츠신 (자음과모음, 개정판)", price:"15,300원", why:"드라마 1부의 원작이자 2부의 전제. 이현아 번역이라 류츠신의 건조한 문장이 그대로 살아 있다.", store:"coupang", q:"삼체 1부 삼체문제 류츠신"},
       {name:"삼체 1~3 세트 (개정판, 전3권) — 류츠신", price:"60,300원", why:"2부 《암흑의 숲》까지 한 번에 가는 구성. 6화짜리 시즌을 기다리는 동안 세 권이면 시간이 충분히 간다.", store:"coupang", q:"삼체 1-3 세트 자음과모음"},
-      {name:"The Three-Body Problem — Cixin Liu (Tor paperback)", price:"$9.98", why:"켄 리우 번역으로 휴고상을 받은 영문판. 아마존 리뷰 3만 4천 개가 넘고 평점 4.4다.", store:"amazon", url:"https://www.amazon.com/dp/0765382032?tag=oscartechnews-20"}
+      {name:"The Three-Body Problem — Cixin Liu (Tor paperback)", price:"$9.98", why:"켄 리우 번역으로 휴고상을 받은 영문판. 아마존 리뷰 3만 4천 개가 넘고 평점 4.4다.", store:"amazon", url:"https://www.amazon.com/dp/0765382032?tag=oscartechnews-20"},
+      {name:"The Dark Forest — 류츠신 (Tor 영문판)", price:"$10.99", why:"시즌2가 끌어오는 2부의 원작. 아마존 리뷰 2만 8천 개, 평점 4.6이고, 읽고 나면 시즌2의 침묵이 왜 그런지가 읽힌다.", store:"amazon", url:"https://www.amazon.com/dp/0765386690?tag=oscartechnews-20"}
     ]
   },
   en:{
-    title:"3 Body Problem", sub:"삼체 시즌 2 · Season 2, 6 episodes", badge:"Jan 14",
+    title:"3 Body Problem", sub:"Season 2 · 6 episodes", badge:"Jan 14",
     genre:"Sci-fi · Thriller", runtime:"Series, 6 episodes (1 hour each)",
     maker:"David Benioff, D.B. Weiss & Alexander Woo (creators, writers) · Jeremy Podeswa & Miguel Sapochnik (directors)",
     cast:["Jess Hong","Benedict Wong","Eiza González","Jovan Adepo","Liam Cunningham","Saamer Usmani","Marlo Kelly"],
@@ -1757,7 +1786,8 @@ const TITLES = [
     products:[
       {name:"The Three-Body Problem — Cixin Liu (Tor paperback)", price:"$9.98", why:"Ken Liu's Hugo-winning translation, 4.4 stars from more than 34,000 Amazon readers. The fastest way back into the first season's physics.", store:"amazon", url:"https://www.amazon.com/dp/0765382032?tag=oscartechnews-20"},
       {name:"The Dark Forest — Cixin Liu (Tor paperback)", price:"$10.99", why:"Season two draws on this book. 4.6 stars from 28,000+ readers, translated by Joel Martinsen — read it and the season's silences start to make sense.", store:"amazon", url:"https://www.amazon.com/dp/0765386690?tag=oscartechnews-20"},
-      {name:"삼체 1~3 세트 (Korean, 3 volumes, Jamobook)", price:"₩60,300", why:"The Korean edition of the whole trilogy, for anyone who would rather read the dark forest in their own language before January.", store:"coupang", q:"삼체 1-3 세트 자음과모음"}
+      {name:"The Three-Body Problem, volumes 1–3 boxed set (Korean, Jamobook)", price:"₩60,300", why:"The Korean edition of the whole trilogy, for anyone who would rather read the dark forest in their own language before January.", store:"coupang", q:"삼체 1-3 세트 자음과모음"},
+      {name:"The Three-Body Problem — Liu Cixin (Korean revised edition, Jamobook)", price:"₩15,300", why:"The novel behind season one and the premise of season two; the Korean translation keeps Liu's dry sentences intact.", store:"coupang", q:"삼체 1부 삼체문제 류츠신"}
     ]
   },
   trailer:{ko:"삼체 시즌 2 | 공식 예고편 | 넷플릭스", en:"3 Body Problem: Season 2 | Official Teaser | Netflix", url:"https://www.youtube.com/watch?v=KInfw7kCPkc"},
@@ -1781,7 +1811,7 @@ const TITLES = [
     ]
   },
   en:{
-    title:"INK", sub:"잉크 · Danny Boyle", badge:"Jan 8 (US, LatAm)",
+    title:"INK", sub:"Danny Boyle · Netflix film", badge:"Jan 8 (US, LatAm)",
     genre:"Drama · True story", runtime:"Feature film",
     maker:"Danny Boyle (director) · James Graham (screenplay, from his own play) · STUDIOCANAL, Media Res",
     cast:["Guy Pearce (Rupert Murdoch)","Jack O'Connell (Larry Lamb)","Claire Foy (Joyce Hopkirk)"],
@@ -1817,7 +1847,7 @@ const TITLES = [
     ]
   },
   en:{
-    title:"Narnia: The Magician's Nephew", sub:"나니아: 마법사의 조카 · Netflix Apr 2", badge:"In theatres Feb 12",
+    title:"Narnia: The Magician's Nephew", sub:"In cinemas Feb 12 · Netflix Apr 2", badge:"In theatres Feb 12",
     genre:"Fantasy · Adventure", runtime:"Feature film (IMAX and theatres)",
     maker:"Greta Gerwig (writer/director) · based on C. S. Lewis · produced by Mark Gordon, Amy Pascal, Vincent Sieber-Smith and Gerwig",
     cast:["David McKenna (Digory)","Beatrice Campbell (Polly)","Emma Mackey (Jadis)","Daniel Craig (Uncle Andrew)","Meryl Streep (voice of Aslan)","Carey Mulligan","Ciarán Hinds","Kobna Holdbrook-Smith"],
@@ -1829,7 +1859,7 @@ const TITLES = [
     ],
     products:[
       {name:"The Chronicles of Narnia Boxed Set (HarperCollins, 7 paperbacks)", price:"$54.04", why:"The Magician's Nephew is book one of the seven, and the one this film adapts. Read it first and the wardrobe in the trailer stops being a prop and starts being a promise.", store:"amazon", url:"https://www.amazon.com/dp/0064471195?tag=oscartechnews-20"},
-      {name:"나니아 나라 이야기 세트 (Korean, 7 volumes, Sigong Junior)", price:"₩90,000", why:"The Korean edition readers are going back to this winter; volume one is the film's source, in a translation written for children and adults both.", store:"coupang", q:"나니아 나라 이야기 세트 시공주니어"}
+      {name:"The Chronicles of Narnia boxed set (Korean, 7 volumes, Sigong Junior)", price:"₩90,000", why:"The Korean edition readers are going back to this winter; volume one is the film's source, in a translation written for children and adults both.", store:"coupang", q:"나니아 나라 이야기 세트 시공주니어"}
     ]
   },
   trailer:{ko:"나니아: 마법사의 조카 | 공식 예고편 | Netflix", en:"NARNIA: THE MAGICIAN'S NEPHEW | Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=gDJ-ini7fF0"},
@@ -1865,7 +1895,7 @@ const TITLES = [
     ],
     products:[
       {name:"One Piece, Vol. 1 — Eiichiro Oda (VIZ Media)", price:"$8.93", why:"The remake restarts exactly here. Read volume one first and the new series becomes a comparison rather than a substitute.", store:"amazon", url:"https://www.amazon.com/dp/1569319014?tag=oscartechnews-20"},
-      {name:"원피스 1: 동터오는 모험 시대 (Korean, Daewon CI)", price:"₩4,950", why:"The Korean volume one — same starting point, and the edition most Korean readers grew up with.", store:"coupang", q:"원피스 1 동터오는 모험 시대 대원씨아이"}
+      {name:"One Piece, vol. 1: Romance Dawn (Korean, Daewon CI)", price:"₩4,950", why:"The Korean volume one — same starting point, and the edition most Korean readers grew up with.", store:"coupang", q:"원피스 1 동터오는 모험 시대 대원씨아이"}
     ]
   },
   trailer:{ko:"THE ONE PIECE | 공식 예고편 | Netflix", en:"THE ONE PIECE | Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=Dh8wBxUv3Is"},
@@ -1885,7 +1915,7 @@ const TITLES = [
     ]
   },
   en:{
-    title:"The Age of Innocence", sub:"순수의 시대 · 8 episodes", badge:"Feb 18",
+    title:"The Age of Innocence", sub:"8 episodes · period drama", badge:"Feb 18",
     genre:"Period drama · Romance", runtime:"8 episodes (all at once)",
     maker:"Emma Frost (writer/showrunner) · based on Edith Wharton",
     cast:["Camila Morrone (Ellen Olenska)","Kristine Froseth (May Welland)","Ben Radcliffe (Newland Archer)","Margo Martindale","Fiona Glascott","John Light","Belinda Bromilow"],
@@ -1893,7 +1923,7 @@ const TITLES = [
     pts:["Edith Wharton published the novel in 1920 and became the first woman to win the Pulitzer for it the next year. Emma Frost (The White Queen) writes and showruns all eight episodes, which stretch the triangle out so the silences get as much room as the arguments.","Camila Morrone is Ellen, the countess with a scandal attached; Kristine Froseth is May; Ben Radcliffe is Newland. Frost has described the story as the choice between following your heart and staying with duty and convention — one sentence that tells you where this adaptation puts its weight.","The 1870s New York on screen — the dresses, the opera boxes, the candlelight — is a pleasure on its own. The question underneath is a current one: when your heart goes somewhere else just before a wedding, how many choices does society actually allow?"],
     products:[
       {name:"The Age of Innocence — Edith Wharton (Wordsworth Classics)", price:"$6.32", why:"A slim edition to read after the finale. On the page the society talk cuts harder than it can on screen.", store:"amazon", url:"https://www.amazon.com/dp/1853262102?tag=oscartechnews-20"},
-      {name:"순수의 시대 — 이디스 워튼 (Korean, Minumsa World Literature 183)", price:"₩12,600", why:"The Korean translation of the novel the series is built on, in the edition most Korean readers own.", store:"coupang", q:"순수의 시대 민음사"}
+      {name:"The Age of Innocence — Edith Wharton (Korean, Minumsa World Literature 183)", price:"₩12,600", why:"The Korean translation of the novel the series is built on, in the edition most Korean readers own.", store:"coupang", q:"순수의 시대 민음사"}
     ]
   },
   trailer:null,
@@ -1913,7 +1943,7 @@ const TITLES = [
     ]
   },
   en:{
-    title:"Fight for '84", sub:"파이트 포 84 · based on a true story", badge:"Feb 19",
+    title:"Fight for '84", sub:"Based on a true story · sports drama", badge:"Feb 19",
     genre:"Sports · Drama", runtime:"Feature film",
     maker:"Andrés Baiz (director) · Andrea Berloff, John Gatins and Andy Weiss (writers)",
     cast:["Jamie Foxx (Roosevelt Sanders)","Malachi Beasley","Shea Whigham","Dan Perrault"],
@@ -1921,7 +1951,7 @@ const TITLES = [
     pts:["It is a true story: after the 1980 plane crash killed the US Olympic boxing team, a new coach rebuilt the programme and took it to the 1984 Los Angeles Games, where it won the most medals in Olympic boxing history.","Jamie Foxx plays coach Roosevelt Sanders, with Andrés Baiz (Narcos, Griselda) directing and a script by Andrea Berloff (Straight Outta Compton), John Gatins (Flight) and Andy Weiss.","Which is why the tension sits in the four years rather than the final bout: choosing who can still be there in 1984 is the drama. You end up watching who stays in the gym, not who wins the fight."],
     products:[
       {name:"Everlast Powerlock 2 Hook & Loop Boxing Gloves", price:"$64.99", why:"The training glove the gym scenes are built around. 14oz is the standard size for bag work if the film leaves you wanting a round.", store:"amazon", url:"https://www.amazon.com/dp/B08XZTPB7K?tag=oscartechnews-20"},
-      {name:"에버라스트 파워락 V2 트레이닝 글러브 (Coupang, Korea)", price:null, why:"The Korean listing of the same training glove, for anyone who would rather not import a pair.", store:"coupang", q:"에버라스트 파워락 V2 트레이닝 글러브"}
+      {name:"Everlast Powerlock V2 training gloves (Coupang, Korea)", price:null, why:"The Korean listing of the same training glove, for anyone who would rather not import a pair.", store:"coupang", q:"에버라스트 파워락 V2 트레이닝 글러브"}
     ]
   },
   trailer:null,
@@ -1945,7 +1975,7 @@ const TITLES = [
     ]
   },
   en:{
-    title:"Kennedy", sub:"케네디 · 8 episodes", badge:"Mar 25",
+    title:"Kennedy", sub:"8 episodes · period drama", badge:"Mar 25",
     genre:"Period drama · Family", runtime:"8 episodes (all at once)",
     maker:"Sam Shaw (showrunner, executive producer) · inspired by Fredrik Logevall's JFK · directed by Thomas Vinterberg, Jessica Hobbs",
     cast:["Michael Fassbender (Joe Kennedy Sr.)","Laura Donnelly (Rose Kennedy)","Joshuah Melnick (Jack Kennedy)","Nick Robinson (Joe Kennedy Jr.)","Saura Lightfoot-Leon (Kick Kennedy)","Lydia Peckham (Rosemary Kennedy)","Ben Miles (Eddie Moore)","Imogen Poots (Gloria Swanson)"],
@@ -1956,7 +1986,7 @@ const TITLES = [
       "All eight episodes land on Mar 25. There is no full trailer yet, only a 41-second first look, and that is the video the YouTube figure on this site counts. Thomas Vinterberg and Jessica Hobbs are among the directors; Michael Fassbender plays Joe Sr. and Imogen Poots plays Gloria Swanson."
     ],
     products:[
-      {name:"케네디 평전 1·2 (Korean, Robert Dallek) — Pureunsoop", price:null, why:"The thickest Korean-language account of the same years. Dallek keeps Kennedy's health and his father in the same frame as the politics, which is the register this series works in.", store:"coupang", q:"케네디 평전 로버트 댈럭 푸른숲"},
+      {name:"An Unfinished Life: John F. Kennedy — Robert Dallek, vols 1–2 (Korean, Pureunsoop)", price:null, why:"The thickest Korean-language account of the same years. Dallek keeps Kennedy's health and his father in the same frame as the politics, which is the register this series works in.", store:"coupang", q:"케네디 평전 로버트 댈럭 푸른숲"},
       {name:"JFK: Coming of Age in the American Century, 1917-1956 — Fredrik Logevall", price:"$40.00", why:"The source book. It runs to 800 pages and stops where season 1 stops, so reading it shows exactly what Shaw kept and what he cut.", store:"amazon", url:"https://www.amazon.com/dp/0812997131?tag=oscartechnews-20"}
     ]
   },
@@ -1982,7 +2012,7 @@ const TITLES = [
     ]
   },
   en:{
-    title:"STEEL BALL RUN: JoJo's Bizarre Adventure", sub:"스틸 볼 런 · 4th–6th STAGE, 12 episodes", badge:"Jun 25",
+    title:"STEEL BALL RUN: JoJo's Bizarre Adventure", sub:"4th–6th STAGE · 12 episodes", badge:"Jun 25",
     genre:"Anime · Action · Adventure", runtime:"Anime series, 12 episodes (weekly)",
     maker:"Based on Hirohiko Araki's manga · Yasuhiro Kimura & Hideya Takahashi (directors) · Yasuko Kobayashi (series composition) · david production · Yugo Kanno (music)",
     cast:["Shogo Sakata (Johnny Joestar)","Yohei Azakami (Gyro Zeppeli)","Kaito Ishikawa (Diego Brando)","Rie Takahashi (Lucy Steel)","Kenta Miyake (Steven Steel)","Tomokazu Sugita (Funny Valentine)"],
@@ -1994,8 +2024,8 @@ const TITLES = [
     ],
     products:[
       {name:"JoJo's Bizarre Adventure: Part 7—Steel Ball Run, Vol. 1 (VIZ Media)", price:"$14.39", why:"The hardcover VIZ edition of the volume where the race's rules are set; 4.9 stars from more than 700 readers.", store:"amazon", url:"https://www.amazon.com/dp/1974752542?tag=oscartechnews-20"},
-      {name:"스틸 볼 런 1 (Korean, Munhakdongne)", price:"₩7,200", why:"The Korean volume one — the quickest way to compare the 4th stage's opening against the page.", store:"coupang", q:"스틸 볼 런 1 죠죠의 기묘한 모험"},
-      {name:"스틸 볼 런 1-24 세트 (Korean, 24 volumes)", price:"₩172,800", why:"All 24 Korean volumes, for anyone who wants the whole race read before June.", store:"coupang", q:"스틸 볼 런 전권 세트 문학동네"}
+      {name:"Steel Ball Run, vol. 1 (Korean, Munhakdongne)", price:"₩7,200", why:"The Korean volume one — the quickest way to compare the 4th stage's opening against the page.", store:"coupang", q:"스틸 볼 런 1 죠죠의 기묘한 모험"},
+      {name:"Steel Ball Run, vols 1–24 boxed set (Korean)", price:"₩172,800", why:"All 24 Korean volumes, for anyone who wants the whole race read before June.", store:"coupang", q:"스틸 볼 런 전권 세트 문학동네"}
     ]
   },
   trailer:{ko:"스틸 볼 런 조조의 기묘한 모험 4th STAGE | 공식 예고편 | 넷플릭스 애니메", en:"STEEL BALL RUN JoJo's Bizarre Adventure 4th STAGE | Official Teaser | Netflix Anime", url:"https://www.youtube.com/watch?v=13wjnh_3gx8"},
@@ -2788,11 +2818,15 @@ const PLATFORMS = [
   {k:"netflix", tag:"NETFLIX",  ko:"넷플릭스", en:"Netflix"},
   {k:"disney",  tag:"DISNEY+",  ko:"디즈니+",  en:"Disney+"},
   {k:"tving",   tag:"TVING",    ko:"티빙",     en:"TVING"},
-  {k:"theater", tag:"THEATER",  ko:"극장",     en:"Theaters"}
+  {k:"theater", tag:"THEATERS", ko:"극장",     en:"Theaters"}
 ];
 function platOf(item){ return item.platform || "netflix"; }
 function platMeta(k){ return PLATFORMS.find(p=>p.k===k) || PLATFORMS[0]; }
-function platTag(k){ return platMeta(k).tag; }
+function platTag(k){
+  const m = platMeta(k);
+  if(k === "theater") return lang === "ko" ? "극장" : "THEATERS";
+  return m.tag;
+}
 function platLabel(k){ const p = platMeta(k); return lang==="ko" ? p.ko : p.en; }
 function inPlat(item){ return fPlat==="all" || platOf(item)===fPlat; }
 function platBadge(item, cls){ const k = platOf(item); return `<span class="${cls||"badge plat"} ${k}">${platTag(k)}</span>`; }
@@ -2859,11 +2893,12 @@ function renderChrome(){
   const asof = asofText(YTSTATS.updatedAt);
   $("#ytAsOfLine").textContent = t("ytLine") + (asof ? " · " + asof : "");
   $$(".lang button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.lang===lang)));
+  $$("[data-close],[data-close-act],[data-close-notif]").forEach(b=>b.setAttribute("aria-label", t("close")));
   const L = lang==="ko"
     ? {about:"소개", terms:"이용약관", privacy:"개인정보처리방침", contact:"문의", nav:"사이트 안내"}
     : {about:"About", terms:"Terms of Use", privacy:"Privacy Policy", contact:"Contact", nav:"Site information"};
   $("#foot").innerHTML = `<p>${t("foot1")}</p><p>${t("foot2")}</p><p>${t("foot3")}</p>
-    <p style="margin-top:10px;opacity:.75">Netflix · Media Center / Tudum · Disney+ Korea · TVING · 배급사 공식 채널 — <a href="https://media.netflix.com/ko/" target="_blank" rel="noopener">media.netflix.com</a></p>
+    <p style="margin-top:10px;opacity:.75">Netflix · Media Center / Tudum · Disney+ Korea · TVING · ${lang==="ko"?"배급사 공식 채널":"distributor channels"} — <a href="https://media.netflix.com/ko/" target="_blank" rel="noopener">media.netflix.com</a></p>
     <nav class="footnav" aria-label="${L.nav}">
       <a href="about.html">${L.about}</a>
       <a href="terms.html">${L.terms}</a>
@@ -2916,7 +2951,7 @@ function renderFilters(){
 function cardHTML(item){
   const L = item[lang];
   const on = voted(item.id);
-  const badgeCls = item.status==="production" ? "gold" : (item.status==="released" ? "ghost" : "");
+  const badgeCls = item.status==="production" ? " gold" : (item.status==="released" ? " past" : "");
   return `
   <article class="card" data-id="${item.id}">
     <button class="poster" type="button" data-open="${item.id}" aria-label="${L.title} — ${t("open")}">
@@ -2924,16 +2959,15 @@ function cardHTML(item){
         <img src="${IMG}${item.poster}.jpg" srcset="${IMG}${item.poster}-640.jpg 640w, ${IMG}${item.poster}.jpg 1280w"
              sizes="(min-width:960px) 250px, (min-width:620px) 31vw, 46vw"
              alt="${L.title} — ${t("stillAlt")}" width="1280" height="720" loading="lazy" decoding="async">
-        <span class="shade" aria-hidden="true"></span>
-        <span class="pdate">${shortDate(item)}</span>
         <span class="pflag" title="${ctyLabel(primaryCty(item))}">${COUNTRY_FLAG[primaryCty(item)]||"🌐"}</span>
-        <span class="pbadges">
-          ${platBadge(item)}
-          <span class="badge ${badgeCls}">${L.badge}</span>
-          <span class="badge ghost">${kindLabel(item.kind)}</span>
-        </span>
       </span>
       <span class="pmeta">
+        <span class="prow">
+          ${platBadge(item)}
+          <span class="when${badgeCls}">${L.badge}</span>
+          <span class="sep" aria-hidden="true"></span>
+          <span class="kind">${kindLabel(item.kind)}</span>
+        </span>
         <span class="ptitle">${L.title}</span>
         <span class="psub">${L.sub}</span>
       </span>

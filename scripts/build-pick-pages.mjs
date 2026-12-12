@@ -460,7 +460,8 @@ function buildPick(item, lang) {
 
   const relCards = rel.map((x) => {
     const rl = x[lang];
-    return `<a href="${lang === "ko" ? `../${slugOf(x)}/` : `../${slugOf(x)}/en/`}">
+    // EN 페이지는 /pick/<slug>/en/ 이므로 한 단계 더 올라가야 합니다.
+    return `<a href="${lang === "ko" ? `../${slugOf(x)}/` : `../../${slugOf(x)}/en/`}">
       <img src="${root}posters/${x.poster}-640.jpg" alt="${esc(rl.title)} — ${lang === "ko" ? "공식 예고편 이미지" : "official trailer still"}" width="640" height="360" loading="lazy" decoding="async">
       <span class="rt"><b>${esc(rl.title)}</b><span>${esc(platName(platOf(x), lang))} · ${esc(shortDate(x.dateISO, lang))}</span></span>
     </a>`;

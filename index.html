@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>넷플릭스 이달의 픽 — 2026년 12월 ~ 2027년 6월 기대작 22편</title>
-<meta name="description" content="넷플릭스 2026년 12월부터 2027년 6월까지 공개작 22편을 공식 예고편·출연진·줄거리와 함께 정리했습니다. 거주국가·월별 필터, 달력 보기, 유저 좋아요와 유튜브 예고편 좋아요 순위 대시보드, 작품별 추천 아이템까지.">
+<title>PICKLIST — 넷플릭스·디즈니+·티빙·극장 기대작 30편 (2026.11~2027.6)</title>
+<meta name="description" content="넷플릭스·디즈니+·티빙·극장에서 2026년 11월부터 2027년 6월까지 공개·개봉하는 기대작 30편을 공식 예고편·출연진·줄거리와 함께 정리했습니다. 플랫폼·거주국가·월별 필터, 달력 보기, 유저 좋아요와 유튜브 예고편 좋아요 순위 대시보드, 작품별 추천 아이템까지.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="PICKLIST">
-<meta property="og:title" content="넷플릭스 이달의 픽 — 2026년 12월 ~ 2027년 6월 기대작 22편">
-<meta property="og:description" content="삼체 시즌 2(1.14), 나니아: 마법사의 조카(2.12), 스틸 볼 런 4th–6th STAGE(2027.6.25)까지 — 달력으로 공개일을 훑고, 좋아요 순위로 나란히 비교하세요.">
+<meta property="og:title" content="PICKLIST — 넷플릭스·디즈니+·티빙·극장 기대작 30편">
+<meta property="og:description" content="어벤져스: 둠스데이·듄: 파트 3(12.16), 현혹(1.6), 아소카 시즌2(1.20), 두번째 시그널(12.7)까지 — 플랫폼별로 골라 달력으로 공개일을 훑고, 좋아요 순위로 나란히 비교하세요.">
 <meta property="og:url" content="https://netflix-pick.vercel.app/">
-<meta property="og:image" content="https://netflix-pick.vercel.app/posters/cross2.jpg">
+<meta property="og:image" content="https://netflix-pick.vercel.app/posters/doomsday.jpg">
 <link rel="canonical" href="https://netflix-pick.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23E50914'/%3E%3Ctext x='32' y='46' font-family='Helvetica,Arial' font-size='38' font-weight='bold' fill='%23fff' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
@@ -82,6 +82,14 @@
   .chip:hover{color:var(--text);border-color:rgba(255,255,255,.24)}
   .chip[aria-pressed="true"]{background:var(--text);color:#111;border-color:var(--text);font-weight:700}
   .chip .n{opacity:.55;margin-left:6px;font-family:'Barlow Condensed',sans-serif;font-size:11px}
+  /* 플랫폼 필터 */
+  .chip.plat{display:inline-flex;align-items:center;gap:7px}
+  .chip.plat .pdot{width:7px;height:7px;margin:0}
+  .chip.plat[aria-pressed="true"] .pdot{box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+  @media(max-width:400px){
+    .chip{padding:8px 12px;font-size:12px}
+    .chiprow + .chiprow{margin-top:6px}
+  }
 
   /* ── grid / cards ── */
   .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px;padding:4px 0 8px}
@@ -106,6 +114,18 @@
     text-transform:uppercase;color:#fff;background:rgba(229,9,20,.92);padding:3px 7px;border-radius:3px;font-weight:700}
   .badge.gold{background:rgba(232,195,122,.94);color:#20180a}
   .badge.ghost{background:rgba(255,255,255,.16);color:#eee;backdrop-filter:blur(4px)}
+  /* 플랫폼 배지 — 색으로 구분 */
+  .badge.plat{background:#E50914;letter-spacing:.12em}
+  .badge.plat.netflix{background:#E50914}
+  .badge.plat.disney{background:#1F57E0}
+  .badge.plat.tving{background:#FF2E63}
+  .badge.plat.theater{background:#E8C37A;color:#20180a}
+  .pdot{display:inline-block;width:6px;height:6px;border-radius:50%;flex:0 0 auto;background:#9B9BA7}
+  .pdot.netflix{background:#E50914}.pdot.disney{background:#3B6BFF}.pdot.tving{background:#FF2E63}.pdot.theater{background:#E8C37A}
+  .rkplat{display:inline-flex;align-items:center;gap:5px;font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:.14em;
+    text-transform:uppercase;color:#fff;border-radius:3px;padding:1px 5px;margin-right:5px;background:rgba(255,255,255,.14);vertical-align:1px}
+  .rkplat.netflix{background:rgba(229,9,20,.9)}.rkplat.disney{background:rgba(31,87,224,.9)}
+  .rkplat.tving{background:rgba(255,46,99,.9)}.rkplat.theater{background:rgba(232,195,122,.95);color:#20180a}
   .pdate{color:var(--text);position:absolute;top:8px;right:8px;font-family:'Barlow Condensed',sans-serif;font-size:11px;letter-spacing:.12em;
     background:rgba(8,8,11,.66);border:1px solid rgba(255,255,255,.18);padding:4px 8px;border-radius:999px;backdrop-filter:blur(6px)}
   .pflag{position:absolute;top:8px;left:9px;font-size:13px;line-height:1;background:rgba(8,8,11,.66);border:1px solid rgba(255,255,255,.18);
@@ -541,7 +561,7 @@
     /* 좁은 화면에서는 칩 줄이 여러 줄로 늘어나 필터 바가 화면 절반을 차지한다.
        달력·목록을 볼 때 방해가 되므로 모바일에서는 붙어 있지 않고 스크롤되어 지나가게 둔다. */
     .filters{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding-top:0}
-    #countryRow,#monthRow,#kindRow{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none;padding-bottom:0}
+    #platformRow,#countryRow,#monthRow,#kindRow{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none;padding-bottom:0}
     .chiprow + .chiprow{margin-top:6px}
   }
   @media(max-width:420px){
@@ -608,6 +628,7 @@
       <button type="button" data-view="cal" role="tab" aria-pressed="false">📅 <span id="tabCal">달력</span></button>
       <button type="button" data-view="rank" role="tab" aria-pressed="false">🏆 <span id="tabRank">인기 순위</span></button>
     </div>
+    <div class="chiprow" id="platformRow"></div>
     <div class="chiprow" id="countryRow"></div>
     <div class="chiprow" id="monthRow"></div>
     <div class="chiprow" id="kindRow"></div>
@@ -705,12 +726,13 @@
 /* ─────────────── i18n ─────────────── */
 const S = {
   ko:{
-    brand:"넷플릭스 이달의 기대작",
-    kicker:"DEC 2026 – JUN 2027 · 넷플릭스",
+    brand:"넷플릭스 · 디즈니+ · 티빙 · 극장",
+    kicker:"NOV 2026 – JUN 2027 · PICKLIST",
     h1:"이달의 <em>기대작</em>",
-    sub:"Netflix 미디어센터(en·ja·ko)와 Tudum, 보도자료에서 2026년 12월 12일 직접 확인한 22편. 한국 5편 · 미국 13편 · 일본 4편을 국가·월로 걸러 보거나 달력에서 공개일을 훑어보세요. 유저 좋아요와 유튜브 예고편 좋아요 순위도 나란히 비교할 수 있습니다.",
+    sub:"넷플릭스 미디어센터와 Tudum, 디즈니+·티빙 공식 채널, 배급사 보도자료에서 2026년 12월 12일 직접 확인한 30편. 넷플릭스 22편에 디즈니+(현혹·아소카 시즌2), 티빙(두번째 시그널·대리수능·대탈출 도시괴담), 극장 개봉작(어벤져스: 둠스데이·듄: 파트 3·쥬만지: 오픈 월드)을 더했습니다. 플랫폼·국가·월로 걸러 보거나 달력에서 공개일을 훑어보세요.",
     stCount:"작품", stKr:"한국 작품", stGood:"추천 아이템",
-    fMonth:"공개 시기", fKind:"분류",
+    fMonth:"공개 시기", fKind:"분류", fPlat:"플랫폼",
+    pAll:"전체",
     mAll:"전체", mNov:"11월", mDec:"12월", mSoon:"제작 중",
     kAll:"전체", kMovie:"영화", kSeries:"시리즈", kUp:"기대작",
     upNote:"기대작 = 아직 공개 전인 작품",
@@ -720,7 +742,7 @@ const S = {
     open:"자세히 보기",
     upcoming:"개봉 예정", released:"공개 중", production:"제작 중", dday:"D-",
     synTitle:"줄거리", ptTitle:"관전 포인트", castTitle:"출연", metaTitle:"작품 정보",
-    trailer:"공식 예고편 보기", noTrailer:"넷플릭스 공식 예고편은 아직 공개되지 않았습니다 (제작 확정 단계).",
+    trailer:"공식 예고편 보기", noTrailer:"공식 예고편이 아직 공개되지 않았습니다.",
     ytTitle:"유튜브 좋아요", youtube:"유튜브 좋아요", ytTag:"유튜브",
     ytTba:"예고편 미공개",
     ytTbaLong:"공식 예고편이 아직 공개되지 않아 유튜브 좋아요 수가 없습니다. 예고편이 공개되면 실제 수치로 자동 갱신됩니다.",
@@ -737,13 +759,13 @@ const S = {
     emptyRev:"첫 한줄평을 남겨 보세요.",
     close:"닫기",
     metaDate:"공개", metaGenre:"장르", metaMaker:"연출·각본", metaRun:"형식",
-    foot1:"<b>출처</b> · 넷플릭스 미디어센터(media.netflix.com), About Netflix 보도자료, Netflix Tudum. 공개일·출연·연출 정보는 2026년 12월 9일 확인 기준입니다.",
-    foot2:"<b>고지</b> · 예고편은 넷플릭스 공식 채널 영상만 연결했습니다. 상품 링크는 쿠팡·아마존 제휴 링크이며, 가격·재고는 확인 시점 기준으로 달라질 수 있습니다.",
+    foot1:"<b>출처</b> · 넷플릭스 미디어센터(media.netflix.com)와 Netflix Tudum, 디즈니+ 코리아·티빙 공식 채널, 배급사(월트디즈니·워너브러더스·소니픽쳐스) 보도자료. 공개일·출연·연출 정보는 2026년 12월 12일 확인 기준입니다.",
+    foot2:"<b>고지</b> · 예고편은 작품의 공식 배급 채널(넷플릭스·디즈니+·티빙·배급사) 영상만 연결했습니다. 상품 링크는 쿠팡·아마존 제휴 링크이며, 가격·재고는 확인 시점 기준으로 달라질 수 있습니다.",
     foot3:"<b>안내</b> · 줄거리와 관전 포인트는 공개된 작품 정보를 바탕으로 직접 정리한 큐레이션입니다.",
     monthNov:"2026.11", monthDec:"2026.12", monthJan:"2027.01", monthSoon:"제작 중", soonBadge:"COMING",
     tabGrid:"작품", tabRank:"인기 순위", tabCal:"달력",
     calToday:"이번 달", calPrev:"이전 달", calNext:"다음 달",
-    calTba:"공개일 미정", calTbaNote:"넷플릭스가 아직 공개일을 발표하지 않은 작품입니다. 날짜가 나오면 그 달 달력에 바로 올라갑니다.",
+    calTba:"공개일 미정", calTbaNote:"아직 공개일을 발표하지 않은 작품입니다. 날짜가 나오면 그 달 달력에 바로 올라갑니다.",
     calEmpty:"이 달에는 아직 공개 확정된 작품이 없습니다.", calLineup:"이 달 공개",
     calCount:"편", calWeeks:["일","월","화","수","목","금","토"],
     cAll:"전체", cKR:"대한민국", cUS:"미국", cJP:"일본",
@@ -792,12 +814,13 @@ const S = {
     notifLoginCta:"Google 로그인"
   },
   en:{
-    brand:"This Month on Netflix",
-    kicker:"DEC 2026 – JUN 2027 · NETFLIX",
+    brand:"Netflix · Disney+ · TVING · Theaters",
+    kicker:"NOV 2026 – JUN 2027 · PICKLIST",
     h1:"What's coming <em>next</em>",
-    sub:"Twenty-two titles confirmed on Netflix Media Center (en, ja, ko), Tudum and the Netflix newsroom on Dec 12, 2026 — five from Korea, thirteen from the US and four from Japan. Filter by country and month, scan the calendar for release dates, then compare them in two like-based rankings.",
+    sub:"Thirty titles checked on Dec 12, 2026 across Netflix Media Center and Tudum, the Disney+ and TVING channels and distributor releases: the 22 Netflix titles plus Disney+ (Portraits of Delusion, Ahsoka S2), TVING (Signal S2, The Substitute, The Great Escape) and cinemas (Avengers: Doomsday, Dune: Part Three, Jumanji: Open World). Filter by platform, country and month, or scan the calendar.",
     stCount:"titles", stKr:"Korean", stGood:"picks",
-    fMonth:"Release", fKind:"Type",
+    fMonth:"Release", fKind:"Type", fPlat:"Platform",
+    pAll:"All",
     mAll:"All", mNov:"Nov", mDec:"Dec", mSoon:"In production",
     kAll:"All", kMovie:"Films", kSeries:"Series", kUp:"Coming soon",
     upNote:"Coming soon = not yet released",
@@ -807,7 +830,7 @@ const S = {
     open:"View details",
     upcoming:"Coming soon", released:"Now streaming", production:"In production", dday:"D-",
     synTitle:"Synopsis", ptTitle:"Why watch", castTitle:"Cast", metaTitle:"Details",
-    trailer:"Watch official trailer", noTrailer:"No official Netflix trailer has been released yet (production just greenlit).",
+    trailer:"Watch official trailer", noTrailer:"No official trailer has been released yet.",
     ytTitle:"YouTube likes", youtube:"YouTube likes", ytTag:"YT",
     ytTba:"Trailer TBA",
     ytTbaLong:"No official trailer has been released yet, so there is no YouTube like count. It updates automatically once the trailer goes live.",
@@ -824,13 +847,13 @@ const S = {
     emptyRev:"Be the first to leave a line.",
     close:"Close",
     metaDate:"Release", metaGenre:"Genre", metaMaker:"Director / Writer", metaRun:"Format",
-    foot1:"<b>Sources</b> · Netflix Media Center (media.netflix.com), About Netflix press releases, Netflix Tudum. Release dates, cast and credits verified Dec 9, 2026.",
-    foot2:"<b>Disclosure</b> · Trailers link only to official Netflix channels. Product links are Coupang and Amazon affiliate links; prices and stock may change.",
+    foot1:"<b>Sources</b> · Netflix Media Center and Tudum, the official Disney+ Korea and TVING channels, and distributor releases (Walt Disney, Warner Bros., Sony Pictures). Dates, cast and credits verified Dec 12, 2026.",
+    foot2:"<b>Disclosure</b> · Trailers link only to each title's official channel (Netflix, Disney+, TVING, distributors). Product links are Coupang and Amazon affiliate links; prices and stock may change.",
     foot3:"<b>Note</b> · Synopses and viewing notes are original curation based on published title information.",
     monthNov:"Nov 2026", monthDec:"Dec 2026", monthJan:"Jan 2027", monthSoon:"In production", soonBadge:"COMING",
     tabGrid:"Titles", tabRank:"Rankings", tabCal:"Calendar",
     calToday:"This month", calPrev:"Previous month", calNext:"Next month",
-    calTba:"Release date TBA", calTbaNote:"Netflix has not announced a release date for these yet. They move onto the calendar as soon as one is dated.",
+    calTba:"Release date TBA", calTbaNote:"No release date announced yet. They move onto the calendar as soon as one is dated.",
     calEmpty:"No confirmed releases this month yet.", calLineup:"Out this month",
     calCount:"titles", calWeeks:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
     cAll:"All", cKR:"Korea", cUS:"US", cJP:"Japan",
@@ -887,7 +910,305 @@ const CAN_EMBED = /^https?:$/.test(location.protocol) &&
   (/(^|\.)(github\.io|vercel\.app|netlify\.app)$/.test(location.hostname) || location.hostname==="localhost" || location.hostname==="127.0.0.1");
 const TITLES = [
 {
-  id:"cross2", poster:"cross2", month:"dec", kind:"movie", dateISO:"2026-12-25", status:"upcoming", countries:["KR","GLOBAL"],
+  id:"doomsday", poster:"doomsday", month:"dec", kind:"movie", dateISO:"2026-12-16", status:"upcoming", countries:["KR","US","GLOBAL"], platform:"theater",
+  ko:{
+    title:"어벤져스: 둠스데이", sub:"Avengers: Doomsday", badge:"12.16 개봉",
+    genre:"히어로 · SF 액션", runtime:"장편 영화 · IMAX·극장 개봉",
+    maker:"안소니 루소 · 조 루소 (연출), 스티븐 맥피리 · 마이클 월드론 (각본)",
+    cast:["로버트 다우니 주니어","크리스 에번스","크리스 헴스워스","앤서니 매키","페드로 파스칼","톰 히들스턴","레티티아 라이트","플로렌스 퓨"],
+    syn:"‘엔드게임’ 이후 7년. 은퇴한 스티브 로저스의 마당에 다른 세계관의 우주선이 내려앉고, 모든 우주의 운명을 노리는 닥터 둠이 움직인다. 어벤져스와 판타스틱 4, 엑스맨이 서로 다른 우주에서 한자리에 모여 마지막 전쟁에 나선다.",
+    pts:[
+      "아이언맨으로 사랑받던 로버트 다우니 주니어가 이번엔 가면을 쓴 악당으로 돌아온다. 같은 얼굴이 정반대 역할을 할 때 관객이 무엇을 느끼는지가 이 영화의 가장 큰 실험이고, 예고편도 그 얼굴을 일부러 오래 보여주지 않는다.",
+      "멀티버스가 설정이 아니라 캐스팅으로 작동한다. 판타스틱 4와 엑스맨이 한 화면에 서는 순간, 지난 20년 마블 영화의 시간이 한꺼번에 겹친다. 사이클롭스의 “내게로, 나의 엑스맨” 한 줄이 그 겹침을 여는 신호다.",
+      "한국이 세계 최초 개봉(12.16, 북미는 12.18)이다. 스포일러를 피하려면 개봉 첫 주말이 사실상 마지막 기회라, 예매는 미리 잡아 두는 편이 좋다."
+    ],
+    products:[
+      {name:"오마이팝 팝콘 종합 SET (카라멜·코코아·치즈·바베큐·어니언·에그), 70g×6", price:"25,200원", why:"2시간 40분 안팎의 총력전을 앞두고 단맛·짠맛을 번갈아 집어 먹기 좋은 6종 구성. 개봉 첫 주말 관람 전에 준비해 두면 좋다.", store:"coupang", q:"오마이팝 팝콘 종합 세트"},
+      {name:"마블 히어로 피규어 세트 (아이언맨·토르·캡틴아메리카 등)", price:null, why:"영웅이 아니라 빌런이 주인공인 영화라, 집에 있는 히어로 피규어를 다시 꺼내 놓게 되는 작품이다. 관람 뒤 아이와 캐릭터 이야기를 이어 가기 좋다.", store:"coupang", q:"마블 히어로 피규어"},
+      {name:"The Alex Ross Marvel Comics Super Villains Poster Book", price:"$29.99", why:"빌런만 모은 포스터북. 이번 영화의 중심이 닥터 둠이라는 점을 방 안에서 먼저 확인하게 된다.", store:"amazon", url:"https://www.amazon.com/dp/1419770462?tag=oscartechnews-20"}
+    ]
+  },
+  en:{
+    title:"Avengers: Doomsday", sub:"어벤져스: 둠스데이 · Marvel Studios", badge:"Dec 16",
+    genre:"Superhero · Sci-fi action", runtime:"Feature film (IMAX and theatres)",
+    maker:"Anthony & Joe Russo (directors), Stephen McFeely & Michael Waldron (writers)",
+    cast:["Robert Downey Jr.","Chris Evans","Chris Hemsworth","Anthony Mackie","Pedro Pascal","Tom Hiddleston","Letitia Wright","Florence Pugh"],
+    syn:"Seven years after Endgame, another universe's ship lands in Steve Rogers' yard and Doctor Doom moves against the fate of every timeline. Avengers, Fantastic Four and X-Men converge from separate worlds for one last war.",
+    pts:[
+      "Robert Downey Jr., the face of Iron Man, returns as the masked villain. What an audience feels watching the same face play the opposite role is the film's biggest experiment — and the trailer deliberately withholds that face.",
+      "The multiverse works here as casting rather than lore. The moment the Fantastic Four and the X-Men share a frame, twenty years of Marvel films collapse into one image; Cyclops' “To me, my X-Men” is the cue.",
+      "Korea gets the world premiere on Dec 16 (US Dec 18). If you care about spoilers, opening weekend is effectively the deadline, so book early."
+    ],
+    products:[
+      {name:"Urban Accents Movie Night Popcorn Gift Set — 3 kernel varieties + 5 seasonings", price:"$19.95", why:"Six-way popcorn for a two-hour-forty finale; mix sweet and savoury across the runtime.", store:"amazon", url:"https://www.amazon.com/dp/B07JN5467R?tag=oscartechnews-20"},
+      {name:"오마이팝 팝콘 종합 SET (6 flavours), 70g × 6", price:"₩25,200", why:"The Korean six-pack that covers both the sweet and the salty half of a long blockbuster.", store:"coupang", q:"오마이팝 팝콘 종합 세트"},
+      {name:"Marvel hero figure set (Iron Man, Thor, Captain America)", price:null, why:"The villain is the lead this time, which is a good excuse to bring the shelf heroes back out and keep the conversation going after the credits.", store:"coupang", q:"마블 히어로 피규어"}
+    ]
+  },
+  trailer:{ko:"[어벤져스: 둠스데이] 메인 예고편", en:"Avengers: Doomsday | Main Trailer | Marvel Korea", url:"https://www.youtube.com/watch?v=Oae1ZnQ15gQ"},
+},
+{
+  id:"dune3", poster:"dune3", month:"dec", kind:"movie", dateISO:"2026-12-16", status:"upcoming", countries:["KR","US","GLOBAL"], platform:"theater",
+  ko:{
+    title:"듄: 파트 3", sub:"Dune: Part Three", badge:"12.16 개봉",
+    genre:"SF · 서사시", runtime:"장편 영화 · IMAX·극장 개봉",
+    maker:"드니 빌뇌브 (연출·각본), 프랭크 허버트 원작",
+    cast:["티모시 샬라메","젠데이아","로버트 패틴슨","플로렌스 퓨","안야 테일러조이","제이슨 모모아","레베카 퍼거슨","하비에르 바르뎀"],
+    syn:"전편 결말에서 19년 뒤. 황제가 된 폴 아트레이데스가 이끄는 성전이 은하를 삼키고, 프레멘 전사 챠니는 그와 다른 길을 선택한다. 부활한 헤이트, 정략결혼한 이룰란 황후, 폴의 동생 알리아, 그리고 제국을 위협하는 새로운 존재 사이테일이 얽힌다.",
+    pts:[
+      "3부작의 마지막은 액션보다 정치다. 성전을 멈출 수 없는 황제의 자리에서 폴이 무엇을 포기하는지, 빌뇌브가 사막의 정적과 궁정의 소음으로 대비시켜 보여준다.",
+      "로버트 패틴슨이 맡은 사이테일은 예고편에서 얼굴을 거의 드러내지 않는다. 새로운 위협을 ‘보여주지 않는’ 연출이 마지막 1시간의 긴장을 어디까지 끌고 가는지가 관전 포인트다.",
+      "12월 16일 한국이 전 세계 최초 개봉(북미 12.18)이다. 소리의 영화라 좌석보다 상영관 등급을 먼저 고르는 편이 낫고, 아이맥스 상영이 시작되는 주에 맞춰 예매하는 것이 좋다."
+    ],
+    products:[
+      {name:"듄 1 (프랭크 허버트 장편소설, 황금가지)", price:null, why:"영화를 보고 나서 원작의 문장으로 돌아가면 빌뇌브가 왜 이 장면을 잘라 냈는지가 보인다.", store:"coupang", q:"듄 프랭크 허버트"},
+      {name:"듄: 파트 2 4K UHD 블루레이", price:null, why:"3부 개봉 전에 2부를 집에서 다시 보는 용도. 사운드를 키우고 보면 극장에서 놓친 저음이 살아난다.", store:"coupang", q:"듄 파트2 블루레이"},
+      {name:"Dune Messiah — Frank Herbert (Del Rey paperback)", price:"$10.90", why:"영화가 다루는 원작 2부. 폴이 황제가 된 뒤의 이야기를 먼저 읽으면 3부의 선택이 다르게 읽힌다.", store:"amazon", url:"https://www.amazon.com/dp/0593201736?tag=oscartechnews-20"}
+    ]
+  },
+  en:{
+    title:"Dune: Part Three", sub:"듄: 파트 3 · trilogy finale", badge:"Dec 16",
+    genre:"Sci-fi · Epic", runtime:"Feature film (IMAX and theatres)",
+    maker:"Denis Villeneuve (director & writer), from Frank Herbert",
+    cast:["Timothée Chalamet","Zendaya","Robert Pattinson","Florence Pugh","Anya Taylor-Joy","Jason Momoa","Rebecca Ferguson","Javier Bardem"],
+    syn:"Nineteen years after Part Two. Emperor Paul Atreides' holy war swallows the galaxy while Fremen warrior Chani chooses a different path. A resurrected Hayt, empress Irulan, Paul's sister Alia, and a new threat called Scytale pull the empire apart.",
+    pts:[
+      "The finale is politics more than action. Villeneuve sets the silence of the desert against the noise of the court to show what Paul gives up once he cannot stop the war he started.",
+      "Robert Pattinson's Scytale is barely shown in the trailers. Withholding the new threat on screen is the choice that has to carry the last hour.",
+      "Korea gets the world premiere on Dec 16 (US Dec 18). This is a sound film: pick the auditorium before the seat, and book for the week IMAX opens."
+    ],
+    products:[
+      {name:"Dune Messiah — Frank Herbert (Del Rey paperback)", price:"$10.90", why:"The novel this film adapts; read it to see how far the film follows Paul past his victory.", store:"amazon", url:"https://www.amazon.com/dp/0593201736?tag=oscartechnews-20"},
+      {name:"듄 1 — Frank Herbert (Korean edition)", price:null, why:"The first novel in Korean, for going back to the lines the films cut.", store:"coupang", q:"듄 프랭크 허버트"},
+      {name:"듄: 파트 2 4K UHD Blu-ray", price:null, why:"Rewatch Part Two at home before the third opens — the low end you missed in the cinema comes back with the volume up.", store:"coupang", q:"듄 파트2 블루레이"}
+    ]
+  },
+  trailer:{ko:"[듄: 파트 3] 1차 예고편", en:"Dune: Part Three | Official Trailer | Warner Bros. Korea", url:"https://www.youtube.com/watch?v=TZONHjWv5XQ"},
+},
+{
+  id:"jumanji", poster:"jumanji", month:"jan", kind:"movie", dateISO:"2027-01-13", status:"upcoming", countries:["KR","US","GLOBAL"], platform:"theater",
+  ko:{
+    title:"쥬만지: 오픈 월드", sub:"Jumanji: Open World", badge:"1.13 개봉",
+    genre:"액션 · 코미디 어드벤처", runtime:"장편 영화 · 극장 개봉 (한국어 더빙 동시)",
+    maker:"제이크 캐스단 (연출)",
+    cast:["드웨인 존슨","잭 블랙","케빈 하트","카렌 길런","알렉스 울프","마린 힌클"],
+    syn:"게임이 현실로 튀어나왔다. 쥬만지가 세상 자체를 게임판으로 바꾸면서 다시 모인 4인방은 마지막 플레이에 나선다. 스펜서의 엄마 재니스가 최강 전사 닥터 브레이브스톤이 되는 식으로, 몸과 역할이 계속 어긋난다.",
+    pts:[
+      "영혼 체인지가 이번 시즌의 새 규칙이다. 엄마가 아들의 아바타가 되고, 셰프가 탐험가가 되는 설정 하나로 가족 코미디와 액션이 동시에 굴러간다. 누가 누구 몸에 들어갔는지 세는 재미가 절반이다.",
+      "시리즈 최초로 한국어 더빙판이 함께 개봉한다. 김민과 정상훈이 드웨인 존슨·케빈 하트의 목소리를 맡았으니, 아이와 함께라면 더빙, 원판의 티키타카를 보려면 자막이다.",
+      "게임과 현실의 경계가 무너진 설정이라 ‘리셋은 없고 기회는 한 번’이라는 규칙이 긴장을 만든다. 1월 13일 개봉으로 설 연휴 전 가족 영화 자리를 먼저 차지하려는 배치다."
+    ],
+    products:[
+      {name:"Spin Master Games Jumanji 30th Anniversary Edition Board Game", price:"$17.99", why:"영화를 본 날 밤에 같은 이름의 게임을 돌려 보는 구성. 규칙이 단순해 아이와 바로 시작할 수 있다.", store:"amazon", url:"https://www.amazon.com/dp/B0G83WTMQJ?tag=oscartechnews-20"},
+      {name:"쥬만지 보드게임 (정식 수입판)", price:null, why:"영화 개봉에 맞춰 국내에도 풀리는 보드게임. 생일·모임 선물로 무난하다.", store:"coupang", q:"쥬만지 보드게임"},
+      {name:"오마이팝 팝콘 종합 SET (6가지 맛), 70g×6", price:"25,200원", why:"가족 관람 뒤 집에서 이어지는 게임 파티용. 단맛과 짠맛이 같이 있어 아이도 어른도 손이 간다.", store:"coupang", q:"오마이팝 팝콘 종합 세트"}
+    ]
+  },
+  en:{
+    title:"Jumanji: Open World", sub:"쥬만지: 오픈 월드 · Korean dub available", badge:"Jan 13",
+    genre:"Action · Comedy adventure", runtime:"Feature film (theatres, Korean dub day-and-date)",
+    maker:"Jake Kasdan (director)",
+    cast:["Dwayne Johnson","Jack Black","Kevin Hart","Karen Gillan","Alex Wolff","Marin Hinkle"],
+    syn:"The game has spilled out. Jumanji turns the world itself into a board, and the four players reunite for one final run — with Spencer's mother Janice waking up as the warrior Dr. Bravestone, body and role mismatched at every turn.",
+    pts:[
+      "Soul-swapping is the new rule of this instalment. One mother-in-a-son's-avatar gag keeps both the family comedy and the action running; half the fun is counting who is inside whom.",
+      "It is the first Jumanji with a Korean dub day-and-date. Kim Min and Jung Sang-hoon voice Johnson and Hart, so the dub is the pick with kids and the original is the pick for the banter.",
+      "With the game out in the real world, “no reset, one chance” becomes the tension. A Jan 13 date puts it in front of the Lunar New Year family slot."
+    ],
+    products:[
+      {name:"Spin Master Games Jumanji 30th Anniversary Edition Board Game", price:"$17.99", why:"Play the game the film is named after on the same night; the rules are simple enough to start with kids.", store:"amazon", url:"https://www.amazon.com/dp/B0G83WTMQJ?tag=oscartechnews-20"},
+      {name:"오마이팝 팝콘 종합 SET (6 flavours), 70g × 6", price:"₩25,200", why:"For the game night that follows the cinema trip — sweet and salty, kids and adults.", store:"coupang", q:"오마이팝 팝콘 종합 세트"}
+    ]
+  },
+  trailer:{ko:"[쥬만지: 오픈 월드] 메인 예고편", en:"Jumanji: Open World | Main Trailer | Sony Pictures Korea", url:"https://www.youtube.com/watch?v=arW5Nt7JRKc"},
+},
+{
+  id:"hyeonhok", poster:"hyeonhok", month:"jan", kind:"series", dateISO:"2027-01-06", status:"upcoming", countries:["KR","GLOBAL"], platform:"disney",
+  ko:{
+    title:"현혹", sub:"Portraits of Delusion · 9부작", badge:"1.6 공개",
+    genre:"시대극 · 미스터리 · 뱀파이어", runtime:"시리즈 9부작 (1~4화 → 3화 → 2화 순차 공개)",
+    maker:"한재림 (연출·각본), 홍작가 웹툰 원작",
+    cast:["수지","김선호","최현욱","허준호","김영광"],
+    syn:"1935년 경성, 남문호텔. 반세기가 넘도록 세상에 모습을 드러내지 않은 여인 송정화의 초상화를 의뢰받은 화가 윤이호. 70세 노인의 초상화를 그려 달라는 기묘한 요청과 ‘보고 들은 모든 것을 비밀로 하라’는 집사의 경고 끝에, 그는 그림을 그릴수록 여인에게 현혹된다.",
+    pts:[
+      "한재림 감독이 ‘더 킹’ 이후 처음 잡는 판타지 시대극이다. 미술이 곧 서사라서, 초상화가 완성되는 속도가 곧 사건이 벌어지는 속도다. 어느 화면에서 붓이 멈추는지가 그 회차의 끝이다.",
+      "원작 웹툰의 “절대 초상화를 완성하지 마라”라는 카피가 드라마에서 어떻게 살아남는지가 관전 포인트다. 그림이 완성되는 순간 무엇이 깨지는지가 9부작 전체의 긴장을 끌고 간다.",
+      "1월 6일 1~4화를 시작으로 3화, 2화 순으로 3주 만에 끝난다. 몰아보기보다 주 단위로 따라가야 인물의 변화가 눈에 남는 구조다. 디즈니+ 단독 공개."
+    ],
+    products:[
+      {name:"붉은 궁전 — 준 허 (조선 궁궐 미스터리, 영문판)", price:null, why:"같은 시대 배경의 궁정 미스터리. 초상화와 비밀이 서사를 끄는 방식이 이 드라마와 닮았다.", store:"amazon", url:"https://www.amazon.com/dp/1250800641?tag=oscartechnews-20"},
+      {name:"현혹 — 홍작가 웹툰 단행본", price:null, why:"드라마가 어디까지 원작을 따랐는지 비교하며 볼 수 있는 원작. 공개 전에 미리 읽으면 인물의 욕망이 더 선명해진다.", store:"coupang", q:"현혹 홍작가"},
+      {name:"빈티지 원목 액자 프레임 A4", price:null, why:"초상화가 주인공인 작품이라, 인화한 스틸컷 한 장을 액자에 넣어 두면 분위기가 산다.", store:"coupang", q:"빈티지 원목 액자 프레임 A4"}
+    ]
+  },
+  en:{
+    title:"Portraits of Delusion", sub:"현혹 · 9 episodes", badge:"Jan 6",
+    genre:"Period · Mystery · Vampire", runtime:"9 episodes (4 → 3 → 2 across three weeks)",
+    maker:"Han Jae-rim (director & writer), from Hong's webtoon",
+    cast:["Suzy","Kim Seon-ho","Choi Hyun-wook","Heo Joon-ho","Kim Young-kwang"],
+    syn:"Gyeongseong, 1935. Painter Yun I-ho is commissioned to paint Song Jeong-hwa, a woman who has not been seen in public for over half a century. The request is stranger than it sounds — paint her as she will look at seventy — and the hotel's butler warns him to keep everything he sees secret.",
+    pts:[
+      "Han Jae-rim's first fantasy period piece since The King. The art is the plot: the speed at which the portrait fills in is the speed of the mystery, and the frame where the brush stops is that episode's cliff.",
+      "The webtoon's line — never finish the portrait — is the test of the adaptation. What breaks the moment the painting is complete is what carries all nine episodes.",
+      "Four episodes on Jan 6, then three, then two: it closes in three weeks. Watching weekly rather than binge-style is how the character changes land. Disney+ exclusive."
+    ],
+    products:[
+      {name:"The Red Palace — June Hur (Joseon-era palace mystery)", price:null, why:"A court mystery from the same peninsula; portraits, secrets and a woman moving through rooms she should not be in.", store:"amazon", url:"https://www.amazon.com/dp/1250800641?tag=oscartechnews-20"},
+      {name:"현혹 — the original webtoon in print (Korean)", price:null, why:"Compare what the series kept and cut before it premieres.", store:"coupang", q:"현혹 홍작가"}
+    ]
+  },
+  trailer:{ko:"현혹 | 티저 예고편 | 디즈니+", en:"Portraits of Delusion | Teaser Trailer | Disney+ Korea", url:"https://www.youtube.com/watch?v=csBdXFyENq4"},
+},
+{
+  id:"ahsoka2", poster:"ahsoka2", month:"jan", kind:"series", dateISO:"2027-01-20", status:"upcoming", countries:["US","GLOBAL"], platform:"disney",
+  ko:{
+    title:"아소카 시즌 2", sub:"Ahsoka S2 · 8부작", badge:"1.20 공개",
+    genre:"SF · 스페이스 오페라", runtime:"시리즈 8부작 (회당 약 46분)",
+    maker:"데이브 필로니 (크리에이터·각본), 루카스필름",
+    cast:["로자리오 도슨","나타샤 류 보르디초","메리 엘리자베스 윈스테드","라스 미켈센","이먼 에스판디","헤이든 크리스텐슨","로리 매캔"],
+    syn:"은하계 저편 페리디아에 남겨진 아소카와 사빈은 집으로 돌아갈 길을 찾고, 그 사이 신 공화국은 쓰론 대제독과 그 동맹의 전쟁 선포에 맞선다. 아나킨은 여전히 아소카에게 묻는다. 제다이인가, 아닌가.",
+    pts:[
+      "시즌1이 길을 잃은 제다이의 이야기였다면, 시즌2는 돌아온 뒤의 질문이다. 쓰론이 신 공화국을 상대로 전쟁을 선포하는 장면에서 시즌이 시작하고, 그 선포가 은하계 전체의 사건이 된다.",
+      "헤이든 크리스텐슨이 어린 아소카(아리아나 그린블랫)와 성인 아소카 사이를 오간다. 클론전쟁 애니메이션을 본 사람에게는 이 대화의 무게가 다르게 읽히는 장면이 여럿이다.",
+      "2027년은 스타워즈 1편 개봉 50주년이다. 극장 재개봉을 한 달 앞두고 공개되는 시즌2라, 클론전쟁 → 시즌1 → 시즌2 순으로 다시 보는 배치가 자연스럽다."
+    ],
+    products:[
+      {name:"Thrawn — Timothy Zahn (Star Wars, Del Rey paperback)", price:"$9.76", why:"드라마의 최종 보스 쓰론을 소개한 소설. 대제독이 어떤 인물인지 원전으로 확인하면 시즌2의 대화가 달라진다.", store:"amazon", url:"https://www.amazon.com/dp/0593872762?tag=oscartechnews-20"},
+      {name:"스타워즈 라이트세이버 장난감 (아소카 스타일)", price:null, why:"시즌2 개봉에 맞춰 아이와 제다이 놀이를 하기 좋은 소품. 아소카의 시그니처 컬러를 고르면 더 그럴듯하다.", store:"coupang", q:"스타워즈 라이트세이버"},
+      {name:"스타워즈 레고 (만달로리안·제다이 계열)", price:null, why:"쓰론과 신 공화국의 전투를 직접 조립해 보는 쪽. 전시해 두면 다음 시즌까지 책상 위에 남는다.", store:"coupang", q:"스타워즈 레고"}
+    ]
+  },
+  en:{
+    title:"Ahsoka — Season 2", sub:"아소카 시즌 2 · 8 episodes", badge:"Jan 20",
+    genre:"Sci-fi · Space opera", runtime:"8 episodes (about 46 min each)",
+    maker:"Dave Filoni (creator & writer), Lucasfilm",
+    cast:["Rosario Dawson","Natasha Liu Bordizzo","Mary Elizabeth Winstead","Lars Mikkelsen","Eman Esfandi","Hayden Christensen","Rory McCann"],
+    syn:"Stranded on Peridea at the galaxy's edge, Ahsoka and Sabine look for a way home while the New Republic faces Grand Admiral Thrawn's declaration of war. Anakin keeps asking his former apprentice the same question: are you a Jedi, or not?",
+    pts:[
+      "Season one was about a Jedi who had walked away; season two is about the question that comes after coming back. Thrawn declaring war on the New Republic is where it opens — and that declaration is the season's engine.",
+      "Hayden Christensen moves between young Ahsoka (Ariana Greenblatt) and the adult version. If you watched The Clone Wars, several of these exchanges land with a different weight.",
+      "2027 is the 50th anniversary of the first Star Wars film. Airing a month before the theatrical re-release, season two slots neatly into a Clone Wars → season one → season two rewatch."
+    ],
+    products:[
+      {name:"Thrawn — Timothy Zahn (Star Wars, Del Rey)", price:"$9.76", why:"The novel that introduced the villain this season is built around; read it and Thrawn's lines change.", store:"amazon", url:"https://www.amazon.com/dp/0593872762?tag=oscartechnews-20"},
+      {name:"Star Wars lightsaber toy (Ahsoka style)", price:null, why:"For Jedi games with kids on premiere week — pick her signature colour.", store:"coupang", q:"스타워즈 라이트세이버"}
+    ]
+  },
+  trailer:{ko:"[아소카 시즌 2] 티저 예고편", en:"Star Wars: Ahsoka Season 2 | Teaser Trailer", url:"https://www.youtube.com/watch?v=q8ZTkmBf6Aw"},
+},
+{
+  id:"signal2", poster:"signal2", month:"dec", kind:"series", dateISO:"2026-12-07", status:"released", countries:["KR"], platform:"tving",
+  ko:{
+    title:"두번째 시그널", sub:"Signal Season 2 · 8부작", badge:"12.7 공개",
+    genre:"범죄 · 스릴러", runtime:"시리즈 8부작 (tvN 월화 · 티빙 독점 스트리밍)",
+    maker:"김은희 (극본), 안태진 (연출)",
+    cast:["김혜수","이제훈","조진웅","안재홍"],
+    syn:"2016년 ‘시그널’의 후속. 과거와 현재를 잇는 무전이 다시 울린다. 장기 미제 사건 전담팀 형사 차수현과 프로파일러 박해영은 15년 전 사건의 신호를 좇고, 과거 시점의 배금주는 미래에서 온 무전을 받기 시작한다.",
+    pts:[
+      "무전의 방향이 하나 늘었다. 이재한과 박해영을 잇던 회선에 배금주가 끼어들면서, ‘과거를 바꾸면 현재가 어떻게 되는가’라는 질문이 두 사람의 것이 아니라 세 사람의 몫이 된다.",
+      "김혜수와 이제훈이 10년 만에 같은 배역으로 돌아온다. 시즌1 마지막 장면과 맞닿은 첫 화가 기존 팬과 신규 시청자를 동시에 겨냥하는 구조라, 1화만 보고 판단하기보다 3화까지 보는 편이 좋다.",
+      "8부작으로 짧다. 12월 7일 1·2화 연속 방송 뒤 주 1회라 4주면 끝난다. 연말에 시작해도 부담 없이 완주할 수 있는 길이고, 전 회차를 티빙에서 볼 수 있다."
+    ],
+    products:[
+      {name:"용의자 X의 헌신 — 히가시노 게이고 (영문판)", price:null, why:"미제 사건과 프로파일링이 궁금했다면 같은 장르의 정석. 무전 없이도 추리가 굴러가는 소설이다.", store:"amazon", url:"https://www.amazon.com/dp/1250002699?tag=oscartechnews-20"},
+      {name:"무전기 장난감 세트 (2개 1조)", price:null, why:"드라마의 매개체 그 자체. 아이와 함께 보는 집이라면 방과 방 사이에서 진짜로 써먹을 수 있다.", store:"coupang", q:"무전기 장난감"},
+      {name:"홍학의 자리 — 정해연 장편소설", price:"14,400원", why:"한국형 범죄 소설로 이어 읽기. 드라마가 끝난 뒤에도 같은 온도로 밤을 보낼 수 있다.", store:"coupang", q:"홍학의 자리"}
+    ]
+  },
+  en:{
+    title:"Signal — Season 2", sub:"두번째 시그널 · 8 episodes", badge:"Dec 7",
+    genre:"Crime · Thriller", runtime:"8 episodes (tvN Mon–Tue, TVING exclusive streaming)",
+    maker:"Kim Eun-hee (writer), Ahn Tae-jin (director)",
+    cast:["Kim Hye-soo","Lee Je-hoon","Cho Jin-woong","Ahn Jae-hong"],
+    syn:"The sequel to 2016's Signal. The walkie-talkie between past and present crackles again: cold-case detective Cha Soo-hyun and profiler Park Hae-young chase a signal from fifteen years ago, while Bae Geum-ju, in the past, starts receiving calls from the future.",
+    pts:[
+      "There is one more direction on the radio now. With Bae Geum-ju on the line that used to join Lee Jae-han and Park Hae-young, “what happens to the present if you change the past” becomes a question for three people instead of two.",
+      "Kim Hye-soo and Lee Je-hoon return to the same roles after ten years. The first episode picks up where season one ended, so give it three episodes before deciding rather than one.",
+      "Eight episodes, weekly after a two-episode premiere on Dec 7 — four weeks and it's done. Easy to finish even if you start late in December; all episodes sit on TVING."
+    ],
+    products:[
+      {name:"The Devotion of Suspect X — Keigo Higashino (Detective Galileo #1)", price:"$10.48", why:"The standard for cold-case procedurals; a mystery that runs on logic with no radio required.", store:"amazon", url:"https://www.amazon.com/dp/1250002699?tag=oscartechnews-20"},
+      {name:"홍학의 자리 — Jeong Hae-yeon (Korean crime novel)", price:"₩14,400", why:"A Korean crime novel at the same temperature, for the nights after the finale.", store:"coupang", q:"홍학의 자리"}
+    ]
+  },
+  trailer:{ko:"[두번째 시그널] 무전이 울리고 모든 게 틀어졌다 | 종합 예고 | TVING", en:"Signal Season 2 | Official Trailer | TVING", url:"https://www.youtube.com/watch?v=x6yiw4Ch0W8"},
+},
+{
+  id:"daetalchul", poster:"daetalchul", month:"dec", kind:"series", dateISO:"2026-12-02", status:"released", countries:["KR"], platform:"tving",
+  ko:{
+    title:"대탈출 : 도시괴담", sub:"The Great Escape: Urban Legends", badge:"12.2 공개",
+    genre:"예능 · 탈출 어드벤처", runtime:"예능 · 매주 수요일 2회 공개 (티빙 독점)",
+    maker:"이우형 · 양슬기 · 김정선 (연출)",
+    cast:["김종민","김동현","신동","유병재","고경표","승관"],
+    syn:"‘나가고 싶다, 미친듯이.’ 겁은 많지만 탈출에 진심인 6인이 이번엔 도시괴담 속으로 들어간다. 대답하지 말 것, 따라가지 말 것, 눈을 마주치지 말 것 — 규칙을 어긴 순간 공간이 바뀐다.",
+    pts:[
+      "‘대탈출’이 시즌마다 세트를 키워 왔다면, 이번엔 괴담이라는 장르를 세트 대신 규칙으로 구현했다. 여섯 가지 금기를 하나씩 어기는 순간 공간이 반응하는 구조가 이 시즌의 셋업이다.",
+      "본편 전에 0화 ‘괴담, 그 시작’이 공개돼 있다. 규칙과 팀 구도를 먼저 잡고 1·2화를 보면 장치가 훨씬 잘 보인다. 유튜브에 풀버전이 올라와 있어 예습 비용이 없다.",
+      "12월 2일 1·2화를 시작으로 매주 수요일 두 편씩. 회당 70~86분이라 연말 저녁에 한 시간씩 나눠 보기 좋고, 중간에 들어와도 그 주 에피소드만 따라가면 된다."
+    ],
+    products:[
+      {name:"EXIT: The Abandoned Cabin — Kosmos escape-room game", price:"$17.95", why:"집에서 같은 방식으로 즐기는 방탈출 게임. 규칙 → 단서 → 탈출의 구조가 방송과 똑같아서, 본 뒤에 바로 이어진다.", store:"amazon", url:"https://www.amazon.com/dp/B06WP2G52Z?tag=oscartechnews-20"},
+      {name:"방탈출 보드게임 (국내 정식판)", price:null, why:"2~4인이 한 시간 안에 끝낼 수 있는 구성. 모임에서 방송을 보지 않은 사람과도 같이 할 수 있다.", store:"coupang", q:"방탈출 보드게임"},
+      {name:"크라임 퍼즐 100", price:null, why:"사건 카드 100장으로 범인을 맞히는 추리 퍼즐. 도시괴담처럼 짧은 이야기를 하나씩 꺼내 보기 좋다.", store:"coupang", q:"크라임 퍼즐 100"}
+    ]
+  },
+  en:{
+    title:"The Great Escape: Urban Legends", sub:"대탈출 : 도시괴담 · variety", badge:"Dec 2",
+    genre:"Variety · Escape adventure", runtime:"Variety series (two episodes every Wednesday, TVING exclusive)",
+    maker:"Lee Woo-hyung · Yang Seul-gi · Kim Jung-sun (directors)",
+    cast:["Kim Jong-min","Kim Dong-hyun","Shindong","Yoo Byung-jae","Ko Kyung-pyo","Seungkwan"],
+    syn:"“I want out — desperately.” Six people who are scared of everything but serious about escaping step into urban legends this time. Don't answer. Don't follow. Don't meet its eyes — break a rule and the room changes.",
+    pts:[
+      "Where earlier seasons built bigger sets, this one builds the horror out of rules instead. Break one of the six taboos and the space answers; that structure is the whole season's setup.",
+      "Episode zero, “the beginning of the legend”, is already up (full version on YouTube). Watch it first for the rules and team dynamics and episodes one and two play much better — no subscription needed to prep.",
+      "Two episodes from Dec 2, then two every Wednesday at 70–86 minutes each. Easy to watch in one-hour chunks over the holidays, and you can join mid-run without losing the thread."
+    ],
+    products:[
+      {name:"EXIT: The Abandoned Cabin — Kosmos escape-room game", price:"$17.95", why:"An at-home escape room with the same shape as the show: rules, clues, exit.", store:"amazon", url:"https://www.amazon.com/dp/B06WP2G52Z?tag=oscartechnews-20"},
+      {name:"크라임 퍼즐 100 (Korean mystery puzzle cards)", price:null, why:"A hundred short cases to solve one at a time, in the same bite-size spirit as the show's legends.", store:"coupang", q:"크라임 퍼즐 100"}
+    ]
+  },
+  trailer:{ko:"[대탈출 : 도시괴담] 당신은 이 규칙을 지켜낼 수 있겠습니까? | 티저 예고 | TVING", en:"The Great Escape: Urban Legends | Teaser | TVING", url:"https://www.youtube.com/watch?v=fbO48R9cDco"},
+},
+{
+  id:"daeri", poster:"daeri", month:"nov", kind:"series", dateISO:"2026-11-23", status:"released", countries:["KR"], platform:"tving",
+  ko:{
+    title:"대리수능", sub:"The Substitute · 10부작", badge:"11.23 공개",
+    genre:"범죄 · 스릴러", runtime:"시리즈 10부작 (매주 월요일 2회 · 티빙 독점)",
+    maker:"박소연 (연출), 최수 (각본) — ‘피라미드 게임’ 팀",
+    cast:["배현성","차강윤","박윤호","엄지원","박혁권","백지원"],
+    syn:"수능 당일. 강남 자사고 전교 1등이자 저소득층 특별장학생인 강건태는 자신의 약점을 쥔 남재엽의 대리 시험을 치르게 된다. 단 하루의 거래가 세 친구의 인생을 뒤집는 범죄로 번진다.",
+    pts:[
+      "‘피라미드 게임’을 만든 박소연 감독의 학원 서스펜스다. 무대를 학교 전체가 아니라 시험 당일 하루로 압축해, 긴장이 건물을 나가지 않는다. 세 사람이 같은 복도에서 계속 마주치는 이유가 여기에 있다.",
+      "부모 세대의 이해관계가 아이들의 거래에 얽힌다. 엄지원·박혁권·백지원이 맡은 어른들이 왜 아이를 거래로 내모는지가 후반부의 축이고, 그래서 이 드라마는 청춘물이 아니라 가족 서사에 가깝다.",
+      "11월 23일 공개 후 매주 월요일 2회, 12월 21일 9·10화로 끝난다. 지금 시작하면 남은 회차로 완주할 수 있고, 티빙에는 이미 공개된 편이 모두 올라와 있다."
+    ],
+    products:[
+      {name:"The Cases That Haunt Us — John Douglas & Mark Olshaker", price:null, why:"한 번의 선택이 어디까지 번지는지, 실제 사건을 프로파일러의 시선으로 다시 읽는 책. 드라마가 끝난 뒤에도 여운이 남는다.", store:"amazon", url:"https://www.amazon.com/dp/0671019816?tag=oscartechnews-20"},
+      {name:"스터디 타이머 (뽀모도로 집중 타이머)", price:null, why:"수능 하루를 다루는 작품이라, 공부방 책상 위 아이템이 유난히 눈에 들어온다. 아이가 스스로 시간을 재게 하는 용도.", store:"coupang", q:"스터디 타이머"},
+      {name:"스터디 플래너 (D-day 6개월 계획)", price:null, why:"드라마를 본 뒤 아이와 시험 계획을 같이 적어 보는 쪽. 거래가 아니라 계획으로 하루를 넘기는 도구다.", store:"coupang", q:"스터디 플래너"}
+    ]
+  },
+  en:{
+    title:"The Substitute", sub:"대리수능 · 10 episodes", badge:"Nov 23",
+    genre:"Crime · Thriller", runtime:"10 episodes (two every Monday, TVING exclusive)",
+    maker:"Park So-yeon (director), Choi Su (writer) — the Pyramid Game team",
+    cast:["Bae Hyun-sung","Cha Kang-yoon","Park Yoon-ho","Uhm Ji-won","Park Hyuk-kwon","Baek Ji-won"],
+    syn:"Exam day. Kang Geon-tae, top of his class at a Gangnam private school on a low-income scholarship, is forced to sit the test for Nam Jae-yeop, who holds his weakness. One day's deal turns into a crime that overturns three friends' lives.",
+    pts:[
+      "Academy suspense from the director of Pyramid Game, compressed into exam day instead of a whole school year — the tension never leaves the building, which is why the three keep meeting in the same corridor.",
+      "The parents' interests are wired into the students' deal. Why the adults played by Uhm Ji-won, Park Hyuk-kwon and Baek Ji-won push the kids into it becomes the back half's engine, which makes this a family story more than a teen one.",
+      "Two episodes every Monday from Nov 23, closing with 9–10 on Dec 21. Start now and you can finish; every released episode is already on TVING."
+    ],
+    products:[
+      {name:"The Cases That Haunt Us — John Douglas & Mark Olshaker", price:null, why:"How far one decision travels, read through real cases by a profiler — the aftertaste of the series.", store:"amazon", url:"https://www.amazon.com/dp/0671019816?tag=oscartechnews-20"},
+      {name:"스터디 타이머 (Korean study timer)", price:null, why:"In a show about one exam day, the desk item stands out; useful for kids timing their own revision.", store:"coupang", q:"스터디 타이머"}
+    ]
+  },
+  trailer:{ko:"[대리수능] 간절함이 불러온 최악의 선택? | 메인 예고 | TVING", en:"The Substitute | Main Trailer | TVING", url:"https://www.youtube.com/watch?v=ceAT7mPs5x0"},
+},
+{
+  id:"cross2", poster:"cross2", month:"dec", kind:"movie", dateISO:"2026-12-25", status:"upcoming", countries:["KR","GLOBAL"], platform:"netflix",
   ko:{
     title:"크로스 2", sub:"Mission: Cross 2", badge:"12.25 공개",
     genre:"액션 · 코미디", runtime:"장편 영화",
@@ -924,7 +1245,7 @@ const TITLES = [
   trailer:{ko:"크로스 2 | 티저 예고편 | 넷플릭스", en:"Mission: Cross 2 | Official Teaser | Netflix", url:"https://www.youtube.com/watch?v=bAygxXqKlLk"},
 },
 {
-  id:"tantara", poster:"tantara", month:"dec", kind:"series", dateISO:"2026-12-11", status:"upcoming", countries:["KR","GLOBAL"],
+  id:"tantara", poster:"tantara", month:"dec", kind:"series", dateISO:"2026-12-11", status:"upcoming", countries:["KR","GLOBAL"], platform:"netflix",
   ko:{
     title:"천천히 강렬하게", sub:"Tantara · 22부작", badge:"12.11 공개",
     genre:"시대극 · 음악", runtime:"시리즈 22부작 (3주 분할 공개)",
@@ -961,7 +1282,7 @@ const TITLES = [
   trailer:{ko:"천천히 강렬하게 | 공식 예고편 | 넷플릭스", en:"Tantara | Official Trailer | Netflix Korea", url:"https://www.youtube.com/watch?v=S-RAaQZHpws"},
 },
 {
-  id:"blueroad", poster:"blueroad", month:"nov", kind:"series", dateISO:"2026-11-20", status:"released", countries:["KR","GLOBAL"],
+  id:"blueroad", poster:"blueroad", month:"nov", kind:"series", dateISO:"2026-11-20", status:"released", countries:["KR","GLOBAL"], platform:"netflix",
   ko:{
     title:"푸른길", sub:"The Blue Road", badge:"11.20 공개",
     genre:"범죄 · 스릴러", runtime:"시리즈",
@@ -998,7 +1319,7 @@ const TITLES = [
   trailer:{ko:"푸른길 | 공식 예고편 | 넷플릭스", en:"The Blue Road | Official Trailer | Netflix Korea", url:"https://www.youtube.com/watch?v=KR4FSCGPtLM"},
 },
 {
-  id:"hon", poster:"hon", month:"soon", kind:"series", dateISO:null, status:"production", countries:["KR","GLOBAL"],
+  id:"hon", poster:"hon", month:"soon", kind:"series", dateISO:null, status:"production", countries:["KR","GLOBAL"], platform:"netflix",
   ko:{
     title:"혼: 삼각의 시간", sub:"The Twilight Between Us", badge:"제작 확정", release:"공개일 미정",
     genre:"사극 · 로맨스 · 액션", runtime:"시리즈",
@@ -1035,7 +1356,7 @@ const TITLES = [
   trailer:null,
 },
 {
-  id:"cliff", poster:"cliff", month:"dec", kind:"movie", dateISO:"2026-12-23", status:"upcoming", countries:["US","GLOBAL"],
+  id:"cliff", poster:"cliff", month:"dec", kind:"movie", dateISO:"2026-12-23", status:"upcoming", countries:["US","GLOBAL"], platform:"netflix",
   ko:{
     title:"클리프 부스의 더 뻔뻔한 모험", sub:"The Further Mis-Adventures of Cliff Booth", badge:"12.23 공개",
     genre:"범죄 · 코미디 드라마", runtime:"143분 · 청소년관람불가",
@@ -1071,7 +1392,7 @@ const TITLES = [
   trailer:{ko:"공식 예고편 (Netflix)", en:"Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=RjEZaUBbUvU"},
 },
 {
-  id:"raygunn", poster:"raygunn", month:"dec", kind:"movie", dateISO:"2026-12-18", status:"upcoming", countries:["US","GLOBAL"],
+  id:"raygunn", poster:"raygunn", month:"dec", kind:"movie", dateISO:"2026-12-18", status:"upcoming", countries:["US","GLOBAL"], platform:"netflix",
   ko:{
     title:"레이 건", sub:"Ray Gunn", badge:"12.18 공개",
     genre:"애니메이션 · SF 누아르", runtime:"1시간 59분 · PG",
@@ -1107,7 +1428,7 @@ const TITLES = [
   trailer:{ko:"공식 예고편 (Netflix)", en:"Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=VL-xjzQFWsY"},
 },
 {
-  id:"pride", poster:"pride", month:"dec", kind:"series", dateISO:"2026-12-03", status:"released", countries:["US","GLOBAL"],
+  id:"pride", poster:"pride", month:"dec", kind:"series", dateISO:"2026-12-03", status:"released", countries:["US","GLOBAL"], platform:"netflix",
   ko:{
     title:"오만과 편견", sub:"Pride and Prejudice · 6부작", badge:"12.03 공개",
     genre:"시대극 · 로맨스", runtime:"리미티드 시리즈 6부작",
@@ -1144,7 +1465,7 @@ const TITLES = [
   trailer:{ko:"오만과 편견 | 공식 예고편 | 넷플릭스", en:"Pride and Prejudice | Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=KuRYRhP6kag"},
 },
 {
-  id:"jonbenet", poster:"jonbenet", month:"dec", kind:"series", dateISO:"2026-12-10", status:"upcoming", countries:["US","GLOBAL"],
+  id:"jonbenet", poster:"jonbenet", month:"dec", kind:"series", dateISO:"2026-12-10", status:"upcoming", countries:["US","GLOBAL"], platform:"netflix",
   ko:{
     title:"존베네 램지 살인 사건", sub:"The Murder of JonBenét Ramsey · 8부작", badge:"12.10 공개",
     genre:"실화 · 범죄 드라마", runtime:"리미티드 시리즈 8부작",
@@ -1181,7 +1502,7 @@ const TITLES = [
   trailer:{ko:"존베네 램지 살인 사건 | 공식 예고편 | 넷플릭스", en:"The Murder of JonBenét Ramsey | Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=3cSNBmJxHhg"},
 },
 {
-  id:"quiztopia", poster:"quiztopia", month:"dec", kind:"series", dateISO:"2026-12-17", status:"upcoming", countries:["JP","GLOBAL"],
+  id:"quiztopia", poster:"quiztopia", month:"dec", kind:"series", dateISO:"2026-12-17", status:"upcoming", countries:["JP","GLOBAL"], platform:"netflix",
   ko:{
     title:"국민 퀴즈", sub:"Quiztopia · 8부작", badge:"12.17 공개",
     genre:"디스토피아 · 스릴러", runtime:"시리즈 8부작 (전편 한 번에)",
@@ -1218,7 +1539,7 @@ const TITLES = [
   trailer:{ko:"「국민 퀴즈」 메인 예고편 - Netflix", en:"Quiztopia | Main Trailer | Netflix Japan", url:"https://www.youtube.com/watch?v=PwhKysOKphA"},
 },
 {
-  id:"emilyparis", poster:"emilyparis", month:"dec", kind:"series", dateISO:"2026-12-24", status:"upcoming", countries:["US","GLOBAL"],
+  id:"emilyparis", poster:"emilyparis", month:"dec", kind:"series", dateISO:"2026-12-24", status:"upcoming", countries:["US","GLOBAL"], platform:"netflix",
   ko:{
     title:"에밀리, 파리에 가다: 마지막 시즌", sub:"Emily in Paris · 시즌 6 (마지막)", badge:"2026.12.24 공개",
     genre:"로맨스 · 코미디", runtime:"시즌 6, 10부작 (전편 동시 공개)",
@@ -1254,7 +1575,7 @@ const TITLES = [
   trailer:{ko:"에밀리, 파리에 가다: 마지막 시즌 | 공식 예고편 | 넷플릭스", en:"Emily in Paris: The Final Season | Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=1pYYKv9bjLs"},
 },
 {
-  id:"ccw3", poster:"ccw3", month:"jan", kind:"series", dateISO:"2027-01-05", status:"upcoming", countries:["KR","GLOBAL"],
+  id:"ccw3", poster:"ccw3", month:"jan", kind:"series", dateISO:"2027-01-05", status:"upcoming", countries:["KR","GLOBAL"], platform:"netflix",
   ko:{
     title:"흑백요리사: 요리 계급 전쟁 시즌3", sub:"Culinary Class Wars · 시즌 3", badge:"2027.01.05 공개",
     genre:"요리 · 서바이벌", runtime:"시리즈 (식당 대항전)",
@@ -1292,7 +1613,7 @@ const TITLES = [
   trailer:{ko:"흑백요리사: 요리 계급 전쟁 시즌3 | 공식 티저 예고편 | 넷플릭스", en:"Culinary Class Wars: Season 3 | Official Teaser | Netflix", url:"https://www.youtube.com/watch?v=orboqg1oHnI"},
 },
 {
-  id:"thetake", poster:"thetake", month:"jan", kind:"movie", dateISO:"2027-01-15", status:"upcoming", countries:["US","GLOBAL"],
+  id:"thetake", poster:"thetake", month:"jan", kind:"movie", dateISO:"2027-01-15", status:"upcoming", countries:["US","GLOBAL"], platform:"netflix",
   ko:{
     title:"더 테이크", sub:"The Take", badge:"2027.01.15 공개",
     genre:"범죄 · 스릴러", runtime:"1시간 45분",
@@ -1329,7 +1650,7 @@ const TITLES = [
   trailer:{ko:"더 테이크 | 공식 티저 | 넷플릭스", en:"The Take | Official Teaser | Netflix", url:"https://www.youtube.com/watch?v=XR0zx5NUu-I"},
 },
 {
-  id:"blueeye", poster:"blueeye", month:"jan", kind:"series", dateISO:"2027-01-19", status:"upcoming", countries:["US","GLOBAL"],
+  id:"blueeye", poster:"blueeye", month:"jan", kind:"series", dateISO:"2027-01-19", status:"upcoming", countries:["US","GLOBAL"], platform:"netflix",
   ko:{
     title:"푸른 눈의 사무라이 시즌 2", sub:"Blue Eye Samurai · 6부작", badge:"2027.01.19 공개",
     genre:"애니메이션 · 시대극 액션", runtime:"시리즈 6부작",
@@ -1366,7 +1687,7 @@ const TITLES = [
   trailer:{ko:"푸른 눈의 사무라이 시즌 2 | 공식 예고편 | 넷플릭스", en:"Blue Eye Samurai: Season 2 | Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=fW6mHTk-XAk"},
 },
 {
-  id:"sakamoto", poster:"sakamoto", month:"jan", kind:"series", dateISO:"2027-01-18", status:"upcoming", countries:["JP","GLOBAL"],
+  id:"sakamoto", poster:"sakamoto", month:"jan", kind:"series", dateISO:"2027-01-18", status:"upcoming", countries:["JP","GLOBAL"], platform:"netflix",
   ko:{
     title:"사카모토 데이즈 시즌 2", sub:"SAKAMOTO DAYS · 2기", badge:"2027.01.18 공개",
     genre:"액션 · 코미디 애니메이션", runtime:"애니메이션 시리즈 (주 1회)",
@@ -1403,7 +1724,7 @@ const TITLES = [
   trailer:{ko:"사카모토 데이즈 2기 | 공식 예고편 | Netflix Anime", en:"SAKAMOTO DAYS Season 2 | Official Trailer | Netflix Anime", url:"https://www.youtube.com/watch?v=EwWkyHaSmkE"},
 },
 {
-  id:"threebody", poster:"threebody", month:"jan", kind:"series", dateISO:"2027-01-14", status:"upcoming", countries:["US","GLOBAL"],
+  id:"threebody", poster:"threebody", month:"jan", kind:"series", dateISO:"2027-01-14", status:"upcoming", countries:["US","GLOBAL"], platform:"netflix",
   ko:{
     title:"삼체 시즌 2", sub:"3 Body Problem · 6부작", badge:"2027.01.14 공개",
     genre:"SF · 스릴러", runtime:"시리즈 6부작 (회당 1시간)",
@@ -1441,7 +1762,7 @@ const TITLES = [
   trailer:{ko:"삼체 시즌 2 | 공식 예고편 | 넷플릭스", en:"3 Body Problem: Season 2 | Official Teaser | Netflix", url:"https://www.youtube.com/watch?v=KInfw7kCPkc"},
 },
 {
-  id:"ink", poster:"ink", month:"jan", kind:"movie", dateISO:"2027-01-08", status:"upcoming", countries:["US"],
+  id:"ink", poster:"ink", month:"jan", kind:"movie", dateISO:"2027-01-08", status:"upcoming", countries:["US"], platform:"netflix",
   ko:{
     title:"잉크", sub:"INK · 대니 보일", badge:"2027.01.08 (미국·중남미)",
     genre:"드라마 · 실화", runtime:"장편 영화",
@@ -1477,7 +1798,7 @@ const TITLES = [
   trailer:{ko:"잉크 | 공식 예고편 | 넷플릭스", en:"INK | Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=IdIaiqvtUCw"},
 },
 {
-  id:"narnia", poster:"narnia", month:"feb", kind:"movie", dateISO:"2027-02-12", status:"upcoming", countries:["US","GLOBAL"],
+  id:"narnia", poster:"narnia", month:"feb", kind:"movie", dateISO:"2027-02-12", status:"upcoming", countries:["US","GLOBAL"], platform:"netflix",
   ko:{
     title:"나니아: 마법사의 조카", sub:"Narnia: The Magician's Nephew · 넷플릭스 4.02", badge:"2027.02.12 극장",
     genre:"판타지 · 모험", runtime:"장편 영화 (IMAX·극장 개봉)",
@@ -1513,7 +1834,7 @@ const TITLES = [
   trailer:{ko:"나니아: 마법사의 조카 | 공식 예고편 | Netflix", en:"NARNIA: THE MAGICIAN'S NEPHEW | Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=gDJ-ini7fF0"},
 },
 {
-  id:"onepiece", poster:"onepiece", month:"feb", kind:"series", dateISO:"2027-02-04", status:"upcoming", countries:["JP","GLOBAL"],
+  id:"onepiece", poster:"onepiece", month:"feb", kind:"series", dateISO:"2027-02-04", status:"upcoming", countries:["JP","GLOBAL"], platform:"netflix",
   ko:{
     title:"THE ONE PIECE", sub:"ONE PIECE 리메이크 · 7부작", badge:"2027.02.04 공개",
     genre:"애니메이션 · 모험", runtime:"7부작 (약 300분, 전편 동시 공개)",
@@ -1549,7 +1870,7 @@ const TITLES = [
   trailer:{ko:"THE ONE PIECE | 공식 예고편 | Netflix", en:"THE ONE PIECE | Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=Dh8wBxUv3Is"},
 },
 {
-  id:"ageinnocence", poster:"ageinnocence", month:"feb", kind:"series", dateISO:"2027-02-18", status:"upcoming", countries:["US","GLOBAL"],
+  id:"ageinnocence", poster:"ageinnocence", month:"feb", kind:"series", dateISO:"2027-02-18", status:"upcoming", countries:["US","GLOBAL"], platform:"netflix",
   ko:{
     title:"순수의 시대", sub:"The Age of Innocence · 8부작", badge:"2027.02.18 공개",
     genre:"시대극 · 로맨스", runtime:"8부작 (전편 동시 공개)",
@@ -1577,7 +1898,7 @@ const TITLES = [
   trailer:null,
 },
 {
-  id:"fight84", poster:"fight84", month:"feb", kind:"movie", dateISO:"2027-02-19", status:"upcoming", countries:["US","GLOBAL"],
+  id:"fight84", poster:"fight84", month:"feb", kind:"movie", dateISO:"2027-02-19", status:"upcoming", countries:["US","GLOBAL"], platform:"netflix",
   ko:{
     title:"파이트 포 84", sub:"Fight for '84 · 실화", badge:"2027.02.19 공개",
     genre:"스포츠 · 드라마", runtime:"장편 영화",
@@ -1605,7 +1926,7 @@ const TITLES = [
   trailer:null,
 },
 {
-  id:"kennedy", poster:"kennedy", month:"mar", kind:"series", dateISO:"2027-03-25", status:"upcoming", countries:["US","GLOBAL"],
+  id:"kennedy", poster:"kennedy", month:"mar", kind:"series", dateISO:"2027-03-25", status:"upcoming", countries:["US","GLOBAL"], platform:"netflix",
   ko:{
     title:"케네디", sub:"Kennedy · 8부작", badge:"2027.03.25 공개",
     genre:"시대극 · 가족 드라마", runtime:"8부작 (전편 동시 공개)",
@@ -1641,7 +1962,7 @@ const TITLES = [
   trailer:{ko:"케네디 | 퍼스트룩 | 넷플릭스", en:"Kennedy | First Look | Netflix", url:"https://www.youtube.com/watch?v=c7ajLOTAgyc"},
 },
 {
-  id:"jojo", poster:"jojo", month:"jun", kind:"series", dateISO:"2027-06-25", status:"upcoming", countries:["JP","GLOBAL"],
+  id:"jojo", poster:"jojo", month:"jun", kind:"series", dateISO:"2027-06-25", status:"upcoming", countries:["JP","GLOBAL"], platform:"netflix",
   ko:{
     title:"스틸 볼 런 조조의 기묘한 모험 4th–6th STAGE", sub:"STEEL BALL RUN · 12화", badge:"2027.06.25 공개",
     genre:"애니메이션 · 액션 · 모험", runtime:"애니메이션 시리즈 12화 (매주 금요일)",
@@ -1688,7 +2009,7 @@ const LS = {
   setJSON(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
 };
 let lang = (LS.get("np_lang","ko")==="en") ? "en" : "ko";
-let fMonth = "all", fKind = "all", fCountry = "all";
+let fMonth = "all", fKind = "all", fCountry = "all", fPlat = "all";
 let view = "grid", rankTab = "user";
 let currentId = null;
 
@@ -1702,31 +2023,39 @@ function t(k){ return S[lang][k]; }
    웹(Vercel·GitHub Pages)에서는 열 때마다 stats.json을 다시 읽어 덮어쓰고,
    미니앱(오프라인)에서는 아래에 내장된 마지막 조회값을 그대로 씁니다. */
 const YTSTATS = {
-  updatedAt: "2026-12-12T00:10:22.000Z",
+  updatedAt: "2026-12-12T09:45:28.000Z",
   source: "youtube.com/watch — 공식 예고편 페이지의 실제 좋아요 수",
   titles: {
-    cross2:{videoId:"bAygxXqKlLk", likes:551, updatedAt:"2026-12-12T00:09:47.000Z"},
-    tantara:{videoId:"S-RAaQZHpws", likes:4029, updatedAt:"2026-12-12T00:09:49.000Z"},
-    blueroad:{videoId:"KR4FSCGPtLM", likes:4500, updatedAt:"2026-12-12T00:09:50.000Z"},
+    doomsday:{videoId:"Oae1ZnQ15gQ", likes:51078, updatedAt:"2026-12-12T09:44:40.000Z"},
+    dune3:{videoId:"TZONHjWv5XQ", likes:12198, updatedAt:"2026-12-12T09:44:42.000Z"},
+    jumanji:{videoId:"arW5Nt7JRKc", likes:770, updatedAt:"2026-12-12T09:44:44.000Z"},
+    hyeonhok:{videoId:"csBdXFyENq4", likes:7352, updatedAt:"2026-12-12T09:44:45.000Z"},
+    ahsoka2:{videoId:"q8ZTkmBf6Aw", likes:842, updatedAt:"2026-12-12T09:44:47.000Z"},
+    signal2:{videoId:"x6yiw4Ch0W8", likes:518, updatedAt:"2026-12-12T09:44:49.000Z"},
+    daetalchul:{videoId:"fbO48R9cDco", likes:4202, updatedAt:"2026-12-12T09:44:51.000Z"},
+    daeri:{videoId:"ceAT7mPs5x0", likes:294, updatedAt:"2026-12-12T09:44:53.000Z"},
+    cross2:{videoId:"bAygxXqKlLk", likes:551, updatedAt:"2026-12-12T09:44:55.000Z"},
+    tantara:{videoId:"S-RAaQZHpws", likes:4084, updatedAt:"2026-12-12T09:44:56.000Z"},
+    blueroad:{videoId:"KR4FSCGPtLM", likes:4502, updatedAt:"2026-12-12T09:44:58.000Z"},
     hon:{videoId:null, likes:null, updatedAt:null},
-    cliff:{videoId:"RjEZaUBbUvU", likes:75188, updatedAt:"2026-12-12T00:09:52.000Z"},
-    raygunn:{videoId:"VL-xjzQFWsY", likes:162035, updatedAt:"2026-12-12T00:09:54.000Z"},
-    pride:{videoId:"KuRYRhP6kag", likes:26019, updatedAt:"2026-12-12T00:09:56.000Z"},
-    jonbenet:{videoId:"3cSNBmJxHhg", likes:9277, updatedAt:"2026-12-12T00:09:58.000Z"},
-    quiztopia:{videoId:"PwhKysOKphA", likes:1837, updatedAt:"2026-12-12T00:10:00.000Z"},
-    thetake:{videoId:"XR0zx5NUu-I", likes:151022, updatedAt:"2026-12-12T00:10:02.000Z"},
-    blueeye:{videoId:"fW6mHTk-XAk", likes:31370, updatedAt:"2026-12-12T00:10:03.000Z"},
-    sakamoto:{videoId:"EwWkyHaSmkE", likes:24893, updatedAt:"2026-12-12T00:10:05.000Z"},
-    ccw3:{videoId:"orboqg1oHnI", likes:7424, updatedAt:"2026-12-12T00:10:07.000Z"},
-    narnia:{videoId:"gDJ-ini7fF0", likes:118565, updatedAt:"2026-12-12T00:10:09.000Z"},
-    onepiece:{videoId:"Dh8wBxUv3Is", likes:94430, updatedAt:"2026-12-12T00:10:11.000Z"},
+    cliff:{videoId:"RjEZaUBbUvU", likes:75205, updatedAt:"2026-12-12T09:45:00.000Z"},
+    raygunn:{videoId:"VL-xjzQFWsY", likes:162073, updatedAt:"2026-12-12T09:45:02.000Z"},
+    pride:{videoId:"KuRYRhP6kag", likes:26030, updatedAt:"2026-12-12T09:45:04.000Z"},
+    jonbenet:{videoId:"3cSNBmJxHhg", likes:9315, updatedAt:"2026-12-12T09:45:06.000Z"},
+    quiztopia:{videoId:"PwhKysOKphA", likes:1842, updatedAt:"2026-12-12T09:45:07.000Z"},
+    emilyparis:{videoId:"1pYYKv9bjLs", likes:11830, updatedAt:"2026-12-12T09:45:25.000Z"},
+    ccw3:{videoId:"orboqg1oHnI", likes:7439, updatedAt:"2026-12-12T09:45:15.000Z"},
+    thetake:{videoId:"XR0zx5NUu-I", likes:151243, updatedAt:"2026-12-12T09:45:09.000Z"},
+    blueeye:{videoId:"fW6mHTk-XAk", likes:31849, updatedAt:"2026-12-12T09:45:11.000Z"},
+    sakamoto:{videoId:"EwWkyHaSmkE", likes:24927, updatedAt:"2026-12-12T09:45:13.000Z"},
+    threebody:{videoId:"KInfw7kCPkc", likes:29923, updatedAt:"2026-12-12T09:45:20.000Z"},
+    ink:{videoId:"IdIaiqvtUCw", likes:6174, updatedAt:"2026-12-12T09:45:22.000Z"},
+    narnia:{videoId:"gDJ-ini7fF0", likes:118733, updatedAt:"2026-12-12T09:45:16.000Z"},
+    onepiece:{videoId:"Dh8wBxUv3Is", likes:94479, updatedAt:"2026-12-12T09:45:18.000Z"},
     ageinnocence:{videoId:null, likes:null, updatedAt:null},
     fight84:{videoId:null, likes:null, updatedAt:null},
-    threebody:{videoId:"KInfw7kCPkc", likes:29900, updatedAt:"2026-12-12T00:10:13.000Z"},
-    ink:{videoId:"IdIaiqvtUCw", likes:6159, updatedAt:"2026-12-12T00:10:15.000Z"},
-    jojo:{videoId:"13wjnh_3gx8", likes:38651, updatedAt:"2026-12-12T00:10:17.000Z"},
-    emilyparis:{videoId:"1pYYKv9bjLs", likes:11761, updatedAt:"2026-12-12T00:10:19.000Z"},
-    kennedy:{videoId:"c7ajLOTAgyc", likes:7443, updatedAt:"2026-12-12T00:10:21.000Z"}
+    kennedy:{videoId:"c7ajLOTAgyc", likes:7469, updatedAt:"2026-12-12T09:45:27.000Z"},
+    jojo:{videoId:"13wjnh_3gx8", likes:38775, updatedAt:"2026-12-12T09:45:23.000Z"}
   }
 };
 function ytOf(item){
@@ -2452,6 +2781,20 @@ function monthKeys(){
 const COUNTRY_LABEL = () => ({all:t("cAll"), KR:t("cKR"), US:t("cUS"), JP:t("cJP")});
 const COUNTRY_FLAG = {all:"🌐", KR:"🇰🇷", US:"🇺🇸", JP:"🇯🇵"};
 function ctyLabel(c){ return (COUNTRY_FLAG[c]||"") + " " + (COUNTRY_LABEL()[c] || c); }
+
+/* ── 플랫폼(OTT·극장) ── */
+const PLATFORMS = [
+  {k:"netflix", tag:"NETFLIX",  ko:"넷플릭스", en:"Netflix"},
+  {k:"disney",  tag:"DISNEY+",  ko:"디즈니+",  en:"Disney+"},
+  {k:"tving",   tag:"TVING",    ko:"티빙",     en:"TVING"},
+  {k:"theater", tag:"THEATER",  ko:"극장",     en:"Theaters"}
+];
+function platOf(item){ return item.platform || "netflix"; }
+function platMeta(k){ return PLATFORMS.find(p=>p.k===k) || PLATFORMS[0]; }
+function platTag(k){ return platMeta(k).tag; }
+function platLabel(k){ const p = platMeta(k); return lang==="ko" ? p.ko : p.en; }
+function inPlat(item){ return fPlat==="all" || platOf(item)===fPlat; }
+function platBadge(item, cls){ const k = platOf(item); return `<span class="${cls||"badge plat"} ${k}">${platTag(k)}</span>`; }
 function primaryCty(item){
   const cs = item.countries || ["GLOBAL"];
   const own = cs.filter(c=>c!=="GLOBAL");
@@ -2463,10 +2806,11 @@ function inCountry(item){
   return cs.indexOf(fCountry) >= 0;
 }
 function filterList(){
-  return TITLES.filter(x=>inCountry(x) && inMonth(x) && inKind(x));
+  return TITLES.filter(x=>inCountry(x) && inMonth(x) && inKind(x) && inPlat(x));
 }
 function scopeLabel(){
   const parts = [];
+  if(fPlat!=="all") parts.push(platLabel(fPlat));
   parts.push(ctyLabel(fCountry));
   if(fMonth!=="all") parts.push(monthLabel(fMonth));
   if(fKind!=="all") parts.push(kindLabel(fKind));
@@ -2518,7 +2862,7 @@ function renderChrome(){
     ? {about:"소개", terms:"이용약관", privacy:"개인정보처리방침", contact:"문의", nav:"사이트 안내"}
     : {about:"About", terms:"Terms of Use", privacy:"Privacy Policy", contact:"Contact", nav:"Site information"};
   $("#foot").innerHTML = `<p>${t("foot1")}</p><p>${t("foot2")}</p><p>${t("foot3")}</p>
-    <p style="margin-top:10px;opacity:.75">Netflix · Media Center / Tudum · <a href="https://media.netflix.com/ko/" target="_blank" rel="noopener">media.netflix.com</a></p>
+    <p style="margin-top:10px;opacity:.75">Netflix · Media Center / Tudum · Disney+ Korea · TVING · 배급사 공식 채널 — <a href="https://media.netflix.com/ko/" target="_blank" rel="noopener">media.netflix.com</a></p>
     <nav class="footnav" aria-label="${L.nav}">
       <a href="about.html">${L.about}</a>
       <a href="terms.html">${L.terms}</a>
@@ -2528,9 +2872,13 @@ function renderChrome(){
 }
 
 function renderFilters(){
-  const cBase = TITLES.filter(x=>inMonth(x) && inKind(x));
-  const mBase = TITLES.filter(x=>inCountry(x) && inKind(x));
-  const kBase = TITLES.filter(x=>inCountry(x) && inMonth(x));
+  const cBase = TITLES.filter(x=>inMonth(x) && inKind(x) && inPlat(x));
+  const mBase = TITLES.filter(x=>inCountry(x) && inKind(x) && inPlat(x));
+  const kBase = TITLES.filter(x=>inCountry(x) && inMonth(x) && inPlat(x));
+  const pBase = TITLES.filter(x=>inCountry(x) && inMonth(x) && inKind(x));
+  const plats = [{k:"all", l:t("pAll"), n:pBase.length}].concat(PLATFORMS.map(p=>({
+    k:p.k, l:platLabel(p.k), n:pBase.filter(x=>platOf(x)===p.k).length
+  })));
   const countries = ["all","KR","US","JP"].map(k=>({
     k, l:ctyLabel(k),
     n: k==="all" ? cBase.length : cBase.filter(x=>(x.countries||[]).indexOf(k)>=0).length
@@ -2545,11 +2893,16 @@ function renderFilters(){
     {k:"series", l:t("kSeries"), n:kBase.filter(x=>x.kind==="series").length},
     {k:"upcoming", l:t("kUp"), n:kBase.filter(x=>x.status!=="released").length}
   ];
+  $("#platformRow").innerHTML = plats.map(p=>
+    `<button class="chip plat" type="button" data-fp="${p.k}" aria-pressed="${fPlat===p.k}" aria-label="${t("fPlat")} ${p.l}">${
+      p.k==="all" ? `<span class="pdot all" aria-hidden="true"></span>` : `<span class="pdot ${p.k}" aria-hidden="true"></span>`
+    }${p.l}<span class="n">${p.n}</span></button>`).join("");
   $("#countryRow").innerHTML = countries.map(c=>
     `<button class="chip cty" type="button" data-fc="${c.k}" aria-pressed="${fCountry===c.k}" aria-label="${t("ctyLabel")} ${c.l}">${c.l}<span class="n">${c.n}</span></button>`).join("");
   $("#monthRow").innerHTML = months.map(m=>
     `<button class="chip" type="button" data-fm="${m.k}" aria-pressed="${fMonth===m.k}">${m.l}<span class="n">${m.n}</span></button>`).join("");  $("#kindRow").innerHTML = kinds.map(k=>
     `<button class="chip" type="button" data-fk="${k.k}" aria-pressed="${fKind===k.k}">${k.l}<span class="n">${k.n}</span></button>`).join("");
+  $$("#platformRow .chip").forEach(b=>b.onclick=()=>{ fPlat=b.dataset.fp; renderFilters(); renderGrid(); });
   $$("#countryRow .chip").forEach(b=>b.onclick=()=>{ fCountry=b.dataset.fc; renderFilters(); renderGrid(); });
   $$("#monthRow .chip").forEach(b=>b.onclick=()=>{ fMonth=b.dataset.fm; if(view==="cal") jumpCalToMonth(fMonth); renderFilters(); renderGrid(); });
   $$("#kindRow .chip").forEach(b=>b.onclick=()=>{ fKind=b.dataset.fk; renderFilters(); renderGrid(); });
@@ -2574,6 +2927,7 @@ function cardHTML(item){
         <span class="pdate">${shortDate(item)}</span>
         <span class="pflag" title="${ctyLabel(primaryCty(item))}">${COUNTRY_FLAG[primaryCty(item)]||"🌐"}</span>
         <span class="pbadges">
+          ${platBadge(item)}
           <span class="badge ${badgeCls}">${L.badge}</span>
           <span class="badge ghost">${kindLabel(item.kind)}</span>
         </span>
@@ -2693,7 +3047,7 @@ function renderCalendar(){
         const L = item[lang];
         return `<button class="cevbtn" type="button" data-open="${item.id}" aria-label="${escapeHtml(L.title)} — ${t("open")}" title="${escapeHtml(L.title)}">
           <img src="${IMG}${item.poster}-640.jpg" alt="" loading="lazy" decoding="async">
-          <span class="cevt">${escapeHtml(L.title)}</span>
+          <span class="cevt"><i class="pdot ${platOf(item)}" aria-hidden="true"></i>${escapeHtml(L.title)}</span>
         </button>`;
       }).join("")}</span>
     </div>`;
@@ -2703,7 +3057,7 @@ function renderCalendar(){
   const lineup = $("#calLineup");
   lineup.innerHTML = inThis.length
     ? `<span class="cllab">${t("calLineup")}</span>` + inThis.map(x=>
-        `<button class="cline" type="button" data-open="${x.id}" aria-label="${escapeHtml(x[lang].title)} — ${t("open")}"><b>${x.dateISO.slice(5,7)}.${x.dateISO.slice(8,10)}</b><i>${escapeHtml(x[lang].title)}</i></button>`).join("")
+        `<button class="cline" type="button" data-open="${x.id}" aria-label="${escapeHtml(x[lang].title)} — ${t("open")}"><b>${x.dateISO.slice(5,7)}.${x.dateISO.slice(8,10)}</b><span class="rkplat ${platOf(x)}">${platTag(platOf(x))}</span><i>${escapeHtml(x[lang].title)}</i></button>`).join("")
     : `<span class="clempty">${t("calEmpty")}</span>`;
 
   const tba = base.filter(x=>!x.dateISO).sort((a,b)=> (a.status==="production"?0:1)-(b.status==="production"?0:1));
@@ -2713,7 +3067,7 @@ function renderCalendar(){
        <div class="cthrow">${tba.map(x=>`
          <button class="ctcard" type="button" data-open="${x.id}">
            <img src="${IMG}${x.poster}-640.jpg" alt="" loading="lazy" decoding="async">
-           <span><span class="ctn">${escapeHtml(x[lang].title)}</span><span class="ctm">${monthLabel(x.month)}</span></span>
+           <span><span class="ctn">${escapeHtml(x[lang].title)}</span><span class="ctm">${monthLabel(x.month)} · ${platTag(platOf(x))}</span></span>
          </button>`).join("")}</div>
        <p class="ctnote">${t("calTbaNote")}</p>`
     : "";
@@ -2741,7 +3095,7 @@ function rankRowHTML(item, i, value, max, isYt){
       <img src="${IMG}${item.poster}-640.jpg" alt="" loading="lazy" decoding="async">
       <span class="rkbody">
         <span class="rktitle">${escapeHtml(L.title)}</span>
-        <span class="rksub">${escapeHtml(L.badge)} · ${escapeHtml(ctyTxt)} · ${monthLabel(item.month)}</span>
+        <span class="rksub"><span class="rkplat ${platOf(item)}">${platTag(platOf(item))}</span>${escapeHtml(L.badge)} · ${escapeHtml(ctyTxt)} · ${monthLabel(item.month)}</span>
         <span class="rkbar ${isYt?"yt":""} ${value>0?"":"zero"}"><i style="width:${pct}%"></i></span>
         <span class="rkstats">
           <span class="rkst u ${isYt?"":"on"}" title="${escapeHtml(t("rankUserCap"))} ${nf(uVotes)}"><i aria-hidden="true">♥</i>${t("rankUserShort")} <b>${nf(uVotes)}</b></span>
@@ -2776,7 +3130,7 @@ function renderRanking(){
     scope.innerHTML = `<span>${t("rankScopeFilter")}: <b>${escapeHtml(scopeLabel())}</b> · ${base.length}${lang==="ko"?t("rankCount"):" "+t("rankCount")}</span>
       <button type="button" data-rankall>${t("rankAll")}</button>`;
     const btn = $("[data-rankall]", scope);
-    if(btn) btn.onclick = ()=>{ fCountry="all"; fMonth="all"; fKind="all"; renderFilters(); renderGrid(); };
+    if(btn) btn.onclick = ()=>{ fCountry="all"; fMonth="all"; fKind="all"; fPlat="all"; renderFilters(); renderGrid(); };
   }
 
   const body = $("#rankBody");
@@ -2889,6 +3243,7 @@ function openSheet(id){
       <img src="${IMG}${item.poster}.jpg" alt="${L.title} — ${t("stillAlt")}" width="1280" height="720" decoding="async">
       <div class="fade"></div>
       <div class="hbadges">
+        ${platBadge(item)}
         <span class="badge ${item.status==="production"?"gold":""}">${L.badge}</span>
         <span class="badge ghost">${statusLine(item)}</span>
         <span class="badge ghost">${kindLabel(item.kind)}</span>

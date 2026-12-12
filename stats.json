@@ -1,21 +1,61 @@
 {
-  "updatedAt": "2026-12-12T00:10:22.000Z",
+  "updatedAt": "2026-12-12T09:45:28.000Z",
   "source": "youtube.com/watch — 공식 예고편 페이지의 실제 좋아요 수",
   "titles": {
+    "doomsday": {
+      "videoId": "Oae1ZnQ15gQ",
+      "likes": 51078,
+      "updatedAt": "2026-12-12T09:44:40.000Z"
+    },
+    "dune3": {
+      "videoId": "TZONHjWv5XQ",
+      "likes": 12198,
+      "updatedAt": "2026-12-12T09:44:42.000Z"
+    },
+    "jumanji": {
+      "videoId": "arW5Nt7JRKc",
+      "likes": 770,
+      "updatedAt": "2026-12-12T09:44:44.000Z"
+    },
+    "hyeonhok": {
+      "videoId": "csBdXFyENq4",
+      "likes": 7352,
+      "updatedAt": "2026-12-12T09:44:45.000Z"
+    },
+    "ahsoka2": {
+      "videoId": "q8ZTkmBf6Aw",
+      "likes": 842,
+      "updatedAt": "2026-12-12T09:44:47.000Z"
+    },
+    "signal2": {
+      "videoId": "x6yiw4Ch0W8",
+      "likes": 518,
+      "updatedAt": "2026-12-12T09:44:49.000Z"
+    },
+    "daetalchul": {
+      "videoId": "fbO48R9cDco",
+      "likes": 4202,
+      "updatedAt": "2026-12-12T09:44:51.000Z"
+    },
+    "daeri": {
+      "videoId": "ceAT7mPs5x0",
+      "likes": 294,
+      "updatedAt": "2026-12-12T09:44:53.000Z"
+    },
     "cross2": {
       "videoId": "bAygxXqKlLk",
       "likes": 551,
-      "updatedAt": "2026-12-12T00:09:47.000Z"
+      "updatedAt": "2026-12-12T09:44:55.000Z"
     },
     "tantara": {
       "videoId": "S-RAaQZHpws",
-      "likes": 4029,
-      "updatedAt": "2026-12-12T00:09:49.000Z"
+      "likes": 4084,
+      "updatedAt": "2026-12-12T09:44:56.000Z"
     },
     "blueroad": {
       "videoId": "KR4FSCGPtLM",
-      "likes": 4500,
-      "updatedAt": "2026-12-12T00:09:50.000Z"
+      "likes": 4502,
+      "updatedAt": "2026-12-12T09:44:58.000Z"
     },
     "hon": {
       "videoId": null,
@@ -24,58 +64,58 @@
     },
     "cliff": {
       "videoId": "RjEZaUBbUvU",
-      "likes": 75188,
-      "updatedAt": "2026-12-12T00:09:52.000Z"
+      "likes": 75205,
+      "updatedAt": "2026-12-12T09:45:00.000Z"
     },
     "raygunn": {
       "videoId": "VL-xjzQFWsY",
-      "likes": 162035,
-      "updatedAt": "2026-12-12T00:09:54.000Z"
+      "likes": 162073,
+      "updatedAt": "2026-12-12T09:45:02.000Z"
     },
     "pride": {
       "videoId": "KuRYRhP6kag",
-      "likes": 26019,
-      "updatedAt": "2026-12-12T00:09:56.000Z"
+      "likes": 26030,
+      "updatedAt": "2026-12-12T09:45:04.000Z"
     },
     "jonbenet": {
       "videoId": "3cSNBmJxHhg",
-      "likes": 9277,
-      "updatedAt": "2026-12-12T00:09:58.000Z"
+      "likes": 9315,
+      "updatedAt": "2026-12-12T09:45:06.000Z"
     },
     "quiztopia": {
       "videoId": "PwhKysOKphA",
-      "likes": 1837,
-      "updatedAt": "2026-12-12T00:10:00.000Z"
+      "likes": 1842,
+      "updatedAt": "2026-12-12T09:45:07.000Z"
     },
     "thetake": {
       "videoId": "XR0zx5NUu-I",
-      "likes": 151022,
-      "updatedAt": "2026-12-12T00:10:02.000Z"
+      "likes": 151243,
+      "updatedAt": "2026-12-12T09:45:09.000Z"
     },
     "blueeye": {
       "videoId": "fW6mHTk-XAk",
-      "likes": 31370,
-      "updatedAt": "2026-12-12T00:10:03.000Z"
+      "likes": 31849,
+      "updatedAt": "2026-12-12T09:45:11.000Z"
     },
     "sakamoto": {
       "videoId": "EwWkyHaSmkE",
-      "likes": 24893,
-      "updatedAt": "2026-12-12T00:10:05.000Z"
+      "likes": 24927,
+      "updatedAt": "2026-12-12T09:45:13.000Z"
     },
     "ccw3": {
       "videoId": "orboqg1oHnI",
-      "likes": 7424,
-      "updatedAt": "2026-12-12T00:10:07.000Z"
+      "likes": 7439,
+      "updatedAt": "2026-12-12T09:45:15.000Z"
     },
     "narnia": {
       "videoId": "gDJ-ini7fF0",
-      "likes": 118565,
-      "updatedAt": "2026-12-12T00:10:09.000Z"
+      "likes": 118733,
+      "updatedAt": "2026-12-12T09:45:16.000Z"
     },
     "onepiece": {
       "videoId": "Dh8wBxUv3Is",
-      "likes": 94430,
-      "updatedAt": "2026-12-12T00:10:11.000Z"
+      "likes": 94479,
+      "updatedAt": "2026-12-12T09:45:18.000Z"
     },
     "ageinnocence": {
       "videoId": null,
@@ -89,28 +129,28 @@
     },
     "threebody": {
       "videoId": "KInfw7kCPkc",
-      "likes": 29900,
-      "updatedAt": "2026-12-12T00:10:13.000Z"
+      "likes": 29923,
+      "updatedAt": "2026-12-12T09:45:20.000Z"
     },
     "ink": {
       "videoId": "IdIaiqvtUCw",
-      "likes": 6159,
-      "updatedAt": "2026-12-12T00:10:15.000Z"
+      "likes": 6174,
+      "updatedAt": "2026-12-12T09:45:22.000Z"
     },
     "jojo": {
       "videoId": "13wjnh_3gx8",
-      "likes": 38651,
-      "updatedAt": "2026-12-12T00:10:17.000Z"
+      "likes": 38775,
+      "updatedAt": "2026-12-12T09:45:23.000Z"
     },
     "emilyparis": {
       "videoId": "1pYYKv9bjLs",
-      "likes": 11761,
-      "updatedAt": "2026-12-12T00:10:19.000Z"
+      "likes": 11830,
+      "updatedAt": "2026-12-12T09:45:25.000Z"
     },
     "kennedy": {
       "videoId": "c7ajLOTAgyc",
-      "likes": 7443,
-      "updatedAt": "2026-12-12T00:10:21.000Z"
+      "likes": 7469,
+      "updatedAt": "2026-12-12T09:45:27.000Z"
     }
   }
 }

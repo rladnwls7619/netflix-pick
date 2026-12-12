@@ -126,6 +126,10 @@
   .rkplat.tving{background:rgba(255,46,99,.9)}.rkplat.theater{background:rgba(232,195,122,.95);color:#20180a}
   /* 썸네일 위에는 아무것도 얹지 않는다 — 국가는 아래 메타 줄에 */
   .pmeta{display:block;padding:10px 12px 0}
+  .pmeta[data-open]{cursor:pointer}
+  a.ptitle{text-decoration:none;color:inherit;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  a.ptitle:hover{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(255,255,255,.4)}
+  a.ptitle:focus-visible{outline:2px solid rgba(229,9,20,.9);outline-offset:2px;border-radius:3px}
   /* 메타 줄 — 국가 · 플랫폼 · 개봉일 · 형식을 썸네일 아래에 정렬 */
   .prow{display:flex;align-items:center;gap:6px;min-width:0;margin:0 0 7px}
   .prow .cflag{font-size:11.5px;line-height:1;flex:0 0 auto;opacity:.95}
@@ -183,6 +187,24 @@
   .adslot{min-height:104px;display:flex;align-items:center;justify-content:center;overflow:hidden}
   .adslot .adsbygoogle{width:320px;height:100px;margin:0 auto;border-radius:8px;overflow:hidden;background:rgba(255,255,255,.02)}
 
+  /* ── 작품별 페이지 ── */
+  .picklink{display:inline-flex;align-items:center;gap:6px;margin-top:10px;font-size:12px;font-weight:700;letter-spacing:.01em;
+    text-decoration:none;color:#fff;background:rgba(229,9,20,.16);border:1px solid rgba(229,9,20,.42);border-radius:999px;padding:8px 13px}
+  .picklink:hover{background:rgba(229,9,20,.26);border-color:rgba(229,9,20,.7)}
+  .pickindex{margin:24px 0 0;border:1px solid var(--line);border-radius:16px;padding:14px 14px 16px;background:rgba(255,255,255,.025)}
+  .pickindex[hidden]{display:none !important}
+  .pihead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 0 10px}
+  .pihead b{font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+  .pihead a{font-size:11px;color:var(--muted);text-decoration:none;border-bottom:1px solid rgba(255,255,255,.18);white-space:nowrap}
+  .pihead a:hover{color:var(--text)}
+  .pichips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 8px}
+  @media(min-width:620px){.pichips{grid-template-columns:repeat(3,minmax(0,1fr))}}
+  .pichips a,.pichips > li > span{display:block;min-width:0;padding:6px 7px;border-radius:8px;text-decoration:none}
+  .pichips a:hover{background:rgba(255,255,255,.06)}
+  .pichips b{display:block;font-size:12.5px;font-weight:700;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pichips span{display:block;font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:10px;letter-spacing:.06em;color:var(--muted2);
+    text-transform:uppercase;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pinote{margin:10px 2px 0;font-size:11px;color:var(--muted2);line-height:1.6}
   /* ── footer ── */
   footer{margin:22px 0 0;padding:18px 0 8px;border-top:1px solid var(--line2);color:var(--muted2);font-size:11.5px;line-height:1.7}
   footer b{color:var(--muted);font-weight:600}
@@ -692,6 +714,13 @@
     </div>
   </section>
 
+  <!-- 작품별 정적 페이지 목록 — scripts/build-pick-pages.mjs 가 이 두 표시 사이를 다시 채웁니다. -->
+  <nav class="pickindex" id="pickIndex" aria-label="작품별 페이지">
+    <div class="pihead"><b id="pickIndexTitle">작품별 페이지</b><a href="pick/" id="pickIndexAll">전체 보기 →</a></div>
+    <ul class="pichips" id="pickChips"><!-- pickindex:start --><li><a href="pick/avengers-doomsday/"><b>어벤져스: 둠스데이</b><span>Avengers: Doomsday</span></a></li><li><a href="pick/dune-part-three/"><b>듄: 파트 3</b><span>Dune: Part Three</span></a></li><li><a href="pick/jumanji-open-world/"><b>쥬만지: 오픈 월드</b><span>Jumanji: Open World</span></a></li><li><a href="pick/hyeonhok/"><b>현혹</b><span>Portraits of Delusion</span></a></li><li><a href="pick/ahsoka-season-2/"><b>아소카 시즌 2</b><span>Ahsoka — Season 2</span></a></li><li><a href="pick/second-signal/"><b>두번째 시그널</b><span>Signal — Season 2</span></a></li><li><a href="pick/great-escape-urban-legends/"><b>대탈출 : 도시괴담</b><span>The Great Escape: Urban Legends</span></a></li><li><a href="pick/the-substitute/"><b>대리수능</b><span>The Substitute</span></a></li><li><a href="pick/mission-cross-2/"><b>크로스 2</b><span>Mission: Cross 2</span></a></li><li><a href="pick/tantara/"><b>천천히 강렬하게</b><span>Tantara</span></a></li><li><a href="pick/the-blue-road/"><b>푸른길</b><span>The Blue Road</span></a></li><li><a href="pick/the-twilight-between-us/"><b>혼: 삼각의 시간</b><span>The Twilight Between Us</span></a></li><li><a href="pick/cliff-booth/"><b>클리프 부스의 더 뻔뻔한 모험</b><span>The Further Mis-Adventures of Cliff Booth</span></a></li><li><a href="pick/ray-gunn/"><b>레이 건</b><span>Ray Gunn</span></a></li><li><a href="pick/pride-and-prejudice/"><b>오만과 편견</b><span>Pride and Prejudice</span></a></li><li><a href="pick/jonbenet-ramsey/"><b>존베네 램지 살인 사건</b><span>The Murder of JonBenét Ramsey</span></a></li><li><a href="pick/quiztopia/"><b>국민 퀴즈</b><span>Quiztopia</span></a></li><li><a href="pick/emily-in-paris-final-season/"><b>에밀리, 파리에 가다: 마지막 시즌</b><span>Emily in Paris: The Final Season</span></a></li><li><a href="pick/culinary-class-wars-3/"><b>흑백요리사: 요리 계급 전쟁 시즌3</b><span>Culinary Class Wars: Season 3</span></a></li><li><a href="pick/the-take/"><b>더 테이크</b><span>The Take</span></a></li><li><a href="pick/blue-eye-samurai-season-2/"><b>푸른 눈의 사무라이 시즌 2</b><span>Blue Eye Samurai</span></a></li><li><a href="pick/sakamoto-days-2/"><b>사카모토 데이즈 시즌 2</b><span>SAKAMOTO DAYS</span></a></li><li><a href="pick/3-body-problem-season-2/"><b>삼체 시즌 2</b><span>3 Body Problem</span></a></li><li><a href="pick/ink/"><b>잉크</b><span>INK</span></a></li><li><a href="pick/narnia-magicians-nephew/"><b>나니아: 마법사의 조카</b><span>Narnia: The Magician&#39;s Nephew</span></a></li><li><a href="pick/the-one-piece/"><b>THE ONE PIECE</b><span>THE ONE PIECE</span></a></li><li><a href="pick/age-of-innocence/"><b>순수의 시대</b><span>The Age of Innocence</span></a></li><li><a href="pick/fight-for-84/"><b>파이트 포 84</b><span>Fight for &#39;84</span></a></li><li><a href="pick/kennedy/"><b>케네디</b><span>Kennedy</span></a></li><li><a href="pick/steel-ball-run/"><b>스틸 볼 런 조조의 기묘한 모험 4th–6th STAGE</b><span>STEEL BALL RUN: JoJo&#39;s Bizarre Adventure</span></a></li><!-- pickindex:end --></ul>
+    <p class="pinote" id="pickIndexNote">작품마다 공개일·줄거리·관전 포인트·공식 예고편을 한 페이지로 정리했습니다.</p>
+  </nav>
+
   <footer id="foot"></footer>
 </div>
 
@@ -754,6 +783,8 @@ const S = {
     stillAlt:"공식 예고편 이미지",
     vote:"나도 기대해요", voted:"기대 중",
     open:"자세히 보기",
+    pickPage:"작품 페이지에서 더 보기",
+    pickIndex:"작품별 페이지", pickIndexAll:"전체 보기", pickIndexNote:"작품마다 공개일·줄거리·관전 포인트·공식 예고편을 한 페이지로 정리했습니다.",
     upcoming:"개봉 예정", released:"공개 중", production:"제작 중", dday:"D-",
     synTitle:"줄거리", ptTitle:"관전 포인트", castTitle:"출연", metaTitle:"작품 정보",
     trailer:"공식 예고편 보기", noTrailer:"공식 예고편이 아직 공개되지 않았습니다.",
@@ -842,6 +873,8 @@ const S = {
     stillAlt:"official trailer still",
     vote:"I'm in", voted:"Counting on it",
     open:"View details",
+    pickPage:"Open the title page",
+    pickIndex:"Every title", pickIndexAll:"See all", pickIndexNote:"One page per title — release date, synopsis, viewing notes and the official trailer.",
     upcoming:"Coming soon", released:"Now streaming", production:"In production", dday:"D-",
     synTitle:"Synopsis", ptTitle:"Why watch", castTitle:"Cast", metaTitle:"Details",
     trailer:"Watch official trailer", noTrailer:"No official trailer has been released yet.",
@@ -922,6 +955,20 @@ const IMG = "posters/";
 /* Embeds only on a real website (YouTube blocks the mini-app's isolated page). */
 const CAN_EMBED = /^https?:$/.test(location.protocol) &&
   (/(^|\.)(github\.io|vercel\.app|netlify\.app)$/.test(location.hostname) || location.hostname==="localhost" || location.hostname==="127.0.0.1");
+/* 작품별 정적 페이지(/pick/<슬러그>/). scripts/build-pick-pages.mjs 의 SLUGS 와 같은 값입니다.
+   Vercel·GitHub Pages에는 pick/ 폴더가 함께 배포되고, 미니앱에는 없으므로 PICK_PAGES 로 갈라 씁니다. */
+const PICK_SLUG = {
+  doomsday:"avengers-doomsday", dune3:"dune-part-three", jumanji:"jumanji-open-world", hyeonhok:"hyeonhok",
+  ahsoka2:"ahsoka-season-2", signal2:"second-signal", daetalchul:"great-escape-urban-legends", daeri:"the-substitute",
+  cross2:"mission-cross-2", tantara:"tantara", blueroad:"the-blue-road", hon:"the-twilight-between-us",
+  cliff:"cliff-booth", raygunn:"ray-gunn", pride:"pride-and-prejudice", jonbenet:"jonbenet-ramsey",
+  quiztopia:"quiztopia", emilyparis:"emily-in-paris-final-season", ccw3:"culinary-class-wars-3", thetake:"the-take",
+  blueeye:"blue-eye-samurai-season-2", sakamoto:"sakamoto-days-2", threebody:"3-body-problem-season-2", ink:"ink",
+  narnia:"narnia-magicians-nephew", onepiece:"the-one-piece", ageinnocence:"age-of-innocence", fight84:"fight-for-84",
+  kennedy:"kennedy", jojo:"steel-ball-run"
+};
+const PICK_PAGES = CAN_EMBED;
+function pickHref(item){ return (PICK_PAGES && PICK_SLUG[item.id]) ? "pick/"+PICK_SLUG[item.id]+"/" : null; }
 const TITLES = [
 {
   id:"doomsday", poster:"doomsday", month:"dec", kind:"movie", dateISO:"2026-12-16", status:"upcoming", countries:["KR","US","GLOBAL"], platform:"theater",
@@ -2898,8 +2945,8 @@ function renderChrome(){
   const adz = $(".adzone"); if(adz) adz.setAttribute("aria-label", t("ad"));
   const flt = $(".filters"); if(flt) flt.setAttribute("aria-label", lang==="ko" ? "필터" : "Filters");
   const L = lang==="ko"
-    ? {about:"소개", terms:"이용약관", privacy:"개인정보처리방침", contact:"문의", nav:"사이트 안내"}
-    : {about:"About", terms:"Terms of Use", privacy:"Privacy Policy", contact:"Contact", nav:"Site information"};
+    ? {about:"소개", terms:"이용약관", privacy:"개인정보처리방침", contact:"문의", nav:"사이트 안내", works:"작품별 페이지"}
+    : {about:"About", terms:"Terms of Use", privacy:"Privacy Policy", contact:"Contact", nav:"Site information", works:"Every title"};
   $("#foot").innerHTML = `<p>${t("foot1")}</p><p>${t("foot2")}</p><p>${t("foot3")}</p>
     <p style="margin-top:10px;opacity:.75">Netflix · Media Center / Tudum · Disney+ Korea · TVING · ${lang==="ko"?"배급사 공식 채널":"distributor channels"} — <a href="https://media.netflix.com/ko/" target="_blank" rel="noopener">media.netflix.com</a></p>
     <nav class="footnav" aria-label="${L.nav}">
@@ -2907,7 +2954,25 @@ function renderChrome(){
       <a href="terms.html">${L.terms}</a>
       <a href="privacy.html">${L.privacy}</a>
       <a href="contact.html">${L.contact}</a>
+      ${PICK_PAGES ? `<a href="pick/">${L.works}</a>` : ""}
     </nav>`;
+  renderPickIndex();
+}
+
+/* ─────────────── 작품별 페이지 목록 ─────────────── */
+function renderPickIndex(){
+  const box = $("#pickIndex"); if(!box) return;
+  // 미니앱(오프라인)에는 pick/ 폴더가 함께 배포되지 않으므로 목록을 숨깁니다.
+  box.hidden = !PICK_PAGES;
+  if(!PICK_PAGES) return;
+  const ti = $("#pickIndexTitle"), al = $("#pickIndexAll"), note = $("#pickIndexNote"), chips = $("#pickChips");
+  if(ti) ti.textContent = t("pickIndex");
+  if(al) al.textContent = t("pickIndexAll") + " →";
+  if(note) note.textContent = t("pickIndexNote");
+  if(chips) chips.innerHTML = TITLES.map(x=>{
+    const L = x[lang];
+    return `<li><a href="${pickHref(x)}"><b>${escapeHtml(L.title)}</b><span>${escapeHtml(platLabel(platOf(x)))} · ${escapeHtml(shortDate(x))}</span></a></li>`;
+  }).join("");
 }
 
 function renderFilters(){
@@ -2956,6 +3021,11 @@ function cardHTML(item){
   const on = voted(item.id);
   const badgeCls = item.status==="production" ? " gold" : (item.status==="released" ? " past" : "");
   const whenTxt = (item.status==="production" || !item.dateISO) ? L.badge : shortDate(item);
+  const href = pickHref(item);
+  // 제목은 작품별 페이지로, 카드(썸네일·메타 줄)는 지금처럼 상세 시트로 갑니다.
+  const titleHTML = href
+    ? `<a class="ptitle" href="${href}">${L.title}</a>`
+    : `<span class="ptitle">${L.title}</span>`;
   return `
   <article class="card" data-id="${item.id}">
     <button class="poster" type="button" data-open="${item.id}" aria-label="${L.title} — ${t("open")}">
@@ -2964,18 +3034,18 @@ function cardHTML(item){
              sizes="(min-width:960px) 250px, (min-width:620px) 31vw, 46vw"
              alt="${L.title} — ${t("stillAlt")}" width="1280" height="720" loading="lazy" decoding="async">
       </span>
-      <span class="pmeta">
-        <span class="prow">
-          <span class="cflag" title="${ctyLabel(primaryCty(item))}">${COUNTRY_FLAG[primaryCty(item)]||"🌐"}</span>
-          ${platBadge(item)}
-          <span class="when${badgeCls}" title="${L.badge}">${whenTxt}</span>
-          <span class="sep" aria-hidden="true"></span>
-          <span class="kind">${kindLabel(item.kind)}</span>
-        </span>
-        <span class="ptitle">${L.title}</span>
-        <span class="psub">${L.sub}</span>
-      </span>
     </button>
+    <div class="pmeta" data-open="${item.id}">
+      <span class="prow">
+        <span class="cflag" title="${ctyLabel(primaryCty(item))}">${COUNTRY_FLAG[primaryCty(item)]||"🌐"}</span>
+        ${platBadge(item)}
+        <span class="when${badgeCls}" title="${L.badge}">${whenTxt}</span>
+        <span class="sep" aria-hidden="true"></span>
+        <span class="kind">${kindLabel(item.kind)}</span>
+      </span>
+      ${titleHTML}
+      <span class="psub">${L.sub}</span>
+    </div>
     <div class="cfoot">
       ${ytCardHTML(item)}
       <button class="likebtn" type="button" data-vote="${item.id}" aria-pressed="${on}" aria-label="${t("vote")}">
@@ -3000,6 +3070,8 @@ function renderGrid(){
     grid.innerHTML = list.map(cardHTML).join("");
     $$("[data-open]",grid).forEach(b=>b.onclick=()=>openSheet(b.dataset.open));
     $$("[data-vote]",grid).forEach(b=>b.onclick=()=>toggleVote(b.dataset.vote));
+    /* 제목 링크는 작품 페이지로 그대로 이동하고, 카드 클릭(상세 시트)과 겹치지 않게 합니다. */
+    $$("a.ptitle",grid).forEach(a=>a.onclick=(e)=>e.stopPropagation());
   }
 }
 
@@ -3292,6 +3364,7 @@ function openSheet(id){
     <div class="body">
       <h2 class="dtitle" id="dtitle">${L.title}</h2>
       <p class="dsub">${L.sub}</p>
+      ${pickHref(item) ? `<a class="picklink" href="${pickHref(item)}">${t("pickPage")} <span aria-hidden="true">→</span></a>` : ""}
 
       <dl class="metagrid">
         <div><dt>${t("metaDate")}</dt><dd>${L.release || L.badge}</dd></div>

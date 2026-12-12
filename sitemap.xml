@@ -1,10 +1,559 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://netflix-pick.vercel.app/</loc>
-    <lastmod>2026-12-11</lastmod>
+    <lastmod>2026-12-12</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/avengers-doomsday/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/avengers-doomsday/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/avengers-doomsday/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/avengers-doomsday/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/avengers-doomsday/en/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/avengers-doomsday/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/avengers-doomsday/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/avengers-doomsday/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/dune-part-three/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/dune-part-three/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/dune-part-three/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/dune-part-three/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/dune-part-three/en/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/dune-part-three/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/dune-part-three/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/dune-part-three/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/jumanji-open-world/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/jumanji-open-world/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/jumanji-open-world/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/jumanji-open-world/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/jumanji-open-world/en/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/jumanji-open-world/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/jumanji-open-world/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/jumanji-open-world/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/hyeonhok/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/hyeonhok/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/hyeonhok/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/hyeonhok/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/hyeonhok/en/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/hyeonhok/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/hyeonhok/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/hyeonhok/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/ahsoka-season-2/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/ahsoka-season-2/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/ahsoka-season-2/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/ahsoka-season-2/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/ahsoka-season-2/en/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/ahsoka-season-2/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/ahsoka-season-2/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/ahsoka-season-2/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/second-signal/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/second-signal/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/second-signal/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/second-signal/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/second-signal/en/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/second-signal/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/second-signal/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/second-signal/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/great-escape-urban-legends/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/great-escape-urban-legends/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/great-escape-urban-legends/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/great-escape-urban-legends/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/great-escape-urban-legends/en/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/great-escape-urban-legends/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/great-escape-urban-legends/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/great-escape-urban-legends/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/the-substitute/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/the-substitute/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/the-substitute/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/the-substitute/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/the-substitute/en/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/the-substitute/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/the-substitute/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/the-substitute/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/mission-cross-2/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/mission-cross-2/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/mission-cross-2/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/mission-cross-2/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/mission-cross-2/en/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/mission-cross-2/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/mission-cross-2/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/mission-cross-2/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/tantara/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/tantara/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/tantara/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/tantara/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/tantara/en/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/tantara/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/tantara/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/tantara/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/the-blue-road/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/the-blue-road/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/the-blue-road/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/the-blue-road/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/the-blue-road/en/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/the-blue-road/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/the-blue-road/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/the-blue-road/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/the-twilight-between-us/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/the-twilight-between-us/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/the-twilight-between-us/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/the-twilight-between-us/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/the-twilight-between-us/en/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/the-twilight-between-us/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/the-twilight-between-us/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/the-twilight-between-us/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/cliff-booth/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/cliff-booth/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/cliff-booth/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/cliff-booth/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/cliff-booth/en/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/cliff-booth/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/cliff-booth/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/cliff-booth/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/ray-gunn/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/ray-gunn/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/ray-gunn/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/ray-gunn/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/ray-gunn/en/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/ray-gunn/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/ray-gunn/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/ray-gunn/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/pride-and-prejudice/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/pride-and-prejudice/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/pride-and-prejudice/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/pride-and-prejudice/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/pride-and-prejudice/en/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/pride-and-prejudice/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/pride-and-prejudice/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/pride-and-prejudice/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/jonbenet-ramsey/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/jonbenet-ramsey/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/jonbenet-ramsey/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/jonbenet-ramsey/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/jonbenet-ramsey/en/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/jonbenet-ramsey/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/jonbenet-ramsey/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/jonbenet-ramsey/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/quiztopia/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/quiztopia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/quiztopia/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/quiztopia/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/quiztopia/en/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/quiztopia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/quiztopia/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/quiztopia/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/emily-in-paris-final-season/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/emily-in-paris-final-season/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/emily-in-paris-final-season/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/emily-in-paris-final-season/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/emily-in-paris-final-season/en/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/emily-in-paris-final-season/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/emily-in-paris-final-season/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/emily-in-paris-final-season/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/culinary-class-wars-3/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/culinary-class-wars-3/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/culinary-class-wars-3/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/culinary-class-wars-3/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/culinary-class-wars-3/en/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/culinary-class-wars-3/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/culinary-class-wars-3/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/culinary-class-wars-3/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/the-take/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/the-take/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/the-take/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/the-take/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/the-take/en/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/the-take/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/the-take/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/the-take/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/blue-eye-samurai-season-2/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/blue-eye-samurai-season-2/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/blue-eye-samurai-season-2/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/blue-eye-samurai-season-2/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/blue-eye-samurai-season-2/en/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/blue-eye-samurai-season-2/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/blue-eye-samurai-season-2/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/blue-eye-samurai-season-2/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/sakamoto-days-2/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/sakamoto-days-2/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/sakamoto-days-2/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/sakamoto-days-2/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/sakamoto-days-2/en/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/sakamoto-days-2/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/sakamoto-days-2/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/sakamoto-days-2/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/3-body-problem-season-2/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/3-body-problem-season-2/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/3-body-problem-season-2/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/3-body-problem-season-2/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/3-body-problem-season-2/en/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/3-body-problem-season-2/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/3-body-problem-season-2/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/3-body-problem-season-2/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/ink/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/ink/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/ink/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/ink/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/ink/en/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/ink/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/ink/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/ink/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/narnia-magicians-nephew/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/narnia-magicians-nephew/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/narnia-magicians-nephew/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/narnia-magicians-nephew/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/narnia-magicians-nephew/en/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/narnia-magicians-nephew/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/narnia-magicians-nephew/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/narnia-magicians-nephew/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/the-one-piece/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/the-one-piece/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/the-one-piece/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/the-one-piece/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/the-one-piece/en/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/the-one-piece/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/the-one-piece/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/the-one-piece/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/age-of-innocence/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/age-of-innocence/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/age-of-innocence/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/age-of-innocence/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/age-of-innocence/en/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/age-of-innocence/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/age-of-innocence/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/age-of-innocence/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/fight-for-84/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/fight-for-84/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/fight-for-84/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/fight-for-84/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/fight-for-84/en/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/fight-for-84/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/fight-for-84/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/fight-for-84/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/kennedy/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/kennedy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/kennedy/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/kennedy/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/kennedy/en/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/kennedy/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/kennedy/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/kennedy/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/steel-ball-run/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/steel-ball-run/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/steel-ball-run/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/steel-ball-run/"/>
+  </url>
+  <url>
+    <loc>https://netflix-pick.vercel.app/pick/steel-ball-run/en/</loc>
+    <lastmod>2026-12-12</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://netflix-pick.vercel.app/pick/steel-ball-run/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://netflix-pick.vercel.app/pick/steel-ball-run/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://netflix-pick.vercel.app/pick/steel-ball-run/"/>
   </url>
   <url>
     <loc>https://netflix-pick.vercel.app/about.html</loc>

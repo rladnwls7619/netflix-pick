@@ -34,7 +34,7 @@ terms.html          이용약관 (제휴·광고 고지, 관람평 규칙)
 contact.html        문의 (메일 안내·FAQ)
 privacy.html        개인정보처리방침 (AdSense 광고 쿠키 포함)
 ads.txt             AdSense 게시자 확인용 (google.com, pub-4403933447678778, DIRECT, ...)
-sitemap.xml         검색엔진 제출용 (5개 URL)
+sitemap.xml         검색엔진 제출용 (66개 URL — 메인 + /pick/ 목록 2개 + 작품 페이지 60개 + 정책 페이지 4개)
 stats.json          작품별 유튜브 예고편 videoId · 실제 좋아요 수 · 갱신 시각
 posters/            작품 이미지 (1280×720 원본 + 640×360 모바일용)
   cross2.jpg / cross2-640.jpg
@@ -42,7 +42,14 @@ posters/            작품 이미지 (1280×720 원본 + 640×360 모바일용)
   pride · jonbenet · quiztopia · thetake · blueeye · sakamoto · ccw3
   narnia · onepiece · ageinnocence · fight84 (같은 규칙)
   doomsday · dune3 · jumanji · hyeonhok · ahsoka2 · signal2 · daetalchul · daeri (2026-12-12 추가)
+pick/
+  <슬러그>/index.html            작품별 정적 페이지 (한국어)
+  <슬러그>/en/index.html         같은 작품의 English 페이지
+  index.html · en/index.html    작품 전체 목록
 scripts/
+  build-pick-pages.mjs       작품별 페이지 62개 + sitemap.xml 생성 (Node 20, 의존성 없음)
+  fetch-trailer-dates.py     공식 예고편 공개일 수집 → pick-trailer-dates.json
+  pick-trailer-dates.json    예고편 공개일 (VideoObject uploadDate)
   update-youtube-likes.mjs   유튜브 좋아요 수 수집 스크립트 (Node 20, 의존성 없음)
 .github/workflows/
   update-youtube-likes.yml   매일 00:00 UTC(= 09:00 KST) + 수동 실행
@@ -52,6 +59,37 @@ README.md
 
 빌드 도구도, 서버도 필요 없습니다. `index.html`을 열면 바로 동작합니다.
 (그래서 Pickle 앱의 미니앱 `apps/netflix-pick/index.html`과 **같은 파일**을 씁니다.)
+단, `pick/` 아래 작품별 페이지와 `sitemap.xml`은 `index.html`의 `TITLES`에서 만들어지는 **생성물**입니다 (아래 ‘작품별 페이지’ 참고).
+
+## 작품별 페이지 (/pick/)
+
+작품명으로 검색해 들어올 수 있도록, 작품마다 정적 HTML 페이지를 따로 두었습니다.
+JS 없이도 본문이 읽히고, 크롤러가 제목·줄거리·출연·예고편을 그대로 볼 수 있습니다.
+
+- 주소: `/pick/<슬러그>/` (한국어) · `/pick/<슬러그>/en/` (English) — 예) `/pick/avengers-doomsday/`, `/pick/hyeonhok/en/`
+- 들어가는 것: 작품명(한/영)·플랫폼·공개(개봉)일·장르·형식·연출/각본·출연·줄거리·관전 포인트 3개·공식 예고편과 실제 유튜브 좋아요·
+  추천 아이템·관련 작품 4편 링크·메인으로 돌아가는 링크
+- 머리말: `<title>`, `meta description`, canonical, `og:*`, `twitter:card`, 그리고 JSON-LD
+  (`Movie` 또는 `TVSeries` + 예고편 `VideoObject` + `BreadcrumbList` + `WebPage`)
+- 언어: 한국어 페이지를 기본(`x-default`)으로 두고 `/en/`에 영어 정적 사본을 함께 생성합니다.
+  두 페이지는 서로 `hreflang`(ko·en·x-default)으로 묶여 있고, sitemap에도 같은 관계를 적었습니다.
+  (메인 페이지처럼 JS로 언어를 바꾸는 방식은 크롤러가 한쪽 언어만 보게 되어, 작품 페이지는 정적 사본을 골랐습니다.)
+- canonical은 두 도메인 중 **운영 대표 도메인 `https://netflix-pick.vercel.app`** 하나로 통일했습니다.
+  GitHub Pages(`rladnwls7619.github.io/netflix-pick`)도 같은 파일을 그대로 서빙하지만, 검색엔진에는 Vercel 주소만 정본으로 알립니다.
+- 메인 페이지의 카드 제목·상세 시트의 ‘작품 페이지에서 더 보기’·하단 ‘작품별 페이지’ 목록이 이 페이지로 연결됩니다.
+  (달력·순위 행은 지금처럼 상세 시트를 열고, 시트 안의 링크로 작품 페이지에 갑니다.)
+
+### 생성·갱신
+
+```bash
+node scripts/build-pick-pages.mjs      # 작품 페이지 62개 + index.html의 정적 목록 + sitemap.xml
+python3 scripts/fetch-trailer-dates.py  # (새 예고편이 생겼을 때만) 공개일 수집
+```
+
+- 작품을 추가·수정하면 `TITLES`를 고친 뒤 위 스크립트를 한 번 돌립니다.
+  새 작품은 `scripts/build-pick-pages.mjs`의 `SLUGS`에 슬러그를 한 줄 추가해야 합니다(빠뜨리면 스크립트가 알려 줍니다).
+- 스크립트는 내용이 바뀐 페이지만 다시 쓰고, 바뀌지 않은 페이지의 `lastmod`는 그대로 둡니다.
+- 예고편 좋아요 수는 `stats.json`(매일 09:00 갱신)을 읽어 페이지에 넣습니다. 숫자를 새로 반영하려면 스크립트를 다시 돌립니다.
 
 ## 로컬에서 보기
 

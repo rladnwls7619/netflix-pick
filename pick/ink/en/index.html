@@ -140,6 +140,11 @@ footer a:hover{border-bottom-color:rgba(255,255,255,.35)}
   article{max-width:880px}
   h1{font-size:50px}
 }
+@media(max-width:520px){
+  /* 좁은 화면에서는 배지가 두 줄로 접히므로, 썸네일에 박힌 글자가 비치지 않게 그라데이션을 더 짙게 */
+  .hero .shade{background:linear-gradient(180deg,rgba(11,11,15,.02) 24%,rgba(11,11,15,.86) 66%,rgba(11,11,15,.97))}
+  .hero .badges{gap:6px;bottom:12px;left:12px;right:12px}
+}
 @media(max-width:420px){
   .wrap{padding:0 14px}
   .good{grid-template-columns:minmax(0,1fr)}

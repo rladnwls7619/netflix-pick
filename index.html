@@ -475,6 +475,29 @@
   .viewtabs{display:flex;gap:5px;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:999px;padding:4px;margin:0 0 8px}
   .viewtabs button{flex:1;appearance:none;border:0;background:transparent;color:var(--muted);font:700 12.5px/1 Pretendard,sans-serif;padding:10px 8px;border-radius:999px;cursor:pointer;transition:.18s;white-space:nowrap}
   .viewtabs button[aria-pressed="true"]{background:var(--red);color:#fff;box-shadow:0 6px 18px rgba(229,9,20,.38)}
+  /* ── 검색 (필터 줄 안의 슬림한 한 줄) ── */
+  .searchbar{display:flex;align-items:center;gap:8px;min-width:0;height:38px;margin:0 0 8px;padding:0 8px 0 12px;
+    background:rgba(255,255,255,.045);border:1px solid var(--line);border-radius:999px;transition:border-color .18s,background .18s}
+  .searchbar:focus-within{border-color:rgba(255,255,255,.32);background:rgba(255,255,255,.08)}
+  .searchbar .sic{width:15px;height:15px;flex:0 0 auto;color:var(--muted)}
+  .searchbar input{flex:1 1 auto;min-width:0;appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--text);
+    font:500 13px/1.2 Pretendard,sans-serif;padding:0;outline:none}
+  .searchbar input::placeholder{color:var(--muted2);opacity:1}
+  .searchbar input::-webkit-search-cancel-button,.searchbar input::-webkit-search-decoration{display:none}
+  .searchbar .scount{flex:0 0 auto;font:600 11.5px/1 'Barlow Condensed',Pretendard,sans-serif;letter-spacing:.04em;color:var(--muted);white-space:nowrap}
+  .searchbar .sclear{flex:0 0 auto;display:none;align-items:center;justify-content:center;width:21px;height:21px;padding:0;border:0;border-radius:50%;
+    background:rgba(255,255,255,.15);color:var(--text);font:400 15px/1 Pretendard,sans-serif;cursor:pointer;transition:background .15s}
+  .searchbar .sclear:hover{background:rgba(255,255,255,.28)}
+  .searchbar[data-fill="1"] .sclear{display:inline-flex}
+  @media(max-width:400px){ .searchbar{height:36px;padding-left:10px;gap:7px} .searchbar input{font-size:12.5px} }
+  /* 검색 중에는 카드가 나타나는 애니메이션을 끕니다(한 글자 칠 때마다 깜빡이지 않게) */
+  .grid[data-live="1"] .card{animation:none}
+  .sempty{grid-column:1/-1;padding:38px 6px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:8px}
+  .sempty b{font-size:15px;font-weight:700;color:var(--text)}
+  .sempty span{font-size:12.5px;color:var(--muted2);max-width:34ch;line-height:1.5}
+  .sempty button{margin-top:6px;appearance:none;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--text);
+    font:600 12.5px/1 Pretendard,sans-serif;padding:9px 15px;border-radius:999px;cursor:pointer;transition:.15s}
+  .sempty button:hover{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.26)}
   .chip.cty{padding-left:12px}
 
   /* ── 순위 대시보드 ── */
@@ -664,6 +687,13 @@
       <button type="button" data-view="cal" role="tab" aria-pressed="false">📅 <span id="tabCal">달력</span></button>
       <button type="button" data-view="rank" role="tab" aria-pressed="false">🏆 <span id="tabRank">인기 순위</span></button>
     </div>
+    <div class="searchbar" id="searchBar" role="search" data-fill="0">
+      <svg class="sic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.6-3.6"/></svg>
+      <input id="searchInput" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" autocapitalize="off" spellcheck="false"
+             aria-controls="grid" aria-label="작품 검색" placeholder="작품명·배우·장르 검색">
+      <span class="scount" id="searchCount" aria-live="polite" hidden></span>
+      <button class="sclear" type="button" id="searchClear" aria-label="검색어 지우기">×</button>
+    </div>
     <div class="chiprow" id="platformRow"></div>
     <div class="chiprow" id="countryRow"></div>
     <div class="chiprow" id="monthRow"></div>
@@ -809,6 +839,8 @@ const S = {
     foot3:"<b>안내</b> · 줄거리와 관전 포인트는 공개된 작품 정보를 바탕으로 직접 정리한 큐레이션입니다.",
     monthNov:"2026.11", monthDec:"2026.12", monthJan:"2027.01", monthSoon:"제작 중", soonBadge:"COMING",
     tabGrid:"작품", tabRank:"인기 순위", tabCal:"달력",
+    searchPh:"작품명·배우·장르 검색", searchAria:"작품 검색", searchClear:"검색어 지우기",
+    searchEmpty:"검색 결과가 없어요", searchEmptyHint:"작품명이나 배우 이름을 다르게 적거나 검색어를 지워 보세요.", searchReset:"검색어 초기화",
     calToday:"이번 달", calPrev:"이전 달", calNext:"다음 달",
     calTba:"공개일 미정", calTbaNote:"아직 공개일을 발표하지 않은 작품입니다. 날짜가 나오면 그 달 달력에 바로 올라갑니다.",
     calEmpty:"이 달에는 아직 공개 확정된 작품이 없습니다.", calLineup:"이 달 공개",
@@ -899,6 +931,8 @@ const S = {
     foot3:"<b>Note</b> · Synopses and viewing notes are original curation based on published title information.",
     monthNov:"Nov 2026", monthDec:"Dec 2026", monthJan:"Jan 2027", monthSoon:"In production", soonBadge:"COMING",
     tabGrid:"Titles", tabRank:"Rankings", tabCal:"Calendar",
+    searchPh:"Search titles, cast, genres", searchAria:"Search titles", searchClear:"Clear search",
+    searchEmpty:"No matching titles found", searchEmptyHint:"Try a different title or actor, or clear the search.", searchReset:"Clear search",
     calToday:"This month", calPrev:"Previous month", calNext:"Next month",
     calTba:"Release date TBA", calTbaNote:"No release date announced yet. They move onto the calendar as soon as one is dated.",
     calEmpty:"No confirmed releases this month yet.", calLineup:"Out this month",
@@ -2105,6 +2139,7 @@ function setUrlLang(v){
 let lang = (urlLang() || LS.get("np_lang","ko"))==="en" ? "en" : "ko";
 let fMonth = "all", fKind = "all", fCountry = "all", fPlat = "all";
 let view = "grid", rankTab = "user";
+let q = "", qToks = [];          // 검색어와, 대소문자·문장부호를 걷어낸 검색 토큰
 let currentId = null;
 
 const $ = (s,el=document)=>el.querySelector(s);
@@ -2904,10 +2939,66 @@ function inCountry(item){
   return cs.indexOf(fCountry) >= 0;
 }
 function filterList(){
-  return TITLES.filter(x=>inCountry(x) && inMonth(x) && inKind(x) && inPlat(x));
+  const list = TITLES.filter(x=>inQuery(x) && inCountry(x) && inMonth(x) && inKind(x) && inPlat(x));
+  if(!qToks.length) return list;
+  // 검색 중에는 제목·출연진이 맞은 작품을 앞으로 (점수가 같으면 데이터 순서 그대로)
+  return list.map(x=>({x, s:queryScore(x)})).sort((a,b)=> b.s - a.s).map(r=>r.x);
+}
+
+/* ─────────────── 검색 ───────────────
+   한·영 제목과 부제, 출연진, 장르, 줄거리, 플랫폼 이름을 한 문자열로 모아 두고
+   띄어 쓴 단어가 모두 들어 있으면 맞는 작품으로 봅니다(대소문자 무시, 앞뒤 공백·문장부호 무시). */
+function normText(s){
+  // 글자·숫자(영문·한글·가나·한자)만 남기고 나머지 문장부호·기호는 공백으로 — "어벤져스: 둠스데이"와 "어벤져스 둠스데이"를 같게 봅니다.
+  return String(s==null?"":s).toLowerCase().normalize("NFKC")
+    .replace(/[^0-9a-z_\u00c0-\u024f\u1100-\u11ff\u3130-\u318f\uac00-\ud7a3\u3040-\u30ff\u4e00-\u9fff]+/g," ")
+    .replace(/\s+/g," ").trim();
+}
+const IDX = {};
+function idxOf(item){
+  if(!IDX[item.id]){
+    const T = [], C = [], G = [], S = [];
+    ["ko","en"].forEach(l=>{
+      const L = item[l]; if(!L) return;
+      T.push(L.title, L.sub);
+      G.push(L.genre || "");
+      S.push(L.syn || "", L.badge || "");
+      (L.cast || []).forEach(c=>C.push(c));
+    });
+    const p = platMeta(platOf(item));
+    const t = normText(T.join(" ")), c = normText(C.join(" ")), g = normText(G.join(" "));
+    IDX[item.id] = { t, c, g, hay: [t, c, g, normText(S.join(" ")), normText(p.ko + " " + p.en + " " + p.tag)].join(" ") };
+  }
+  return IDX[item.id];
+}
+function hayOf(item){ return idxOf(item).hay; }
+function setQuery(v){
+  q = String(v==null?"":v);
+  const n = normText(q);
+  qToks = n ? n.split(" ") : [];
+}
+function inQuery(item){
+  if(!qToks.length) return true;
+  const hay = hayOf(item);
+  return qToks.every(tk=>hay.indexOf(tk) >= 0);
+}
+/* 제목 > 출연진 > 장르 > 줄거리 순으로 무게를 주어, 검색어가 제목에 있는 작품이 먼저 오게 합니다. */
+function queryScore(item){
+  if(!qToks.length) return 0;
+  const ix = idxOf(item);
+  let s = 0;
+  for(const tk of qToks){
+    if(ix.t.indexOf(tk) >= 0) s += 8;
+    else if(ix.c.indexOf(tk) >= 0) s += 4;
+    else if(ix.g.indexOf(tk) >= 0) s += 2;
+    else s += 1;
+  }
+  if(ix.t.replace(/ /g,"").indexOf(qToks.join("")) === 0) s += 6;   // 제목이 검색어로 시작
+  return s;
 }
 function scopeLabel(){
   const parts = [];
+  if(qToks.length) parts.push("“" + q.trim() + "”");   // 검색 중이면 지금 보고 있는 조건에 검색어도 적습니다.
   if(fPlat!=="all") parts.push(platLabel(fPlat));
   parts.push(ctyLabel(fCountry));
   if(fMonth!=="all") parts.push(monthLabel(fMonth));
@@ -2995,10 +3086,13 @@ function renderPickIndex(){
 }
 
 function renderFilters(){
-  const cBase = TITLES.filter(x=>inMonth(x) && inKind(x) && inPlat(x));
-  const mBase = TITLES.filter(x=>inCountry(x) && inKind(x) && inPlat(x));
-  const kBase = TITLES.filter(x=>inCountry(x) && inMonth(x) && inPlat(x));
-  const pBase = TITLES.filter(x=>inCountry(x) && inMonth(x) && inKind(x));
+  // 칩 줄 innerHTML을 다시 그리면 가로 스크롤 위치가 처음으로 되돌아가므로 저장했다가 되돌립니다.
+  const rowSels = ["#platformRow","#countryRow","#monthRow","#kindRow"];
+  const rowScroll = rowSels.map(s=>{ const el = $(s); return el ? el.scrollLeft : 0; });
+  const cBase = TITLES.filter(x=>inQuery(x) && inMonth(x) && inKind(x) && inPlat(x));
+  const mBase = TITLES.filter(x=>inQuery(x) && inCountry(x) && inKind(x) && inPlat(x));
+  const kBase = TITLES.filter(x=>inQuery(x) && inCountry(x) && inMonth(x) && inPlat(x));
+  const pBase = TITLES.filter(x=>inQuery(x) && inCountry(x) && inMonth(x) && inKind(x));
   const plats = [{k:"all", l:t("pAll"), n:pBase.length}].concat(PLATFORMS.map(p=>({
     k:p.k, l:platLabel(p.k), n:pBase.filter(x=>platOf(x)===p.k).length
   })));
@@ -3033,6 +3127,25 @@ function renderFilters(){
   $("#tabCal").textContent = t("tabCal");
   $("#tabRank").textContent = t("tabRank");
   $$("#viewTabs button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.view===view)));
+  rowSels.forEach((s,i)=>{ const el = $(s); if(el) el.scrollLeft = rowScroll[i]; });
+  renderSearch();
+}
+
+/* 검색창의 문구·개수·지우기 버튼을 지금 언어와 검색어에 맞춥니다(입력 중인 값은 건드리지 않습니다). */
+function renderSearch(){
+  const si = $("#searchInput"); if(!si) return;
+  si.placeholder = t("searchPh");
+  si.setAttribute("aria-label", t("searchAria"));
+  if(si.value !== q) si.value = q;
+  const bar = $("#searchBar");
+  if(bar) bar.dataset.fill = qToks.length ? "1" : "0";
+  const clr = $("#searchClear"); if(clr) clr.setAttribute("aria-label", t("searchClear"));
+  const cnt = $("#searchCount");
+  if(cnt){
+    const n = filterList().length;
+    cnt.hidden = !qToks.length;
+    cnt.textContent = !qToks.length ? "" : (lang==="ko" ? n + "편" : n + (n===1 ? " match" : " matches"));
+  }
 }
 
 function cardHTML(item){
@@ -3083,8 +3196,17 @@ function renderGrid(){
   if(grid) grid.hidden = isRank || isCal;
   if(isRank){ renderRanking(); return; }
   if(isCal){ renderCalendar(); return; }
+  if(grid) grid.dataset.live = qToks.length ? "1" : "0";
   if(!list.length){
-    grid.innerHTML = `<div style="grid-column:1/-1;padding:34px 0;text-align:center;color:var(--muted2);font-size:13px">${lang==="ko"?"해당 조건의 작품이 없습니다.":"No titles match this filter."}</div>`;
+    grid.innerHTML = qToks.length
+      ? `<div class="sempty">
+           <b>${t("searchEmpty")}</b>
+           <span>“${escapeHtml(q.trim())}” — ${t("searchEmptyHint")}</span>
+           <button type="button" data-searchreset>${t("searchReset")}</button>
+         </div>`
+      : `<div style="grid-column:1/-1;padding:34px 0;text-align:center;color:var(--muted2);font-size:13px">${lang==="ko"?"해당 조건의 작품이 없습니다.":"No titles match this filter."}</div>`;
+    const rb = $("[data-searchreset]", grid);
+    if(rb) rb.onclick = ()=> clearSearch();
   } else {
     grid.innerHTML = list.map(cardHTML).join("");
     $$("[data-open]",grid).forEach(b=>b.onclick=()=>openSheet(b.dataset.open));
@@ -3139,7 +3261,7 @@ function renderCalendar(){
   const wrap = $("#calView");
   if(!wrap) return;
   if(!calReady) initCalCursor();
-  const base = TITLES.filter(x=>inCountry(x) && inKind(x));
+  const base = TITLES.filter(x=>inQuery(x) && inCountry(x) && inKind(x));
   const mKey = `${calY}-${pad2(calM+1)}`;
   const inThis = base.filter(x=>x.dateISO && x.dateISO.slice(0,7)===mKey)
     .sort((a,b)=>a.dateISO.localeCompare(b.dateISO));
@@ -3188,7 +3310,7 @@ function renderCalendar(){
   lineup.innerHTML = inThis.length
     ? `<span class="cllab">${t("calLineup")}</span>` + inThis.map(x=>
         `<button class="cline" type="button" data-open="${x.id}" aria-label="${escapeHtml(x[lang].title)} — ${t("open")}"><b>${x.dateISO.slice(5,7)}.${x.dateISO.slice(8,10)}</b><span class="rkplat ${platOf(x)}">${platTag(platOf(x))}</span><i>${escapeHtml(x[lang].title)}</i></button>`).join("")
-    : `<span class="clempty">${t("calEmpty")}</span>`;
+    : `<span class="clempty">${qToks.length ? t("searchEmpty") : t("calEmpty")}</span>`;
 
   const tba = base.filter(x=>!x.dateISO).sort((a,b)=> (a.status==="production"?0:1)-(b.status==="production"?0:1));
   const tbaBox = $("#calTba");
@@ -3257,15 +3379,15 @@ function renderRanking(){
 
   const scope = $("#rankScope");
   if(scope){
-    scope.innerHTML = `<span>${t("rankScopeFilter")}: <b>${escapeHtml(scopeLabel())}</b> · ${base.length}${lang==="ko"?t("rankCount"):" "+t("rankCount")}</span>
+    scope.innerHTML = `<span>${t("rankScopeFilter")}: <b>${escapeHtml(scopeLabel())}</b> · ${base.length}${lang==="ko" ? t("rankCount") : " " + (base.length===1 ? "title" : t("rankCount"))}</span>
       <button type="button" data-rankall>${t("rankAll")}</button>`;
     const btn = $("[data-rankall]", scope);
-    if(btn) btn.onclick = ()=>{ fCountry="all"; fMonth="all"; fKind="all"; fPlat="all"; renderFilters(); renderGrid(); };
+    if(btn) btn.onclick = ()=>{ fCountry="all"; fMonth="all"; fKind="all"; fPlat="all"; clearSearch(); };
   }
 
   const body = $("#rankBody");
   if(!rows.length){
-    body.innerHTML = `<div class="rankempty"><b>${t("rankEmpty")}</b></div>`;
+    body.innerHTML = `<div class="rankempty"><b>${qToks.length ? t("searchEmpty") : t("rankEmpty")}</b></div>`;
   } else {
     body.innerHTML = (allZero ? `<div class="rankempty"><b>${t("rankZeroTitle")}</b>${t("rankZero")}</div>` : "")
       + `<ol class="ranklist">${rows.map((r,i)=>rankRowHTML(r.x, i, r.v, max, isYt)).join("")}</ol>`;
@@ -3474,6 +3596,32 @@ $$(".lang button").forEach(b=>{
     if(notifOpen()) renderNotif();
   };
 });
+/* ─────────────── 검색창 ─────────────── */
+function clearSearch(refocus){
+  const si = $("#searchInput");
+  if(si){ si.value = ""; if(refocus) si.focus({preventScroll:true}); }
+  setQuery("");
+  renderFilters();
+  renderGrid();
+}
+(function bindSearch(){
+  const si = $("#searchInput");
+  if(si){
+    si.addEventListener("input", ()=>{
+      if(si.value === q) return;
+      setQuery(si.value);
+      renderFilters();   // 칩 개수와 검색 결과 수를 함께 갱신
+      renderGrid();      // 입력하는 즉시 목록·순위·달력에 반영
+    });
+    si.addEventListener("keydown", e=>{
+      if(e.isComposing) return;   // 한글 조합 중 Enter로 마지막 글자가 날아가지 않게
+      if(e.key === "Escape" && q){ e.preventDefault(); clearSearch(true); }
+      if(e.key === "Enter"){ e.preventDefault(); si.blur(); }
+    });
+  }
+  const clr = $("#searchClear");
+  if(clr) clr.onclick = ()=> clearSearch(true);
+})();
 $$("#viewTabs button").forEach(b=>{
   b.onclick = ()=>{
     view = b.dataset.view;

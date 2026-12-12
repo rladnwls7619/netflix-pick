@@ -181,8 +181,8 @@ const dateLabel = (item) => {
   return { ko, en };
 };
 const kindWord = (item, lang) => {
-  if (item.kind === "movie") return lang === "ko" ? "영화" : "film";
-  return lang === "ko" ? "시리즈" : "series";
+  if (item.kind === "movie") return lang === "ko" ? "영화" : "Film";
+  return lang === "ko" ? "시리즈" : "Series";
 };
 
 /* ─────────────── 관련 작품 ─────────────── */
@@ -618,7 +618,8 @@ function buildJsonLd(item, lang, { canonical, altKo, altEn, ogImage, upDate }) {
       embedUrl: `https://www.youtube.com/embed/${vid}`,
       inLanguage: lang === "ko" ? "ko-KR" : "en-US",
     };
-    if (upDate) entity.trailer.uploadDate = upDate;
+    // 날짜만 알기 때문에 시각은 00:00(KST)로 둡니다 — Search Console이 요구하는 시간대 포함 형식.
+    if (upDate) entity.trailer.uploadDate = `${upDate}T00:00:00+09:00`;
     if (yt.likes != null) {
       entity.trailer.interactionStatistic = {
         "@type": "InteractionCounter",

@@ -36,6 +36,7 @@ terms.html          이용약관 (제휴·광고 고지, 관람평 규칙)
 contact.html        문의 (메일 안내·FAQ)
 privacy.html        개인정보처리방침 (AdSense 광고 쿠키 포함)
 ads.txt             AdSense 게시자 확인용 (google.com, pub-4403933447678778, DIRECT, ...)
+google4c36ad31c436e150.html  Google Search Console 소유 확인 파일 (네이버 서치어드바이저는 index.html <head>의 naver-site-verification 메타태그)
 sitemap.xml         검색엔진 제출용 (66개 URL — 메인 + /pick/ 목록 2개 + 작품 페이지 60개 + 정책 페이지 4개)
 stats.json          작품별 유튜브 예고편 videoId · 실제 좋아요 수 · 갱신 시각
 posters/            작품 이미지 (1280×720 원본 + 640×360 모바일용)

@@ -145,10 +145,10 @@
     .cfoot{gap:7px;padding:9px 10px 11px}
     .likebtn{padding:6px 9px;font-size:10.5px}
     .badge{font-size:9.5px;padding:2px 6px;letter-spacing:.08em}
-    .prow{gap:5px;margin:0 0 6px}
-    .prow .badge.plat{font-size:9px;padding:2px 4px;letter-spacing:.06em}
-    .prow .when{font-size:10.5px}
-    .prow .kind{font-size:9px;letter-spacing:.08em}
+    .prow{gap:4px;margin:0 0 6px}
+    .prow .badge.plat{font-size:9px;padding:2px 4px;letter-spacing:.04em}
+    .prow .when{font-size:10px}
+    .prow .kind{font-size:8.5px;letter-spacing:.06em}
     .prow .cflag{font-size:10.5px}
     .pmeta{padding:9px 10px 0}
     .ytstat b{font-size:14px}
@@ -2952,6 +2952,7 @@ function cardHTML(item){
   const L = item[lang];
   const on = voted(item.id);
   const badgeCls = item.status==="production" ? " gold" : (item.status==="released" ? " past" : "");
+  const whenTxt = (item.status==="production" || !item.dateISO) ? L.badge : shortDate(item);
   return `
   <article class="card" data-id="${item.id}">
     <button class="poster" type="button" data-open="${item.id}" aria-label="${L.title} — ${t("open")}">
@@ -2964,7 +2965,7 @@ function cardHTML(item){
         <span class="prow">
           <span class="cflag" title="${ctyLabel(primaryCty(item))}">${COUNTRY_FLAG[primaryCty(item)]||"🌐"}</span>
           ${platBadge(item)}
-          <span class="when${badgeCls}">${L.badge}</span>
+          <span class="when${badgeCls}" title="${L.badge}">${whenTxt}</span>
           <span class="sep" aria-hidden="true"></span>
           <span class="kind">${kindLabel(item.kind)}</span>
         </span>

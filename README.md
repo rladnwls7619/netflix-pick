@@ -6,7 +6,7 @@
 - **라이브 사이트**
   - https://netflix-pick.vercel.app (Vercel · 프로젝트 `netflix-pick` · main 푸시 시 자동 배포)
   - https://rladnwls7619.github.io/netflix-pick/ (GitHub Pages · 같은 파일, 백업용)
-- **현재 수록작(2026년 11월 ~ 2027년 6월, 20편)**
+- **현재 수록작(2026년 11월 ~ 2027년 6월, 22편)**
   - 🇰🇷 대한민국: 크로스 2 · 천천히 강렬하게 · 푸른길 · 혼: 삼각의 시간 · 흑백요리사: 요리 계급 전쟁 시즌3
   - 🇺🇸 미국: 클리프 부스의 더 뻔뻔한 모험 · 레이 건 · 오만과 편견 · 존베네 램지 살인 사건 · 더 테이크 · 푸른 눈의 사무라이 시즌 2 · 삼체 시즌 2 · 잉크(INK) · 나니아: 마법사의 조카 · 순수의 시대 · 파이트 포 84
   - 🇯🇵 일본: 국민 퀴즈(Quiztopia) · 사카모토 데이즈 시즌 2 · THE ONE PIECE · 스틸 볼 런 조조의 기묘한 모험 4th–6th STAGE
@@ -76,7 +76,7 @@ python3 -m http.server 8000
 ## 유튜브 좋아요 수 자동 갱신
 
 - `stats.json`의 `titles[작품ID]`에 `videoId`·`likes`·`updatedAt`이 들어 있습니다. 예고편이 없는 작품은 `null`.
-  현재 20편 중 17편이 예고편을 갖고 있고(혼: 삼각의 시간, 순수의 시대, 파이트 포 84는 예고편 미공개), 스크립트가 그 17편을 모두 갱신합니다.
+  현재 22편 중 19편이 예고편을 갖고 있고(혼: 삼각의 시간, 순수의 시대, 파이트 포 84는 예고편 미공개), 스크립트가 그 17편을 모두 갱신합니다.
   `scripts/update-youtube-likes.mjs`(node)와 같은 동작의 `scripts/update-youtube-likes.py`(python3)가 함께 있습니다 — node가 없는 실행 환경에서는 python3 판을 씁니다.
 - `.github/workflows/update-youtube-likes.yml`이 **매일 00:00 UTC(09:00 KST)** 에 `scripts/update-youtube-likes.mjs`를 돌려
   유튜브 시청 페이지의 실제 좋아요 수를 다시 읽고, 값이 바뀌면 `stats.json`을 커밋합니다(수동 실행 `workflow_dispatch`도 있음).

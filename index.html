@@ -2977,9 +2977,13 @@ function renderChrome(){
 /* ─────────────── 작품별 페이지 목록 ─────────────── */
 function renderPickIndex(){
   const box = $("#pickIndex"); if(!box) return;
-  // 미니앱(오프라인)에는 pick/ 폴더가 함께 배포되지 않으므로 목록을 숨깁니다.
+  // 미니앱(오프라인)에는 pick/ 폴더가 함께 배포되지 않으므로 목록을 숨기고, 남은 링크도 지웁니다.
   box.hidden = !PICK_PAGES;
-  if(!PICK_PAGES) return;
+  if(!PICK_PAGES){
+    const c = $("#pickChips"); if(c) c.innerHTML = "";
+    const a = $("#pickIndexAll"); if(a) a.removeAttribute("href");
+    return;
+  }
   const ti = $("#pickIndexTitle"), al = $("#pickIndexAll"), note = $("#pickIndexNote"), chips = $("#pickChips");
   if(ti) ti.textContent = t("pickIndex");
   if(al) al.textContent = t("pickIndexAll") + " →";

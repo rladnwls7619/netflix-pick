@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://netflix-pick.vercel.app/sitemap.xml
+Sitemap: https://thepicklist.vercel.app/sitemap.xml

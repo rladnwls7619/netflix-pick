@@ -9,9 +9,9 @@
 <meta property="og:site_name" content="PICKLIST">
 <meta property="og:title" content="PICKLIST — 넷플릭스·디즈니+·티빙·극장 기대작 30편">
 <meta property="og:description" content="어벤져스: 둠스데이·듄: 파트 3(12.16), 현혹(1.6), 아소카 시즌2(1.20), 두번째 시그널(12.7)까지 — 플랫폼별로 골라 달력으로 공개일을 훑고, 좋아요 순위로 나란히 비교하세요.">
-<meta property="og:url" content="https://netflix-pick.vercel.app/">
-<meta property="og:image" content="https://netflix-pick.vercel.app/posters/doomsday.jpg">
-<link rel="canonical" href="https://netflix-pick.vercel.app/">
+<meta property="og:url" content="https://thepicklist.vercel.app/">
+<meta property="og:image" content="https://thepicklist.vercel.app/posters/doomsday.jpg">
+<link rel="canonical" href="https://thepicklist.vercel.app/">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23E50914'/%3E%3Ctext x='32' y='46' font-family='Helvetica,Arial' font-size='38' font-weight='bold' fill='%23fff' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
 <style>
@@ -844,7 +844,7 @@ const S = {
     plsLoginLike:"구글 로그인하면 ‘나도 기대해요’가 저장되고 모두의 숫자에 더해져요.",
     plsLoginComment:"구글 로그인하면 관람평이 모든 방문자에게 보여요.",
     sendAs:"님으로 등록", saving:"저장 중…", saved:"등록했어요", removed:"삭제했어요", failMsg:"잠시 후 다시 시도해 주세요.",
-    del:"삭제", delConfirm:"이 관람평을 삭제할까요?", openWeb:"웹 버전(netflix-pick.vercel.app)에서 로그인할 수 있어요.",
+    del:"삭제", delConfirm:"이 관람평을 삭제할까요?", openWeb:"웹 버전(thepicklist.vercel.app)에서 로그인할 수 있어요.",
     viewTitle:"작품 보기", voteOn:"‘기대해요’에 담았어요", voteOff:"‘기대해요’에서 뺐어요",
     loginFailed:"구글 로그인이 완료되지 않았어요. 다시 시도해 주세요.",
     justNow:"방금", minAgo:"분 전", hourAgo:"시간 전", dayAgo:"일 전",
@@ -934,7 +934,7 @@ const S = {
     plsLoginLike:"Sign in with Google to save your pick and add it to everyone's count.",
     plsLoginComment:"Sign in with Google so your review shows for every visitor.",
     sendAs:"— posting as", saving:"Saving…", saved:"Posted", removed:"Deleted", failMsg:"Please try again in a moment.",
-    del:"Delete", delConfirm:"Delete this review?", openWeb:"Sign in on the web version (netflix-pick.vercel.app).",
+    del:"Delete", delConfirm:"Delete this review?", openWeb:"Sign in on the web version (thepicklist.vercel.app).",
     viewTitle:"View title", voteOn:"Added to your picks", voteOff:"Removed from your picks",
     loginFailed:"Google sign-in didn't complete. Please try again.",
     justNow:"just now", minAgo:"m ago", hourAgo:"h ago", dayAgo:"d ago",
@@ -2087,7 +2087,22 @@ const LS = {
   getJSON(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d; }catch(e){ return d; } },
   setJSON(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)); }catch(e){} }
 };
-let lang = (LS.get("np_lang","ko")==="en") ? "en" : "ko";
+/* ?lang=en / ?lang=ko 로 들어오면 그 언어로 시작합니다(영문 홍보 링크용). 없으면 저장된 값. */
+function urlLang(){
+  try{
+    const v = new URLSearchParams(location.search).get("lang");
+    return (v==="en"||v==="ko") ? v : null;
+  }catch(e){ return null; }
+}
+function setUrlLang(v){
+  try{
+    const u = new URL(location.href);
+    if(!u.searchParams.has("lang")) return;          // 언어 파라미터로 들어온 경우에만 주소를 맞춰 둡니다
+    u.searchParams.set("lang", v);
+    history.replaceState(null, "", u.pathname + u.search + u.hash);
+  }catch(e){ /* 미니앱 등에서는 주소를 바꾸지 않습니다 */ }
+}
+let lang = (urlLang() || LS.get("np_lang","ko"))==="en" ? "en" : "ko";
 let fMonth = "all", fKind = "all", fCountry = "all", fPlat = "all";
 let view = "grid", rankTab = "user";
 let currentId = null;
@@ -3447,6 +3462,7 @@ $$(".lang button").forEach(b=>{
   b.onclick = ()=>{
     lang = b.dataset.lang;
     LS.set("np_lang", lang);
+    setUrlLang(lang);
     document.documentElement.lang = lang;
     renderChrome(); renderFilters(); renderGrid();
     if(currentId) openSheet(currentId);
@@ -3510,6 +3526,7 @@ document.addEventListener("keydown", e=>{
 });
 
 /* ─────────────── boot ─────────────── */
+document.documentElement.lang = lang;   // ?lang=en 으로 들어와도 <html lang>이 맞게
 initCalCursor();
 renderChrome();
 renderFilters();

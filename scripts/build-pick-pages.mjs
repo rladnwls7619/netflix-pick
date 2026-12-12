@@ -18,7 +18,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const ORIGIN = "https://netflix-pick.vercel.app";
+const ORIGIN = "https://thepicklist.vercel.app";
 const TODAY = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Seoul" }).format(new Date());
 
 /* ─────────────── 작품 데이터 읽기 ─────────────── */

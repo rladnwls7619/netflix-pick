@@ -4,7 +4,8 @@
 작품 정보 · 공식 예고편 · 어울리는 추천 아이템 · 공식 예고편의 실제 유튜브 좋아요 수 · 한줄 관람평을 한 화면에 담았습니다.
 
 - **라이브 사이트**
-  - https://netflix-pick.vercel.app (Vercel · 프로젝트 `netflix-pick` · main 푸시 시 자동 배포)
+  - https://thepicklist.vercel.app — **대표(정본) 주소** · Vercel 프로젝트 `thepicklist` · main 푸시 시 자동 배포
+  - https://netflix-pick.vercel.app — 같은 저장소를 서빙하는 예전 주소(Vercel 프로젝트 `netflix-pick`). 애드센스 심사가 걸려 있어 그대로 살려 둡니다. 두 주소 모두 canonical은 `thepicklist`를 가리킵니다.
   - https://rladnwls7619.github.io/netflix-pick/ (GitHub Pages · 같은 파일, 백업용)
 - **현재 수록작(2026년 11월 ~ 2027년 6월, 30편)** — 넷플릭스 22편 + 디즈니+ 2편 + 티빙 3편 + 극장 3편
   - 🎬 극장: 어벤져스: 둠스데이(12.16) · 듄: 파트 3(12.16) · 쥬만지: 오픈 월드(2027.1.13)
@@ -74,8 +75,9 @@ JS 없이도 본문이 읽히고, 크롤러가 제목·줄거리·출연·예고
 - 언어: 한국어 페이지를 기본(`x-default`)으로 두고 `/en/`에 영어 정적 사본을 함께 생성합니다.
   두 페이지는 서로 `hreflang`(ko·en·x-default)으로 묶여 있고, sitemap에도 같은 관계를 적었습니다.
   (메인 페이지처럼 JS로 언어를 바꾸는 방식은 크롤러가 한쪽 언어만 보게 되어, 작품 페이지는 정적 사본을 골랐습니다.)
-- canonical은 두 도메인 중 **운영 대표 도메인 `https://netflix-pick.vercel.app`** 하나로 통일했습니다.
-  GitHub Pages(`rladnwls7619.github.io/netflix-pick`)도 같은 파일을 그대로 서빙하지만, 검색엔진에는 Vercel 주소만 정본으로 알립니다.
+- canonical은 **운영 대표 도메인 `https://thepicklist.vercel.app`** 하나로 통일했습니다.
+  `netflix-pick.vercel.app`과 GitHub Pages(`rladnwls7619.github.io/netflix-pick`)도 같은 파일을 그대로 서빙하지만(리다이렉트 없음),
+  검색엔진에는 `thepicklist.vercel.app`만 정본으로 알립니다.
 - 메인 페이지의 카드 제목·상세 시트의 ‘작품 페이지에서 더 보기’·하단 ‘작품별 페이지’ 목록이 이 페이지로 연결됩니다.
   (달력·순위 행은 지금처럼 상세 시트를 열고, 시트 안의 링크로 작품 페이지에 갑니다.)
 
@@ -146,7 +148,7 @@ python3 -m http.server 8000
   - `title_comments(id uuid, title_id text, user_id uuid, author_name text, body text ≤200자, created_at)`
   - RLS: SELECT는 누구나, INSERT/DELETE는 `auth.uid() = user_id`인 본인만
 - **로그인**: Supabase Auth → Google provider (Google Cloud 프로젝트 `picklist-web`, OAuth 클라이언트 `174435632325-…`).
-  Site URL `https://netflix-pick.vercel.app`, Redirect URLs에 Vercel·GitHub Pages·localhost 허용.
+  Site URL `https://thepicklist.vercel.app`, Redirect URLs에 thepicklist·netflix-pick(Vercel)·GitHub Pages·localhost 허용.
 - **화면**: 헤더 ‘Google 로그인’ → 로그인하면 프로필 칩(내 활동). 카드·상세의 ‘나도 기대해요’는 유저 좋아요 수로, 상세에는 `유저 좋아요 N · 유튜브 좋아요 M`을 나란히 표시.
 - **내 활동**: 내가 기대한 작품 목록·내가 쓴 관람평(삭제 가능)을 모달에서 보고, 누르면 해당 작품 상세로 이동.
 - **개인정보**: `privacy.html` (Google OAuth 동의 화면의 개인정보처리방침 URL).
@@ -157,7 +159,8 @@ python3 -m http.server 8000
 
 | 대상 | 주소 | 방식 |
 | --- | --- | --- |
-| Vercel | https://netflix-pick.vercel.app | GitHub 저장소 연동 — `main`에 push하면 자동 배포 |
+| Vercel (대표) | https://thepicklist.vercel.app | 프로젝트 `thepicklist` — `main`에 push하면 자동 배포 |
+| Vercel (예전 주소) | https://netflix-pick.vercel.app | 프로젝트 `netflix-pick` — 같은 저장소, 같은 파일. canonical은 thepicklist |
 | GitHub Pages | https://rladnwls7619.github.io/netflix-pick/ | Settings → Pages → Source: `main` / `root` |
 
 빌드 단계가 없어서(Vercel 프레임워크 프리셋 `Other`) push 후 몇 초면 반영됩니다.

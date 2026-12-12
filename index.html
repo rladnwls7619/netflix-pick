@@ -124,13 +124,11 @@
     text-transform:uppercase;color:#fff;border-radius:3px;padding:1px 5px;margin-right:5px;background:rgba(255,255,255,.14);vertical-align:1px}
   .rkplat.netflix{background:rgba(229,9,20,.9)}.rkplat.disney{background:rgba(31,87,224,.9)}
   .rkplat.tving{background:rgba(255,46,99,.9)}.rkplat.theater{background:rgba(232,195,122,.95);color:#20180a}
-  /* 썸네일 위에는 국가 표시 하나만, 작게 (그림을 가리지 않게) */
-  .pflag{position:absolute;top:6px;right:6px;font-size:10.5px;line-height:1;color:#fff;
-    background:rgba(8,8,11,.52);border:1px solid rgba(255,255,255,.14);padding:2px 4px;border-radius:999px;
-    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);opacity:.9}
+  /* 썸네일 위에는 아무것도 얹지 않는다 — 국가는 아래 메타 줄에 */
   .pmeta{display:block;padding:10px 12px 0}
-  /* 메타 줄 — 플랫폼 · 개봉일 · 형식을 썸네일 아래에 정렬 */
+  /* 메타 줄 — 국가 · 플랫폼 · 개봉일 · 형식을 썸네일 아래에 정렬 */
   .prow{display:flex;align-items:center;gap:6px;min-width:0;margin:0 0 7px}
+  .prow .cflag{font-size:11.5px;line-height:1;flex:0 0 auto;opacity:.95}
   .prow .badge.plat{font-size:9.5px;padding:2px 5px;letter-spacing:.1em;border-radius:3px;flex:0 0 auto;opacity:.95}
   .prow .when{font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.02em;
     color:rgba(255,255,255,.92);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -138,10 +136,10 @@
   .prow .when.past{color:rgba(255,255,255,.6)}
   .prow .sep{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.26);flex:0 0 auto}
   .prow .kind{font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
-    color:rgba(255,255,255,.52);white-space:nowrap;flex:0 0 auto}
+    color:rgba(255,255,255,.6);white-space:nowrap;flex:0 0 auto}
   .ptitle{font-family:'Black Han Sans',Pretendard,sans-serif;font-size:clamp(15px,4vw,19px);line-height:1.16;margin:0;letter-spacing:-.02em;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .psub{display:block;font-family:'Barlow Condensed',sans-serif;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.55);margin:4px 0 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .psub{display:block;font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:11px;letter-spacing:.03em;color:rgba(255,255,255,.58);margin:4px 0 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .cfoot{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:auto;padding:10px 12px 12px}
   @media(max-width:400px){
     .cfoot{gap:7px;padding:9px 10px 11px}
@@ -151,7 +149,7 @@
     .prow .badge.plat{font-size:9px;padding:2px 4px;letter-spacing:.06em}
     .prow .when{font-size:10.5px}
     .prow .kind{font-size:9px;letter-spacing:.08em}
-    .pflag{font-size:10px;top:5px;right:5px;padding:2px 3px}
+    .prow .cflag{font-size:10.5px}
     .pmeta{padding:9px 10px 0}
     .ytstat b{font-size:14px}
   }
@@ -1847,7 +1845,7 @@ const TITLES = [
     ]
   },
   en:{
-    title:"Narnia: The Magician's Nephew", sub:"In cinemas Feb 12 · Netflix Apr 2", badge:"In theatres Feb 12",
+    title:"Narnia: The Magician's Nephew", sub:"Netflix Apr 2 · 45-day theatrical window", badge:"In theatres Feb 12",
     genre:"Fantasy · Adventure", runtime:"Feature film (IMAX and theatres)",
     maker:"Greta Gerwig (writer/director) · based on C. S. Lewis · produced by Mark Gordon, Amy Pascal, Vincent Sieber-Smith and Gerwig",
     cast:["David McKenna (Digory)","Beatrice Campbell (Polly)","Emma Mackey (Jadis)","Daniel Craig (Uncle Andrew)","Meryl Streep (voice of Aslan)","Carey Mulligan","Ciarán Hinds","Kobna Holdbrook-Smith"],
@@ -2894,6 +2892,8 @@ function renderChrome(){
   $("#ytAsOfLine").textContent = t("ytLine") + (asof ? " · " + asof : "");
   $$(".lang button").forEach(b=>b.setAttribute("aria-pressed", String(b.dataset.lang===lang)));
   $$("[data-close],[data-close-act],[data-close-notif]").forEach(b=>b.setAttribute("aria-label", t("close")));
+  const adz = $(".adzone"); if(adz) adz.setAttribute("aria-label", t("ad"));
+  const flt = $(".filters"); if(flt) flt.setAttribute("aria-label", lang==="ko" ? "필터" : "Filters");
   const L = lang==="ko"
     ? {about:"소개", terms:"이용약관", privacy:"개인정보처리방침", contact:"문의", nav:"사이트 안내"}
     : {about:"About", terms:"Terms of Use", privacy:"Privacy Policy", contact:"Contact", nav:"Site information"};
@@ -2959,10 +2959,10 @@ function cardHTML(item){
         <img src="${IMG}${item.poster}.jpg" srcset="${IMG}${item.poster}-640.jpg 640w, ${IMG}${item.poster}.jpg 1280w"
              sizes="(min-width:960px) 250px, (min-width:620px) 31vw, 46vw"
              alt="${L.title} — ${t("stillAlt")}" width="1280" height="720" loading="lazy" decoding="async">
-        <span class="pflag" title="${ctyLabel(primaryCty(item))}">${COUNTRY_FLAG[primaryCty(item)]||"🌐"}</span>
       </span>
       <span class="pmeta">
         <span class="prow">
+          <span class="cflag" title="${ctyLabel(primaryCty(item))}">${COUNTRY_FLAG[primaryCty(item)]||"🌐"}</span>
           ${platBadge(item)}
           <span class="when${badgeCls}">${L.badge}</span>
           <span class="sep" aria-hidden="true"></span>

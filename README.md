@@ -7,14 +7,14 @@
   - https://thepicklist.vercel.app — **대표(정본) 주소** · Vercel 프로젝트 `thepicklist` · main 푸시 시 자동 배포
   - https://netflix-pick.vercel.app — 같은 저장소를 서빙하는 예전 주소(Vercel 프로젝트 `netflix-pick`). 애드센스 심사가 걸려 있어 그대로 살려 둡니다. 두 주소 모두 canonical은 `thepicklist`를 가리킵니다.
   - https://rladnwls7619.github.io/netflix-pick/ (GitHub Pages · 같은 파일, 백업용)
-- **현재 수록작(2026년 11월 ~ 2027년 6월, 30편)** — 넷플릭스 22편 + 디즈니+ 2편 + 티빙 3편 + 극장 3편
+- **현재 수록작(2026년 11월 ~ 2027년 6월, 32편)** — 넷플릭스 23편 + 디즈니+ 3편 + 티빙 3편 + 극장 3편
   - 🎬 극장: 어벤져스: 둠스데이(12.16) · 듄: 파트 3(12.16) · 쥬만지: 오픈 월드(2027.1.13)
-  - ✨ 디즈니+: 현혹(2027.1.6, 9부작) · 아소카 시즌 2(2027.1.20, 8부작)
+  - ✨ 디즈니+: 현혹(2027.1.6, 9부작) · 아소카 시즌 2(2027.1.20, 8부작) · 페인터(2027.1.15, 영화)
   - 📺 티빙: 두번째 시그널(12.7, 8부작) · 대탈출 : 도시괴담(12.2) · 대리수능(11.23, 10부작)
-  - 넷플릭스 22편(국가·월 구성은 아래와 같음)
+  - 넷플릭스 23편(국가·월 구성은 아래와 같음)
   - 🇰🇷 대한민국: 크로스 2 · 천천히 강렬하게 · 푸른길 · 혼: 삼각의 시간 · 흑백요리사: 요리 계급 전쟁 시즌3
   - 🇺🇸 미국: 클리프 부스의 더 뻔뻔한 모험 · 레이 건 · 오만과 편견 · 존베네 램지 살인 사건 · 더 테이크 · 푸른 눈의 사무라이 시즌 2 · 삼체 시즌 2 · 잉크(INK) · 나니아: 마법사의 조카 · 순수의 시대 · 파이트 포 84
-  - 🇯🇵 일본: 국민 퀴즈(Quiztopia) · 사카모토 데이즈 시즌 2 · THE ONE PIECE · 스틸 볼 런 조조의 기묘한 모험 4th–6th STAGE
+  - 🇯🇵 일본: 국민 퀴즈(Quiztopia) · 사카모토 데이즈 시즌 2 · 매일, 휴일(히라야스미) · THE ONE PIECE · 스틸 볼 런 조조의 기묘한 모험 4th–6th STAGE
   - 2027년 1월 추가: 삼체 시즌 2(1.14, 6부작) · 잉크(1.8, 미국·중남미 한정)
   - 2027년 2월은 공식 확정 4편(나니아 2.12 극장·넷플릭스 4.02 / THE ONE PIECE 2.04 / 순수의 시대 2.18 / 파이트 포 84 2.19)
   - 2027년 6월: 스틸 볼 런 4th–6th STAGE(6.25, 12화, 매주 금요일) — `month:"jun"` 데이터만 넣어도 탭·달력이 자동으로 생깁니다.
@@ -37,7 +37,7 @@ contact.html        문의 (메일 안내·FAQ)
 privacy.html        개인정보처리방침 (AdSense 광고 쿠키 포함)
 ads.txt             AdSense 게시자 확인용 (google.com, pub-4403933447678778, DIRECT, ...)
 google4c36ad31c436e150.html  Google Search Console 소유 확인 파일 (네이버 서치어드바이저는 index.html <head>의 naver-site-verification 메타태그)
-sitemap.xml         검색엔진 제출용 (66개 URL — 메인 + /pick/ 목록 2개 + 작품 페이지 60개 + 정책 페이지 4개)
+sitemap.xml         검색엔진 제출용 (70개 URL — 메인 + /pick/ 목록 2개 + 작품 페이지 64개 + 정책 페이지 4개)
 stats.json          작품별 유튜브 예고편 videoId · 실제 좋아요 수 · 갱신 시각
 posters/            작품 이미지 (1280×720 원본 + 640×360 모바일용)
   cross2.jpg / cross2-640.jpg
@@ -50,7 +50,7 @@ pick/
   <슬러그>/en/index.html         같은 작품의 English 페이지
   index.html · en/index.html    작품 전체 목록
 scripts/
-  build-pick-pages.mjs       작품별 페이지 62개 + sitemap.xml 생성 (Node 20, 의존성 없음)
+  build-pick-pages.mjs       작품별 페이지 66개 + sitemap.xml 생성 (Node 20, 의존성 없음)
   fetch-trailer-dates.py     공식 예고편 공개일 수집 → pick-trailer-dates.json
   pick-trailer-dates.json    예고편 공개일 (VideoObject uploadDate)
   update-youtube-likes.mjs   유튜브 좋아요 수 수집 스크립트 (Node 20, 의존성 없음)
@@ -86,7 +86,7 @@ JS 없이도 본문이 읽히고, 크롤러가 제목·줄거리·출연·예고
 ### 생성·갱신
 
 ```bash
-node scripts/build-pick-pages.mjs      # 작품 페이지 62개 + index.html의 정적 목록 + sitemap.xml
+node scripts/build-pick-pages.mjs      # 작품 페이지 66개 + index.html의 정적 목록 + sitemap.xml
 python3 scripts/fetch-trailer-dates.py  # (새 예고편이 생겼을 때만) 공개일 수집
 ```
 
@@ -125,7 +125,7 @@ python3 -m http.server 8000
 ## 유튜브 좋아요 수 자동 갱신
 
 - `stats.json`의 `titles[작품ID]`에 `videoId`·`likes`·`updatedAt`이 들어 있습니다. 예고편이 없는 작품은 `null`.
-  현재 30편 중 27편이 예고편을 갖고 있고(혼: 삼각의 시간, 순수의 시대, 파이트 포 84는 예고편 미공개), 스크립트가 그 27편을 모두 갱신합니다.
+  현재 32편 중 29편이 예고편을 갖고 있고(혼: 삼각의 시간, 순수의 시대, 파이트 포 84는 예고편 미공개), 스크립트가 그 29편을 모두 갱신합니다.
   `scripts/update-youtube-likes.mjs`(node)와 같은 동작의 `scripts/update-youtube-likes.py`(python3)가 함께 있습니다 — node가 없는 실행 환경에서는 python3 판을 씁니다.
 - `.github/workflows/update-youtube-likes.yml`이 **매일 00:00 UTC(09:00 KST)** 에 `scripts/update-youtube-likes.mjs`를 돌려
   유튜브 시청 페이지의 실제 좋아요 수를 다시 읽고, 값이 바뀌면 `stats.json`을 커밋합니다(수동 실행 `workflow_dispatch`도 있음).

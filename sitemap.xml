@@ -376,6 +376,24 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://thepicklist.vercel.app/pick/the-take/"/>
   </url>
   <url>
+    <loc>https://thepicklist.vercel.app/pick/painter/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/painter/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thepicklist.vercel.app/pick/painter/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thepicklist.vercel.app/pick/painter/"/>
+  </url>
+  <url>
+    <loc>https://thepicklist.vercel.app/pick/painter/en/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/painter/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thepicklist.vercel.app/pick/painter/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thepicklist.vercel.app/pick/painter/"/>
+  </url>
+  <url>
     <loc>https://thepicklist.vercel.app/pick/blue-eye-samurai-season-2/</loc>
     <lastmod>2026-12-13</lastmod>
     <changefreq>weekly</changefreq>
@@ -446,6 +464,24 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/ink/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://thepicklist.vercel.app/pick/ink/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://thepicklist.vercel.app/pick/ink/"/>
+  </url>
+  <url>
+    <loc>https://thepicklist.vercel.app/pick/hirayasumi/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/hirayasumi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thepicklist.vercel.app/pick/hirayasumi/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thepicklist.vercel.app/pick/hirayasumi/"/>
+  </url>
+  <url>
+    <loc>https://thepicklist.vercel.app/pick/hirayasumi/en/</loc>
+    <lastmod>2026-12-13</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/hirayasumi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thepicklist.vercel.app/pick/hirayasumi/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thepicklist.vercel.app/pick/hirayasumi/"/>
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/narnia-magicians-nephew/</loc>
@@ -554,42 +590,6 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/steel-ball-run/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://thepicklist.vercel.app/pick/steel-ball-run/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://thepicklist.vercel.app/pick/steel-ball-run/"/>
-  </url>
-  <url>
-    <loc>https://thepicklist.vercel.app/pick/painter/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/painter/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://thepicklist.vercel.app/pick/painter/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://thepicklist.vercel.app/pick/painter/"/>
-  </url>
-  <url>
-    <loc>https://thepicklist.vercel.app/pick/painter/en/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/painter/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://thepicklist.vercel.app/pick/painter/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://thepicklist.vercel.app/pick/painter/"/>
-  </url>
-  <url>
-    <loc>https://thepicklist.vercel.app/pick/hirayasumi/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/hirayasumi/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://thepicklist.vercel.app/pick/hirayasumi/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://thepicklist.vercel.app/pick/hirayasumi/"/>
-  </url>
-  <url>
-    <loc>https://thepicklist.vercel.app/pick/hirayasumi/en/</loc>
-    <lastmod>2026-12-13</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.7</priority>
-    <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/hirayasumi/"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://thepicklist.vercel.app/pick/hirayasumi/en/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://thepicklist.vercel.app/pick/hirayasumi/"/>
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/about.html</loc>

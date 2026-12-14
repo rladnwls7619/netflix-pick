@@ -368,6 +368,11 @@ function head({ lang, title, desc, canonical, altKo, altEn, ogImage, ogType, jso
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23E50914'/%3E%3Ctext x='32' y='46' font-family='Helvetica,Arial' font-size='38' font-weight='bold' fill='%23fff' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
 <style>${CSS}</style>
 <script type="application/ld+json">${jsonld}</script>
+<!-- Vercel Web Analytics (Hobby 무료 · 월 5만 이벤트) -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
 </head>`;
 }
 

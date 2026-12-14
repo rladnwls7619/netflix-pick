@@ -2,13 +2,13 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://thepicklist.vercel.app/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>daily</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/"/>
@@ -17,7 +17,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/avengers-doomsday/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/avengers-doomsday/"/>
@@ -26,7 +26,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/avengers-doomsday/en/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/avengers-doomsday/"/>
@@ -35,7 +35,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/dune-part-three/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/dune-part-three/"/>
@@ -44,7 +44,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/dune-part-three/en/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/dune-part-three/"/>
@@ -53,7 +53,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/jumanji-open-world/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/jumanji-open-world/"/>
@@ -62,7 +62,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/jumanji-open-world/en/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/jumanji-open-world/"/>
@@ -71,7 +71,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/hyeonhok/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/hyeonhok/"/>
@@ -80,7 +80,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/hyeonhok/en/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/hyeonhok/"/>
@@ -89,7 +89,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/ahsoka-season-2/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/ahsoka-season-2/"/>
@@ -98,7 +98,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/ahsoka-season-2/en/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/ahsoka-season-2/"/>
@@ -107,7 +107,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/second-signal/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/second-signal/"/>
@@ -116,7 +116,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/second-signal/en/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/second-signal/"/>
@@ -125,7 +125,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/great-escape-urban-legends/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/great-escape-urban-legends/"/>
@@ -134,7 +134,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/great-escape-urban-legends/en/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/great-escape-urban-legends/"/>
@@ -143,7 +143,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/the-substitute/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/the-substitute/"/>
@@ -152,7 +152,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/the-substitute/en/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/the-substitute/"/>
@@ -161,7 +161,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/mission-cross-2/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/mission-cross-2/"/>
@@ -170,7 +170,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/mission-cross-2/en/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/mission-cross-2/"/>
@@ -179,7 +179,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/tantara/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/tantara/"/>
@@ -188,7 +188,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/tantara/en/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/tantara/"/>
@@ -197,7 +197,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/the-blue-road/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/the-blue-road/"/>
@@ -206,7 +206,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/the-blue-road/en/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/the-blue-road/"/>
@@ -215,7 +215,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/the-twilight-between-us/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/the-twilight-between-us/"/>
@@ -224,7 +224,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/the-twilight-between-us/en/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/the-twilight-between-us/"/>
@@ -233,7 +233,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/cliff-booth/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/cliff-booth/"/>
@@ -242,7 +242,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/cliff-booth/en/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/cliff-booth/"/>
@@ -251,7 +251,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/ray-gunn/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/ray-gunn/"/>
@@ -260,7 +260,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/ray-gunn/en/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/ray-gunn/"/>
@@ -269,7 +269,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/pride-and-prejudice/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/pride-and-prejudice/"/>
@@ -278,7 +278,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/pride-and-prejudice/en/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/pride-and-prejudice/"/>
@@ -287,7 +287,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/jonbenet-ramsey/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/jonbenet-ramsey/"/>
@@ -296,7 +296,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/jonbenet-ramsey/en/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/jonbenet-ramsey/"/>
@@ -305,7 +305,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/quiztopia/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/quiztopia/"/>
@@ -314,7 +314,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/quiztopia/en/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/quiztopia/"/>
@@ -323,7 +323,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/emily-in-paris-final-season/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/emily-in-paris-final-season/"/>
@@ -332,7 +332,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/emily-in-paris-final-season/en/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/emily-in-paris-final-season/"/>
@@ -341,7 +341,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/culinary-class-wars-3/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/culinary-class-wars-3/"/>
@@ -350,7 +350,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/culinary-class-wars-3/en/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/culinary-class-wars-3/"/>
@@ -359,7 +359,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/the-take/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/the-take/"/>
@@ -368,7 +368,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/the-take/en/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/the-take/"/>
@@ -377,7 +377,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/painter/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/painter/"/>
@@ -386,7 +386,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/painter/en/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/painter/"/>
@@ -394,8 +394,44 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://thepicklist.vercel.app/pick/painter/"/>
   </url>
   <url>
+    <loc>https://thepicklist.vercel.app/pick/awakening/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/awakening/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thepicklist.vercel.app/pick/awakening/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thepicklist.vercel.app/pick/awakening/"/>
+  </url>
+  <url>
+    <loc>https://thepicklist.vercel.app/pick/awakening/en/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/awakening/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thepicklist.vercel.app/pick/awakening/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thepicklist.vercel.app/pick/awakening/"/>
+  </url>
+  <url>
+    <loc>https://thepicklist.vercel.app/pick/my-ghostly-running-mate/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/my-ghostly-running-mate/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thepicklist.vercel.app/pick/my-ghostly-running-mate/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thepicklist.vercel.app/pick/my-ghostly-running-mate/"/>
+  </url>
+  <url>
+    <loc>https://thepicklist.vercel.app/pick/my-ghostly-running-mate/en/</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/my-ghostly-running-mate/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thepicklist.vercel.app/pick/my-ghostly-running-mate/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thepicklist.vercel.app/pick/my-ghostly-running-mate/"/>
+  </url>
+  <url>
     <loc>https://thepicklist.vercel.app/pick/blue-eye-samurai-season-2/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/blue-eye-samurai-season-2/"/>
@@ -404,7 +440,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/blue-eye-samurai-season-2/en/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/blue-eye-samurai-season-2/"/>
@@ -413,7 +449,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/sakamoto-days-2/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/sakamoto-days-2/"/>
@@ -422,7 +458,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/sakamoto-days-2/en/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/sakamoto-days-2/"/>
@@ -431,7 +467,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/3-body-problem-season-2/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/3-body-problem-season-2/"/>
@@ -440,7 +476,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/3-body-problem-season-2/en/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/3-body-problem-season-2/"/>
@@ -449,7 +485,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/ink/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/ink/"/>
@@ -458,7 +494,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/ink/en/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/ink/"/>
@@ -467,7 +503,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/hirayasumi/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/hirayasumi/"/>
@@ -476,7 +512,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/hirayasumi/en/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/hirayasumi/"/>
@@ -485,7 +521,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/narnia-magicians-nephew/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/narnia-magicians-nephew/"/>
@@ -494,7 +530,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/narnia-magicians-nephew/en/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/narnia-magicians-nephew/"/>
@@ -503,7 +539,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/the-one-piece/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/the-one-piece/"/>
@@ -512,7 +548,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/the-one-piece/en/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/the-one-piece/"/>
@@ -521,7 +557,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/age-of-innocence/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/age-of-innocence/"/>
@@ -530,7 +566,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/age-of-innocence/en/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/age-of-innocence/"/>
@@ -539,7 +575,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/fight-for-84/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/fight-for-84/"/>
@@ -548,7 +584,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/fight-for-84/en/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/fight-for-84/"/>
@@ -557,7 +593,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/kennedy/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/kennedy/"/>
@@ -566,7 +602,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/kennedy/en/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/kennedy/"/>
@@ -575,7 +611,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/steel-ball-run/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/steel-ball-run/"/>
@@ -584,7 +620,7 @@
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/steel-ball-run/en/</loc>
-    <lastmod>2026-12-13</lastmod>
+    <lastmod>2026-12-14</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.7</priority>
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/steel-ball-run/"/>

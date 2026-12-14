@@ -93,6 +93,8 @@ const SLUGS = {
   kennedy: "kennedy",
   jojo: "steel-ball-run",
   painter: "painter",
+  awakening: "awakening",
+  assembly: "my-ghostly-running-mate",
   hirayasumi: "hirayasumi",
 };
 for (const t of TITLES) {
@@ -404,12 +406,12 @@ function buildPick(item, lang) {
         goodsNote: "쿠팡·아마존 제휴 링크입니다. 구매 시 일정 수수료가 발생하며, 가격·재고는 확인 시점 기준으로 달라질 수 있습니다.",
         checkPrice: "가격 확인", goCp: "쿠팡에서 보기", goAmz: "아마존에서 보기",
         rel: "함께 볼 만한 작품", allTitles: "작품 전체",
-        ctaP: "이 작품의 유저 좋아요·관람평과 전체 32편 순위는 PICKLIST 메인에서 볼 수 있습니다.",
+        ctaP: `이 작품의 유저 좋아요·관람평과 전체 ${TITLES.length}편 순위는 PICKLIST 메인에서 볼 수 있습니다.`,
         ctaA: "PICKLIST 메인으로",
         noTrailer: "공식 예고편이 아직 공개되지 않았습니다. 공개되면 이 자리에 영상과 좋아요 수를 함께 올립니다.",
         src: "출처 · 유튜브 공식 예고편 페이지(실제 좋아요 수)",
         asOfWord: "기준", home: "PICKLIST", works: "작품", main: "메인", langLabel: "English",
-        foot1: "<b>출처</b> · 넷플릭스 미디어센터(media.netflix.com)와 Netflix Tudum, 디즈니+ 코리아·티빙 공식 채널, 배급사 보도자료. 공개일·출연·연출 정보는 2026년 12월 13일 확인 기준입니다.",
+        foot1: "<b>출처</b> · 넷플릭스 미디어센터(media.netflix.com)와 Netflix Tudum, 디즈니+ 코리아·티빙 공식 채널, 배급사 보도자료. 공개일·출연·연출 정보는 2026년 12월 14일 확인 기준입니다.",
         foot2: "<b>고지</b> · 예고편은 작품의 공식 배급 채널 영상만 연결했습니다. 상품 링크는 쿠팡·아마존 제휴 링크입니다.",
         headWord: "작품 페이지"
       }
@@ -420,7 +422,7 @@ function buildPick(item, lang) {
         goodsNote: "Coupang and Amazon affiliate links. We may earn a commission; prices and stock change.",
         checkPrice: "Check price", goCp: "View on Coupang", goAmz: "View on Amazon",
         rel: "Watch next", allTitles: "All titles",
-        ctaP: "User likes, reviews and the full ranking of all 32 titles live on the PICKLIST home page.",
+        ctaP: `User likes, reviews and the full ranking of all ${TITLES.length} titles live on the PICKLIST home page.`,
         ctaA: "Back to PICKLIST",
         noTrailer: "No official trailer has been released yet. The video and its like count will appear here once it is.",
         src: "Source · the official trailer's YouTube page (real like counts)",
@@ -668,8 +670,8 @@ function buildHub(lang) {
   const altEn = `${ORIGIN}/pick/en/`;
   const ogImage = `${ORIGIN}/posters/doomsday.jpg`;
   const T = lang === "ko"
-    ? { h1: "작품별 페이지", sub: "PICKLIST에 실린 32편을 작품마다 한 페이지로 정리했습니다. 공개일·출연·줄거리·관전 포인트·공식 예고편·추천 아이템을 한 번에 볼 수 있습니다.", all: "작품 전체", main: "메인", langLabel: "English", title: "작품별 페이지 32편 — 공개일·출연·예고편 | PICKLIST", desc: "PICKLIST가 정리한 넷플릭스·디즈니+·티빙·극장 기대작 32편의 작품별 페이지 목록. 작품마다 공개일, 출연진, 줄거리, 관전 포인트 3가지, 공식 예고편과 유튜브 좋아요 수, 어울리는 추천 아이템을 담았습니다." }
-    : { h1: "Every title", sub: "All 32 titles on PICKLIST, one page each — release date, cast, synopsis, three reasons to watch, the official trailer and what to pair it with.", all: "All titles", main: "Home", langLabel: "한국어", title: "All 32 titles — release dates, cast and trailers | PICKLIST", desc: "Every Netflix, Disney+, TVING and theatrical title on PICKLIST, one page each: release date, cast, synopsis, three reasons to watch, the official trailer with real YouTube likes, and viewing companions." };
+    ? { h1: "작품별 페이지", sub: `PICKLIST에 실린 ${TITLES.length}편을 작품마다 한 페이지로 정리했습니다. 공개일·출연·줄거리·관전 포인트·공식 예고편·추천 아이템을 한 번에 볼 수 있습니다.`, all: "작품 전체", main: "메인", langLabel: "English", title: `작품별 페이지 ${TITLES.length}편 — 공개일·출연·예고편 | PICKLIST`, desc: `PICKLIST가 정리한 넷플릭스·디즈니+·티빙·극장 기대작 ${TITLES.length}편의 작품별 페이지 목록. 작품마다 공개일, 출연진, 줄거리, 관전 포인트 3가지, 공식 예고편과 유튜브 좋아요 수, 어울리는 추천 아이템을 담았습니다.` }
+    : { h1: "Every title", sub: `All ${TITLES.length} titles on PICKLIST, one page each — release date, cast, synopsis, three reasons to watch, the official trailer and what to pair it with.`, all: "All titles", main: "Home", langLabel: "한국어", title: `All ${TITLES.length} titles — release dates, cast and trailers | PICKLIST`, desc: "Every Netflix, Disney+, TVING and theatrical title on PICKLIST, one page each: release date, cast, synopsis, three reasons to watch, the official trailer with real YouTube likes, and viewing companions." };
 
   const cards = TITLES.map((x) => {
     const L = x[lang];

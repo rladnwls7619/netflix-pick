@@ -998,14 +998,15 @@ const CAN_EMBED = /^https?:$/.test(location.protocol) &&
 /* 작품별 정적 페이지(/pick/<슬러그>/). scripts/build-pick-pages.mjs 의 SLUGS 와 같은 값입니다.
    Vercel·GitHub Pages에는 pick/ 폴더가 함께 배포되고, 미니앱에는 없으므로 PICK_PAGES 로 갈라 씁니다. */
 const PICK_SLUG = {
-  doomsday:"avengers-doomsday", dune3:"dune-part-three", jumanji:"jumanji-open-world", hyeonhok:"hyeonhok",
-  ahsoka2:"ahsoka-season-2", signal2:"second-signal", daetalchul:"great-escape-urban-legends", daeri:"the-substitute",
-  cross2:"mission-cross-2", tantara:"tantara", blueroad:"the-blue-road", hon:"the-twilight-between-us",
-  cliff:"cliff-booth", raygunn:"ray-gunn", pride:"pride-and-prejudice", jonbenet:"jonbenet-ramsey",
-  quiztopia:"quiztopia", emilyparis:"emily-in-paris-final-season", ccw3:"culinary-class-wars-3", thetake:"the-take",
-  blueeye:"blue-eye-samurai-season-2", sakamoto:"sakamoto-days-2", threebody:"3-body-problem-season-2", ink:"ink",
-  narnia:"narnia-magicians-nephew", onepiece:"the-one-piece", ageinnocence:"age-of-innocence", fight84:"fight-for-84",
-  kennedy:"kennedy", jojo:"steel-ball-run"
+  doomsday:"avengers-doomsday", dune3:"dune-part-three", jumanji:"jumanji-open-world", jeonggane:"cattle-run",
+  hyeonhok:"hyeonhok", ahsoka2:"ahsoka-season-2", signal2:"second-signal", daetalchul:"great-escape-urban-legends",
+  daeri:"the-substitute", cross2:"mission-cross-2", tantara:"tantara", blueroad:"the-blue-road",
+  hon:"the-twilight-between-us", cliff:"cliff-booth", raygunn:"ray-gunn", pride:"pride-and-prejudice",
+  jonbenet:"jonbenet-ramsey", quiztopia:"quiztopia", emilyparis:"emily-in-paris-final-season", retired:"retired-personnel-management",
+  ccw3:"culinary-class-wars-3", thetake:"the-take", painter:"painter", awakening:"awakening",
+  assembly:"my-ghostly-running-mate", blueeye:"blue-eye-samurai-season-2", sakamoto:"sakamoto-days-2", threebody:"3-body-problem-season-2",
+  ink:"ink", hirayasumi:"hirayasumi", narnia:"narnia-magicians-nephew", onepiece:"the-one-piece",
+  ageinnocence:"age-of-innocence", fight84:"fight-for-84", kennedy:"kennedy", jojo:"steel-ball-run"
 };
 const PICK_PAGES = CAN_EMBED;
 function pickHref(item){ return (PICK_PAGES && PICK_SLUG[item.id]) ? "pick/"+PICK_SLUG[item.id]+"/" : null; }

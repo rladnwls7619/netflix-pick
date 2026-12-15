@@ -793,6 +793,27 @@ function syncStaticIndex() {
   return true;
 }
 const mainChanged = syncStaticIndex();
+/* index.html 안의 PICK_SLUG(카드 제목 → /pick/<슬러그>/ 링크)도 SLUGS 와 같은 값으로 맞춥니다.
+   빠뜨리면 새 작품 카드의 제목이 작품 페이지로 이어지지 않습니다. */
+function syncPickSlug() {
+  const file = path.join(ROOT, "index.html");
+  const src = fs.readFileSync(file, "utf8");
+  const head = "const PICK_SLUG = {";
+  const i = src.indexOf(head);
+  if (i < 0) { console.warn("index.html에 PICK_SLUG가 없어 건너뜁니다."); return false; }
+  const j = src.indexOf("\n};", i);
+  if (j < 0) { console.warn("PICK_SLUG 끝을 찾지 못해 건너뜁니다."); return false; }
+  const rows = TITLES.map((x) => `${x.id}:"${SLUGS[x.id]}"`);
+  const lines = [];
+  for (let k = 0; k < rows.length; k += 4) lines.push("  " + rows.slice(k, k + 4).join(", "));
+  const body = head + "\n" + lines.join(",\n") + "\n};";
+  const next = src.slice(0, i) + body + src.slice(j + 3);
+  if (next === src) return false;
+  fs.writeFileSync(file, next);
+  written.push("index.html (PICK_SLUG 링크 사전)");
+  return true;
+}
+const slugChanged = syncPickSlug();
 lastmod[`${ORIGIN}/`] = mainChanged ? TODAY : (oldLastmod[`${ORIGIN}/`] || TODAY);
 
 /* ─────────────── sitemap.xml ─────────────── */

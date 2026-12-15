@@ -95,6 +95,8 @@ const SLUGS = {
   painter: "painter",
   awakening: "awakening",
   assembly: "my-ghostly-running-mate",
+  retired: "retired-personnel-management",
+  jeonggane: "cattle-run",
   hirayasumi: "hirayasumi",
 };
 for (const t of TITLES) {

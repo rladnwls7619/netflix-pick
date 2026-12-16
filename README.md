@@ -7,7 +7,7 @@
   - https://thepicklist.vercel.app — **대표(정본) 주소** · Vercel 프로젝트 `thepicklist` · main 푸시 시 자동 배포
   - https://netflix-pick.vercel.app — 같은 저장소를 서빙하는 예전 주소(Vercel 프로젝트 `netflix-pick`). 애드센스 심사가 걸려 있어 그대로 살려 둡니다. 두 주소 모두 canonical은 `thepicklist`를 가리킵니다.
   - https://rladnwls7619.github.io/netflix-pick/ (GitHub Pages · 같은 파일, 백업용)
-- **현재 수록작(2026년 11월 ~ 2027년 6월, 36편)** — 넷플릭스 24편 + 디즈니+ 3편 + 티빙 5편 + 극장 4편
+- **현재 수록작(2026년 11월 ~ 2027년 6월, 38편)** — 넷플릭스 25편 + 디즈니+ 3편 + 티빙 5편 + 극장 5편
   - 🎬 극장: 어벤져스: 둠스데이(12.16) · 듄: 파트 3(12.16) · 쥬만지: 오픈 월드(2027.1.13) · 정가네(2027.1.13)
   - ✨ 디즈니+: 현혹(2027.1.6, 9부작) · 아소카 시즌 2(2027.1.20, 8부작) · 페인터(2027.1.15, 영화)
   - 📺 티빙: 두번째 시그널(12.7, 8부작) · 대탈출 : 도시괴담(12.2) · 대리수능(11.23, 10부작) · 의원님이 보우하사(2027.1.16, 16부작, tvN) · 은퇴요원+관리팀(2027.1.4, 12부작, tvN)
@@ -125,7 +125,7 @@ python3 -m http.server 8000
 ## 유튜브 좋아요 수 자동 갱신
 
 - `stats.json`의 `titles[작품ID]`에 `videoId`·`likes`·`updatedAt`이 들어 있습니다. 예고편이 없는 작품은 `null`.
-  현재 36편 중 32편이 예고편을 갖고 있고(혼: 삼각의 시간, 순수의 시대, 파이트 포 84, 의원님이 보우하사는 예고편 미공개), 스크립트가 그 32편을 모두 갱신합니다.
+  현재 38편 중 34편이 예고편을 갖고 있고(혼: 삼각의 시간, 순수의 시대, 파이트 포 84, 의원님이 보우하사는 예고편 미공개), 스크립트가 그 34편을 모두 갱신합니다.
   `scripts/update-youtube-likes.mjs`(node)와 같은 동작의 `scripts/update-youtube-likes.py`(python3)가 함께 있습니다 — node가 없는 실행 환경에서는 python3 판을 씁니다.
 - `.github/workflows/update-youtube-likes.yml`이 **매일 00:00 UTC(09:00 KST)** 에 `scripts/update-youtube-likes.mjs`를 돌려
   유튜브 시청 페이지의 실제 좋아요 수를 다시 읽고, 값이 바뀌면 `stats.json`을 커밋합니다(수동 실행 `workflow_dispatch`도 있음).

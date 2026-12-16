@@ -97,7 +97,9 @@ const SLUGS = {
   assembly: "my-ghostly-running-mate",
   retired: "retired-personnel-management",
   jeonggane: "cattle-run",
+  gukje2: "ode-to-my-father-2",
   hirayasumi: "hirayasumi",
+  sticks: "the-sticks",
 };
 for (const t of TITLES) {
   if (!SLUGS[t.id]) throw new Error(`슬러그가 없습니다: ${t.id} — scripts/build-pick-pages.mjs 의 SLUGS 에 추가하세요.`);
@@ -175,9 +177,30 @@ const vidOf = (item) => {
   return v || null;
 };
 
+/* 월만 확정된 작품(예: 2027년 1월 개봉 확정, 날짜 미발표)에 쓰는 문구 */
+const MONTH_KEY_ISO = { nov: "2026-11", dec: "2026-12", jan: "2027-01", feb: "2027-02", mar: "2027-03", apr: "2027-04", may: "2027-05", jun: "2027-06" };
+function monthText(item, lang) {
+  const iso = MONTH_KEY_ISO[item.month];
+  if (!iso) return lang === "ko" ? "공개일 미정" : "Release date TBA";
+  const y = iso.slice(0, 4), m = +iso.slice(5, 7);
+  const verb = platOf(item) === "theater" ? "개봉" : "공개";
+  return lang === "ko" ? `${y}년 ${m}월 ${verb} 예정` : `${MON_FULL_EN[m - 1]} ${y}`;
+}
+
+/* 목록 카드의 짧은 날짜 — 날짜가 없고 월만 확정된 작품은 "1월"로 */
+function listDate(item, lang) {
+  if (item.dateISO) return shortDate(item.dateISO, lang);
+  if (item.status === "production") return lang === "ko" ? "공개일 미정" : "TBA";
+  const iso = MONTH_KEY_ISO[item.month];
+  if (!iso) return lang === "ko" ? "공개일 미정" : "TBA";
+  const y = iso.slice(0, 4), m = +iso.slice(5, 7);
+  return lang === "ko" ? `${m}월` : `${MON_FULL_EN[m - 1].slice(0, 3)} ${y}`;
+}
+
 function statusText(item, lang) {
   const theater = platOf(item) === "theater";
-  if (item.status === "production" || !item.dateISO) return lang === "ko" ? "제작 중 · 공개일 미정" : "In production · date TBA";
+  if (item.status === "production") return lang === "ko" ? "제작 중 · 공개일 미정" : "In production · date TBA";
+  if (!item.dateISO) return lang === "ko" ? (theater ? "개봉 예정 · 날짜 미정" : "공개 예정 · 날짜 미정") : (theater ? "Coming to cinemas · date TBA" : "Coming soon · date TBA");
   if (item.status === "released") return lang === "ko" ? (theater ? "개봉 중" : "공개 중") : (theater ? "In cinemas" : "Available now");
   return lang === "ko" ? (theater ? "개봉 예정" : "공개 예정") : (theater ? "Coming to cinemas" : "Coming soon");
 }
@@ -403,7 +426,9 @@ function buildPick(item, lang) {
   const ogImage = `${ORIGIN}/posters/${item.poster}.jpg`;
   const rel = relatedTo(item, 4);
   const dl = dateLabel(item);
-  const dText = item.dateISO ? dateText(item.dateISO, lang) : (lang === "ko" ? "공개일 미정" : "Release date TBA");
+  const dText = item.dateISO
+    ? dateText(item.dateISO, lang)
+    : (item.status === "production" ? (lang === "ko" ? "공개일 미정" : "Release date TBA") : monthText(item, lang));
 
   const T = lang === "ko"
     ? {
@@ -441,7 +466,7 @@ function buildPick(item, lang) {
 
   const kindW = kindWord(item, lang);
   const titleTag = lang === "ko"
-    ? `${L.title} ${item.dateISO ? shortDate(item.dateISO, "ko") + " " + (plat === "theater" ? "개봉" : "공개") : "공개일 미정"} · 줄거리·출연·예고편 (${platName(plat, "ko")}) — PICKLIST`
+    ? `${L.title} ${item.dateISO ? shortDate(item.dateISO, "ko") + " " + (plat === "theater" ? "개봉" : "공개") : monthText(item, "ko")} · 줄거리·출연·예고편 (${platName(plat, "ko")}) — PICKLIST`
     : `${L.title} — release date, cast and trailer (${platName(plat, "en")}) | PICKLIST`;
 
   const verb = plat === "theater" ? (lang === "ko" ? "개봉" : "in cinemas") : (lang === "ko" ? "공개" : "streaming");
@@ -479,7 +504,7 @@ function buildPick(item, lang) {
     // EN 페이지는 /pick/<slug>/en/ 이므로 한 단계 더 올라가야 합니다.
     return `<a href="${lang === "ko" ? `../${slugOf(x)}/` : `../../${slugOf(x)}/en/`}">
       <img src="${root}posters/${x.poster}-640.jpg" alt="${esc(rl.title)} — ${lang === "ko" ? "공식 예고편 이미지" : "official trailer still"}" width="640" height="360" loading="lazy" decoding="async">
-      <span class="rt"><b>${esc(rl.title)}</b><span>${esc(platName(platOf(x), lang))} · ${esc(shortDate(x.dateISO, lang))}</span></span>
+      <span class="rt"><b>${esc(rl.title)}</b><span>${esc(platName(platOf(x), lang))} · ${esc(listDate(x, lang))}</span></span>
     </a>`;
   }).join("");
 
@@ -685,7 +710,7 @@ function buildHub(lang) {
     const href = lang === "ko" ? `${slugOf(x)}/` : `../${slugOf(x)}/en/`;
     return `<a class="relcard" href="${href}">
       <img src="${root}posters/${x.poster}-640.jpg" alt="${esc(L.title)} — ${lang === "ko" ? "공식 예고편 이미지" : "official trailer still"}" width="640" height="360" loading="lazy" decoding="async">
-      <span class="rt"><b>${esc(L.title)}</b><span>${esc(platName(platOf(x), lang))} · ${esc(shortDate(x.dateISO, lang))}</span></span>
+      <span class="rt"><b>${esc(L.title)}</b><span>${esc(platName(platOf(x), lang))} · ${esc(listDate(x, lang))}</span></span>
     </a>`;
   }).join("");
 

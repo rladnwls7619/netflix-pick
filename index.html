@@ -3195,7 +3195,12 @@ function statusLine(item){
   return t("released");
 }
 function shortDate(item){
-  if(!item.dateISO) return t("monthSoon");
+  if(!item.dateISO){
+    if(item.status === "production") return t("monthSoon");
+    const iso = monthISO(item.month);
+    if(iso){ const m = +iso.slice(5,7); return lang==="ko" ? `${m}월` : MONTH_WORDS[m-1]; }
+    return lang==="ko" ? "공개일 미정" : "Date TBA";
+  }
   const d = new Date(item.dateISO+"T00:00:00");
   return (lang==="ko")
     ? `${d.getMonth()+1}.${String(d.getDate()).padStart(2,"0")}`

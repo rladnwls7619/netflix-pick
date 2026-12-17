@@ -162,6 +162,8 @@
   .psub{display:block;font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:11px;letter-spacing:.03em;color:rgba(255,255,255,.58);margin:4px 0 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .cfoot{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:auto;padding:10px 12px 12px}
   @media(max-width:400px){
+    /* 아주 좁은 2열 카드에서는 메타 줄이 넘치지 않게 줄바꿈을 허용(대부분은 한 줄에 그대로 들어감) */
+    .prow{flex-wrap:wrap;row-gap:2px}
     .cfoot{gap:7px;padding:9px 10px 11px}
     .likebtn{padding:6px 9px;font-size:10.5px}
     .badge{font-size:9.5px;padding:2px 6px;letter-spacing:.08em}

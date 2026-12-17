@@ -845,6 +845,8 @@ const S = {
     trailer:"공식 예고편 보기", noTrailer:"공식 예고편이 아직 공개되지 않았습니다.",
     ytTitle:"유튜브 좋아요", youtube:"유튜브 좋아요", ytTag:"유튜브",
     ytTba:"예고편 미공개",
+    ytPending:"집계 전",
+    ytPendingLong:"공식 예고편의 유튜브 좋아요 수를 아직 읽지 못했습니다. 다음 자동 갱신(매일 09:00 KST)에 실제 수치로 채워집니다.",
     ytTbaLong:"공식 예고편이 아직 공개되지 않아 유튜브 좋아요 수가 없습니다. 예고편이 공개되면 실제 수치로 자동 갱신됩니다.",
     ytVid:"영상 보기", ytAsOf:"기준",
     ytLine:"공식 예고편의 실제 유튜브 좋아요 수 · 매일 09:00(KST) 자동 갱신",
@@ -939,6 +941,8 @@ const S = {
     trailer:"Watch official trailer", noTrailer:"No official trailer has been released yet.",
     ytTitle:"YouTube likes", youtube:"YouTube likes", ytTag:"YT",
     ytTba:"Trailer TBA",
+    ytPending:"Pending",
+    ytPendingLong:"The trailer's YouTube like count hasn't been read yet. It will be filled in at the next daily refresh (09:00 KST).",
     ytTbaLong:"No official trailer has been released yet, so there is no YouTube like count. It updates automatically once the trailer goes live.",
     ytVid:"Watch video", ytAsOf:"as of",
     ytLine:"Real like counts from each official trailer · refreshed daily at 09:00 KST",
@@ -4309,17 +4313,19 @@ const ICON_PLAY = `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path 
 function ytCardHTML(item){
   const y = ytOf(item);
   if(y.likes==null){
-    return `<span class="ytstat tba" title="${t("ytTba")}">${ICON_PLAY}<span class="t">${t("ytTba")}</span></span>`;
+    const lab = item.trailer ? t("ytPending") : t("ytTba");
+    return `<span class="ytstat tba" title="${lab}">${ICON_PLAY}<span class="t">${lab}</span></span>`;
   }
   return `<span class="ytstat" title="${t("youtube")} ${nf(y.likes)}" aria-label="${t("youtube")} ${nf(y.likes)}">${ICON_THUMB}<b>${nf(y.likes)}</b><span class="src">${t("ytTag")}</span></span>`;
 }
 function ytSectionHTML(item){
   const y = ytOf(item);
   const asof = asofText(y.updatedAt || YTSTATS.updatedAt);
+  const tr = item.trailer;
   if(y.likes==null){
+    if(tr) return `<div class="ytpanel tba"><p>${t("ytPendingLong")}</p><p><a href="${tr.url}" target="_blank" rel="noopener">${t("ytVid")} ↗</a></p></div>`;
     return `<div class="ytpanel tba"><p>${t("ytTbaLong")}</p><p>${t("ytTba")}</p></div>`;
   }
-  const tr = item.trailer;
   return `<div class="ytpanel">
       <div>
         <div class="num">${nf(y.likes)}</div>

@@ -100,6 +100,18 @@ const SLUGS = {
   gukje2: "ode-to-my-father-2",
   hirayasumi: "hirayasumi",
   sticks: "the-sticks",
+  angrybirds3: "angry-birds-movie-3",
+  mahoyo: "witch-on-the-holy-night",
+  bridebarrier: "bride-of-the-barrier-master",
+  gundamseedzero: "gundam-seed-freedom-zero",
+  iceage6: "ice-age-boiling-point",
+  ghostnight: "ghost-end-of-night",
+  medalist: "medalist-the-movie",
+  gatto: "gatto",
+  doraemon46: "doraemon-nobitas-steam-powered-time-machine",
+  girlsbandcry: "girls-band-cry-the-movie",
+  spiderverse3: "spider-man-beyond-the-spider-verse",
+  shrek5: "shrek-5",
 };
 for (const t of TITLES) {
   if (!SLUGS[t.id]) throw new Error(`슬러그가 없습니다: ${t.id} — scripts/build-pick-pages.mjs 의 SLUGS 에 추가하세요.`);
@@ -542,6 +554,7 @@ ${masthead(lang, root, lang === "ko" ? "en/" : "../", T.langLabel)}
         <span class="badge plain">${esc(dText)}</span>
         <span class="badge plain">${esc(statusText(item, lang))}</span>
         <span class="badge plain">${esc(kindW)}</span>
+        ${item.anim ? `<span class="badge plain">${lang === "ko" ? "애니메이션" : "Animation"}</span>` : ""}
       </div>
     </div>
 

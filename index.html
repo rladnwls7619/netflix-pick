@@ -852,9 +852,9 @@ const S = {
     stCount:"작품", stKr:"한국 작품", stGood:"추천 아이템",
     fMonth:"공개 시기", fKind:"분류", fPlat:"플랫폼", fAnim:"애니메이션",
     animLabel:"🎬 애니메이션", animShort:"애니메이션", animAria:"애니메이션 작품만 보기", animOff:"전체 작품 보기",
-    pAll:"전체",
-    mAll:"전체", mNov:"11월", mDec:"12월", mSoon:"제작 중",
-    kAll:"전체", kMovie:"영화", kSeries:"시리즈", kUp:"기대작",
+    pAll:"플랫폼 전체",
+    mAll:"기간 전체", mNov:"11월", mDec:"12월", mSoon:"제작 중",
+    kAll:"유형 전체", kMovie:"영화", kSeries:"시리즈", kUp:"기대작",
     upNote:"기대작 = 아직 공개 전인 작품",
     ad:"광고", adSize:"모바일 배너 320 × 100",
     stillAlt:"공식 예고편 이미지",
@@ -896,7 +896,7 @@ const S = {
     calEmpty:"이 달에는 아직 공개 확정된 작품이 없습니다.", calLineup:"이 달 공개",
     calCount:"편", calWeeks:["일","월","화","수","목","금","토"],
     cAll:"전체", cKR:"대한민국", cUS:"미국", cJP:"일본",
-    ctyLabel:"거주국가",
+    ctyLabel:"거주국가", ctyAllChip:"🌐 국가 전체",
     rankKicker:"RANKING · 좋아요 순위",
     rankTitle:"인기 순위 <em>대시보드</em>",
     rankSub:"같은 작품을 두 가지 기준으로 줄 세웁니다. 어느 탭에서든 행마다 ♥ 유저 좋아요(‘나도 기대해요’ 실시간 집계)와 ▶ 유튜브 좋아요(공식 예고편 실제 수치)가 함께 보이고, 지금 고른 기준으로 정렬됩니다.",
@@ -948,9 +948,9 @@ const S = {
     stCount:"titles", stKr:"Korean", stGood:"picks",
     fMonth:"Release", fKind:"Type", fPlat:"Platform", fAnim:"Animation",
     animLabel:"🎬 Animation", animShort:"Animation", animAria:"Show animation only", animOff:"Show all titles",
-    pAll:"All",
-    mAll:"All", mNov:"Nov", mDec:"Dec", mSoon:"In production",
-    kAll:"All", kMovie:"Films", kSeries:"Series", kUp:"Coming soon",
+    pAll:"All platforms",
+    mAll:"All months", mNov:"Nov", mDec:"Dec", mSoon:"In production",
+    kAll:"All types", kMovie:"Films", kSeries:"Series", kUp:"Coming soon",
     upNote:"Coming soon = not yet released",
     ad:"Advertisement", adSize:"Mobile banner 320 × 100",
     stillAlt:"official trailer still",
@@ -992,7 +992,7 @@ const S = {
     calEmpty:"No confirmed releases this month yet.", calLineup:"Out this month",
     calCount:"titles", calWeeks:["Sun","Mon","Tue","Wed","Thu","Fri","Sat"],
     cAll:"All", cKR:"Korea", cUS:"US", cJP:"Japan",
-    ctyLabel:"Country",
+    ctyLabel:"Country", ctyAllChip:"🌐 All regions",
     rankKicker:"RANKING · BY LIKES",
     rankTitle:"Like <em>rankings</em>",
     rankSub:"The same titles, ranked two ways. Every row shows both ♥ user likes (live ‘I'm in’ votes) and ▶ YouTube likes (real counts on each official trailer); the tab you pick sets the order.",
@@ -4011,7 +4011,7 @@ function renderFilters(){
     k:p.k, l:platLabel(p.k), n:pBase.filter(x=>platOf(x)===p.k).length
   })));
   const countries = ["all","KR","US","JP"].map(k=>({
-    k, l:ctyLabel(k),
+    k, l: k==="all" ? t("ctyAllChip") : ctyLabel(k),
     n: k==="all" ? cBase.length : cBase.filter(x=>(x.countries||[]).indexOf(k)>=0).length
   }));
   const months = ["all"].concat(monthKeys()).map(k=>({

@@ -1,0 +1,1 @@
+{"redirects": [{"source": "/:path*", "has": [{"type": "host", "value": "netflix-pick.vercel.app"}], "destination": "https://thepicklist.vercel.app/:path*", "permanent": true}]}

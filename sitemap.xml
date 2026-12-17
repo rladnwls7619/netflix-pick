@@ -952,26 +952,26 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://thepicklist.vercel.app/pick/shrek-5/"/>
   </url>
   <url>
-    <loc>https://thepicklist.vercel.app/about.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <loc>https://thepicklist.vercel.app/about</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://thepicklist.vercel.app/contact.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <loc>https://thepicklist.vercel.app/contact</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
-    <loc>https://thepicklist.vercel.app/terms.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <loc>https://thepicklist.vercel.app/terms</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>https://thepicklist.vercel.app/privacy.html</loc>
-    <lastmod>2026-12-12</lastmod>
+    <loc>https://thepicklist.vercel.app/privacy</loc>
+    <lastmod>2026-12-17</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

@@ -68,6 +68,11 @@ a{color:inherit}
 .badge.disney{background:var(--navy)} .badge.tving{background:var(--pink)}
 .badge.theater{background:var(--gold);color:#20180a}
 .badge.plain{background:rgba(255,255,255,.16);color:#f2f0ea;backdrop-filter:blur(4px);letter-spacing:.06em;font-family:Pretendard,sans-serif;font-weight:600;font-size:11px}
+.badge.rate{background:#1F8F5F;color:#fff;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.badge.rate.r-12{background:#2C6FDB}
+.badge.rate.r-15{background:#E8A317;color:#1a1200}
+.badge.rate.r-19{background:#D7192D}
+.badge.rate.r-tbd{background:rgba(255,255,255,.1);border:1px dashed rgba(255,255,255,.46);color:#f2f0ea;backdrop-filter:blur(4px);font-family:Pretendard,sans-serif;font-weight:600}
 .h1block{padding:22px 2px 0}
 h1{font-family:'Black Han Sans',Pretendard,sans-serif;font-weight:400;font-size:clamp(30px,7.4vw,50px);line-height:1.08;margin:0;letter-spacing:-.02em}
 .sub{font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:15px;letter-spacing:.04em;color:var(--muted);margin:8px 0 0}
@@ -77,6 +82,7 @@ h1{font-family:'Black Han Sans',Pretendard,sans-serif;font-weight:400;font-size:
 .facts div{background:rgba(255,255,255,.025);padding:13px 14px}
 .facts dt{font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted2);margin:0 0 4px}
 .facts dd{margin:0;font-size:13.5px;line-height:1.5}
+.facts div:last-child:nth-child(odd){grid-column:1/-1}
 article section{margin:38px 0 0}
 h2{font-family:'Black Han Sans',Pretendard,sans-serif;font-weight:400;font-size:22px;letter-spacing:-.01em;margin:0 0 12px;
   display:flex;align-items:center;gap:10px}
@@ -181,6 +187,7 @@ footer a:hover{border-bottom-color:rgba(255,255,255,.35)}
       <div class="shade" aria-hidden="true"></div>
       <div class="badges">
         <span class="badge theater">THEATRES</span>
+        <span class="badge rate r-tbd">TBD</span>
         <span class="badge plain">March 5, 2027 (Fri)</span>
         <span class="badge plain">Coming to cinemas</span>
         <span class="badge plain">Film</span>
@@ -201,6 +208,7 @@ footer a:hover{border-bottom-color:rgba(255,255,255,.35)}
       <div><dt>Format</dt><dd>Feature · in theatres</dd></div>
       <div><dt>Direction & writing</dt><dd>Enrico Casarosa (director) · Andrea Warren (producer) · Pixar Animation Studios · Dario Marianelli (score)</dd></div>
       <div><dt>Availability</dt><dd>United States · Worldwide</dd></div>
+      <div><dt>Rating (Korea / US)</dt><dd>TBD — not yet rated</dd></div>
     </dl>
 
     <section>
@@ -262,16 +270,16 @@ footer a:hover{border-bottom-color:rgba(255,255,255,.35)}
       <h2>Watch next</h2>
       <div class="rel"><a href="../../doraemon-nobitas-steam-powered-time-machine/en/">
       <img src="../../../posters/doraemon46-640.jpg" alt="Doraemon: Nobita&#39;s Steam-Powered Time Machine — official trailer still" width="640" height="360" loading="lazy" decoding="async">
-      <span class="rt"><b>Doraemon: Nobita&#39;s Steam-Powered Time Machine</b><span>Theatres · Mar 5</span></span>
+      <span class="rt"><b>Doraemon: Nobita&#39;s Steam-Powered Time Machine</b><span>Theatres · Mar 5 · TBD</span></span>
     </a><a href="../../medalist-the-movie/en/">
       <img src="../../../posters/medalist-640.jpg" alt="Medalist the Movie — official trailer still" width="640" height="360" loading="lazy" decoding="async">
-      <span class="rt"><b>Medalist the Movie</b><span>Theatres · Feb 19</span></span>
+      <span class="rt"><b>Medalist the Movie</b><span>Theatres · Feb 19 · TBD</span></span>
     </a><a href="../../ghost-end-of-night/en/">
       <img src="../../../posters/ghostnight-640.jpg" alt="ghost – end of night — official trailer still" width="640" height="360" loading="lazy" decoding="async">
-      <span class="rt"><b>ghost – end of night</b><span>Theatres · Feb 11</span></span>
+      <span class="rt"><b>ghost – end of night</b><span>Theatres · Feb 11 · TBD</span></span>
     </a><a href="../../ice-age-boiling-point/en/">
       <img src="../../../posters/iceage6-640.jpg" alt="Ice Age: Boiling Point — official trailer still" width="640" height="360" loading="lazy" decoding="async">
-      <span class="rt"><b>Ice Age: Boiling Point</b><span>Theatres · Feb 5</span></span>
+      <span class="rt"><b>Ice Age: Boiling Point</b><span>Theatres · Feb 5 · TBD</span></span>
     </a></div>
     </section>
 
@@ -282,7 +290,7 @@ footer a:hover{border-bottom-color:rgba(255,255,255,.35)}
   </article>
 
   <footer>
-    <p><b>Sources</b> · Netflix Media Center and Tudum, the official Disney+ Korea and TVING channels, distributor releases. Dates, cast and credits verified Dec 13, 2026.</p>
+    <p><b>Sources</b> · Netflix Media Center and Tudum, the official Disney+ Korea and TVING channels, distributor releases. Age ratings follow KMRB, platform pages and US ratings (MPA / Netflix / Disney+), checked Dec 17, 2026; titles still awaiting a rating are marked TBD. Dates, cast and credits verified Dec 17, 2026.</p>
     <p><b>Disclosure</b> · Trailers link only to each title's official channel. Product links are Coupang and Amazon affiliate links.</p>
     <nav class="footnav" aria-label="Site information">
       <a href="../../../">Home</a>

@@ -68,6 +68,11 @@ a{color:inherit}
 .badge.disney{background:var(--navy)} .badge.tving{background:var(--pink)}
 .badge.theater{background:var(--gold);color:#20180a}
 .badge.plain{background:rgba(255,255,255,.16);color:#f2f0ea;backdrop-filter:blur(4px);letter-spacing:.06em;font-family:Pretendard,sans-serif;font-weight:600;font-size:11px}
+.badge.rate{background:#1F8F5F;color:#fff;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.badge.rate.r-12{background:#2C6FDB}
+.badge.rate.r-15{background:#E8A317;color:#1a1200}
+.badge.rate.r-19{background:#D7192D}
+.badge.rate.r-tbd{background:rgba(255,255,255,.1);border:1px dashed rgba(255,255,255,.46);color:#f2f0ea;backdrop-filter:blur(4px);font-family:Pretendard,sans-serif;font-weight:600}
 .h1block{padding:22px 2px 0}
 h1{font-family:'Black Han Sans',Pretendard,sans-serif;font-weight:400;font-size:clamp(30px,7.4vw,50px);line-height:1.08;margin:0;letter-spacing:-.02em}
 .sub{font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:15px;letter-spacing:.04em;color:var(--muted);margin:8px 0 0}
@@ -77,6 +82,7 @@ h1{font-family:'Black Han Sans',Pretendard,sans-serif;font-weight:400;font-size:
 .facts div{background:rgba(255,255,255,.025);padding:13px 14px}
 .facts dt{font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted2);margin:0 0 4px}
 .facts dd{margin:0;font-size:13.5px;line-height:1.5}
+.facts div:last-child:nth-child(odd){grid-column:1/-1}
 article section{margin:38px 0 0}
 h2{font-family:'Black Han Sans',Pretendard,sans-serif;font-weight:400;font-size:22px;letter-spacing:-.01em;margin:0 0 12px;
   display:flex;align-items:center;gap:10px}
@@ -181,6 +187,7 @@ footer a:hover{border-bottom-color:rgba(255,255,255,.35)}
       <div class="shade" aria-hidden="true"></div>
       <div class="badges">
         <span class="badge theater">THEATRES</span>
+        <span class="badge rate r-tbd">TBD</span>
         <span class="badge plain">January 15, 2027 (Fri)</span>
         <span class="badge plain">Coming to cinemas</span>
         <span class="badge plain">Film</span>
@@ -201,6 +208,7 @@ footer a:hover{border-bottom-color:rgba(255,255,255,.35)}
       <div><dt>Format</dt><dd>Feature · 360+ Japanese theatres</dd></div>
       <div><dt>Direction & writing</dt><dd>Mitsuo Fukuda (director) · Shigeru Morita, Chiaki Morosawa &amp; Mitsuo Fukuda (screenplay) · Sunrise · Bandai Namco Filmworks &amp; Shochiku</dd></div>
       <div><dt>Availability</dt><dd>Japan · Worldwide</dd></div>
+      <div><dt>Rating (Korea / US)</dt><dd>TBD — not yet rated</dd></div>
     </dl>
 
     <section>
@@ -262,16 +270,16 @@ footer a:hover{border-bottom-color:rgba(255,255,255,.35)}
       <h2>Watch next</h2>
       <div class="rel"><a href="../../jumanji-open-world/en/">
       <img src="../../../posters/jumanji-640.jpg" alt="Jumanji: Open World — official trailer still" width="640" height="360" loading="lazy" decoding="async">
-      <span class="rt"><b>Jumanji: Open World</b><span>Theatres · Jan 13</span></span>
+      <span class="rt"><b>Jumanji: Open World</b><span>Theatres · Jan 13 · PG-13</span></span>
     </a><a href="../../witch-on-the-holy-night/en/">
       <img src="../../../posters/mahoyo-640.jpg" alt="Witch on the Holy Night — official trailer still" width="640" height="360" loading="lazy" decoding="async">
-      <span class="rt"><b>Witch on the Holy Night</b><span>Theatres · Jan 29</span></span>
+      <span class="rt"><b>Witch on the Holy Night</b><span>Theatres · Jan 29 · PG-13</span></span>
     </a><a href="../../cattle-run/en/">
       <img src="../../../posters/jeonggane-640.jpg" alt="Cattle Run — official trailer still" width="640" height="360" loading="lazy" decoding="async">
-      <span class="rt"><b>Cattle Run</b><span>Theatres · Jan 13</span></span>
+      <span class="rt"><b>Cattle Run</b><span>Theatres · Jan 13 · 12+</span></span>
     </a><a href="../../ode-to-my-father-2/en/">
       <img src="../../../posters/gukje2-640.jpg" alt="Ode to My Father 2 — official trailer still" width="640" height="360" loading="lazy" decoding="async">
-      <span class="rt"><b>Ode to My Father 2</b><span>Theatres · Jan 2027</span></span>
+      <span class="rt"><b>Ode to My Father 2</b><span>Theatres · Jan 2027 · TBD</span></span>
     </a></div>
     </section>
 
@@ -282,7 +290,7 @@ footer a:hover{border-bottom-color:rgba(255,255,255,.35)}
   </article>
 
   <footer>
-    <p><b>Sources</b> · Netflix Media Center and Tudum, the official Disney+ Korea and TVING channels, distributor releases. Dates, cast and credits verified Dec 13, 2026.</p>
+    <p><b>Sources</b> · Netflix Media Center and Tudum, the official Disney+ Korea and TVING channels, distributor releases. Age ratings follow KMRB, platform pages and US ratings (MPA / Netflix / Disney+), checked Dec 17, 2026; titles still awaiting a rating are marked TBD. Dates, cast and credits verified Dec 17, 2026.</p>
     <p><b>Disclosure</b> · Trailers link only to each title's official channel. Product links are Coupang and Amazon affiliate links.</p>
     <nav class="footnav" aria-label="Site information">
       <a href="../../../">Home</a>

@@ -142,6 +142,21 @@
   .prow .sep{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,.26);flex:0 0 auto}
   .prow .kind{font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;
     color:rgba(255,255,255,.6);white-space:nowrap;flex:0 0 auto}
+  /* 시청연령(관람등급) 배지 — 카드 메타 줄·상세 배지·작품 정보 공용 */
+  .rate{display:inline-flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',Pretendard,sans-serif;font-weight:700;line-height:1;
+    letter-spacing:.02em;border-radius:3px;white-space:nowrap;flex:0 0 auto;font-variant-numeric:tabular-nums}
+  .prow .rate{font-size:9px;padding:3px 4px}
+  .rate.r-all{background:#1F8F5F;color:#fff}
+  .rate.r-12{background:#2C6FDB;color:#fff}
+  .rate.r-15{background:#E8A317;color:#1a1200}
+  .rate.r-19{background:#D7192D;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.12)}
+  .rate.r-tbd{background:transparent;color:rgba(255,255,255,.62);border:1px dashed rgba(255,255,255,.34);font-family:Pretendard,sans-serif;font-weight:600;letter-spacing:.02em}
+  .heroart .hbadges .rate{font-size:12px;padding:5px 8px;letter-spacing:.06em}
+  .chip.ratechip[aria-pressed="true"].r-19{background:#D7192D;border-color:#D7192D;color:#fff}
+  .chip.ratechip[aria-pressed="true"].r-15{background:#E8A317;border-color:#E8A317;color:#1a1200}
+  .chip.ratechip[aria-pressed="true"].r-12{background:#2C6FDB;border-color:#2C6FDB;color:#fff}
+  .chip.ratechip[aria-pressed="true"].r-all{background:#1F8F5F;border-color:#1F8F5F;color:#fff}
+  .chip.ratechip[aria-pressed="true"].r-tbd{background:rgba(255,255,255,.22);border-color:rgba(255,255,255,.5);color:#fff}
   .ptitle{font-family:'Black Han Sans',Pretendard,sans-serif;font-size:clamp(15px,4vw,19px);line-height:1.16;margin:0;letter-spacing:-.02em;
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
   .psub{display:block;font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:11px;letter-spacing:.03em;color:rgba(255,255,255,.58);margin:4px 0 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -154,6 +169,7 @@
     .prow .badge.plat{font-size:8.5px;padding:2px 3px;letter-spacing:0}
     .prow .when{font-size:9.5px}
     .prow .kind{font-size:8px;letter-spacing:.04em}
+    .prow .rate{font-size:8px;padding:2.5px 3.5px}
     .prow .cflag{font-size:10px}
     .pmeta{padding:9px 10px 0}
     .ytstat b{font-size:14px}
@@ -249,6 +265,7 @@
   .metagrid div{background:#12121a;padding:10px 12px;min-width:0}
   .metagrid dt{font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted2);margin:0 0 3px;font-family:'Barlow Condensed',sans-serif}
   .metagrid dd{margin:0;font-size:13px;font-weight:600;line-height:1.4}
+  .metagrid div:last-child:nth-child(odd){grid-column:1/-1}
   .sec{margin:22px 0 0}
   .sec h3{font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);
     margin:0 0 10px;display:flex;align-items:center;gap:9px}
@@ -841,7 +858,8 @@ const S = {
     send:"등록", me:"나",
     emptyRev:"첫 한줄평을 남겨 보세요.",
     close:"닫기",
-    metaDate:"공개", metaGenre:"장르", metaMaker:"연출·각본", metaRun:"형식",
+    metaDate:"공개", metaGenre:"장르", metaMaker:"연출·각본", metaRun:"형식", metaRate:"관람등급",
+    ratingAll:"관람등급 전체", ratingAllAges:"전체연령", ratingTbd:"미정", ratingAria:"관람등급 필터", ratingShort:"관람등급",
     foot1:"<b>출처</b> · 넷플릭스 미디어센터(media.netflix.com)와 Netflix Tudum, 디즈니+ 코리아·티빙 공식 채널, 배급사(월트디즈니·워너브러더스·소니픽쳐스·CJ ENM) 보도자료. 공개일·출연·연출 정보는 2026년 12월 16일 확인 기준입니다.",
     foot2:"<b>고지</b> · 예고편은 작품의 공식 배급 채널(넷플릭스·디즈니+·티빙·배급사) 영상만 연결했습니다. 상품 링크는 쿠팡·아마존 제휴 링크이며, 가격·재고는 확인 시점 기준으로 달라질 수 있습니다.",
     foot3:"<b>안내</b> · 줄거리와 관전 포인트는 공개된 작품 정보를 바탕으로 직접 정리한 큐레이션입니다.",
@@ -934,7 +952,8 @@ const S = {
     send:"Post", me:"You",
     emptyRev:"Be the first to leave a line.",
     close:"Close",
-    metaDate:"Release", metaGenre:"Genre", metaMaker:"Director / Writer", metaRun:"Format",
+    metaDate:"Release", metaGenre:"Genre", metaMaker:"Director / Writer", metaRun:"Format", metaRate:"Rating (Korea / US)",
+    ratingAll:"All ratings", ratingAllAges:"All ages", ratingTbd:"TBD", ratingAria:"Korea age rating filter", ratingShort:"Rating",
     foot1:"<b>Sources</b> · Netflix Media Center and Tudum, the official Disney+ Korea and TVING channels, and distributor releases (Walt Disney, Warner Bros., Sony Pictures). Dates, cast and credits verified Dec 15, 2026.",
     foot2:"<b>Disclosure</b> · Trailers link only to each title's official channel (Netflix, Disney+, TVING, distributors). Product links are Coupang and Amazon affiliate links; prices and stock may change.",
     foot3:"<b>Note</b> · Synopses and viewing notes are original curation based on published title information.",
@@ -1019,7 +1038,7 @@ const PICK_PAGES = CAN_EMBED;
 function pickHref(item){ return (PICK_PAGES && PICK_SLUG[item.id]) ? "pick/"+PICK_SLUG[item.id]+"/" : null; }
 const TITLES = [
 {
-  id:"doomsday", poster:"doomsday", month:"dec", kind:"movie", dateISO:"2026-12-16", status:"upcoming", countries:["KR","US","GLOBAL"], platform:"theater",
+  id:"doomsday", poster:"doomsday", month:"dec", kind:"movie", dateISO:"2026-12-16", status:"upcoming", countries:["KR","US","GLOBAL"], platform:"theater", rating:{kr:"12+",us:"PG-13"},
   ko:{
     title:"어벤져스: 둠스데이", sub:"Avengers: Doomsday", badge:"12.16 개봉",
     genre:"히어로 · SF 액션", runtime:"장편 영화 · IMAX·극장 개봉",
@@ -1057,7 +1076,7 @@ const TITLES = [
   trailer:{ko:"[어벤져스: 둠스데이] 메인 예고편", en:"Avengers: Doomsday | Main Trailer | Marvel Korea", url:"https://www.youtube.com/watch?v=Oae1ZnQ15gQ"},
 },
 {
-  id:"dune3", poster:"dune3", month:"dec", kind:"movie", dateISO:"2026-12-16", status:"upcoming", countries:["KR","US","GLOBAL"], platform:"theater",
+  id:"dune3", poster:"dune3", month:"dec", kind:"movie", dateISO:"2026-12-16", status:"upcoming", countries:["KR","US","GLOBAL"], platform:"theater", rating:{kr:"12+",us:"PG-13"},
   ko:{
     title:"듄: 파트 3", sub:"Dune: Part Three", badge:"12.16 개봉",
     genre:"SF · 서사시", runtime:"장편 영화 · IMAX·극장 개봉",
@@ -1095,7 +1114,7 @@ const TITLES = [
   trailer:{ko:"[듄: 파트 3] 1차 예고편", en:"Dune: Part Three | Official Trailer | Warner Bros. Korea", url:"https://www.youtube.com/watch?v=TZONHjWv5XQ"},
 },
 {
-  id:"jumanji", poster:"jumanji", month:"jan", kind:"movie", dateISO:"2027-01-13", status:"upcoming", countries:["KR","US","GLOBAL"], platform:"theater",
+  id:"jumanji", poster:"jumanji", month:"jan", kind:"movie", dateISO:"2027-01-13", status:"upcoming", countries:["KR","US","GLOBAL"], platform:"theater", rating:{kr:"12+",us:"PG-13"},
   ko:{
     title:"쥬만지: 오픈 월드", sub:"Jumanji: Open World", badge:"1.13 개봉",
     genre:"액션 · 코미디 어드벤처", runtime:"장편 영화 · 극장 개봉 (한국어 더빙 동시)",
@@ -1133,7 +1152,7 @@ const TITLES = [
   trailer:{ko:"[쥬만지: 오픈 월드] 메인 예고편", en:"Jumanji: Open World | Main Trailer | Sony Pictures Korea", url:"https://www.youtube.com/watch?v=arW5Nt7JRKc"},
 },
 {
-  id:"jeonggane", poster:"jeonggane", month:"jan", kind:"movie", dateISO:"2027-01-13", status:"upcoming", countries:["KR"], platform:"theater",
+  id:"jeonggane", poster:"jeonggane", month:"jan", kind:"movie", dateISO:"2027-01-13", status:"upcoming", countries:["KR"], platform:"theater", rating:{kr:"12+",us:null},
   ko:{
     title:"정가네", sub:"Cattle Run · 아이슬란드 《램스》 한국판", badge:"1.13 개봉",
     genre:"드라마 · 가족", runtime:"극장 개봉 · 1월 13일 (러닝타임 미정)",
@@ -1171,7 +1190,7 @@ const TITLES = [
   trailer:{ko:"뜻밖의 비밀이 생긴 형제가 온다! [정가네] 메인 예고편", en:"Cattle Run | Main Trailer | Lotte Entertainment", url:"https://www.youtube.com/watch?v=WLLtOCnTI94"},
 },
 {
-  id:"gukje2", poster:"gukje2", month:"jan", kind:"movie", dateISO:null, status:"upcoming", countries:["KR"], platform:"theater",
+  id:"gukje2", poster:"gukje2", month:"jan", kind:"movie", dateISO:null, status:"upcoming", countries:["KR"], platform:"theater", rating:{kr:null,us:null},
   ko:{
     title:"국제시장2", sub:"Ode to My Father 2 · 2027년 1월 개봉", badge:"1월 개봉",
     genre:"드라마 · 가족", runtime:"극장 개봉 · 2027년 1월 (설 연휴까지 이어지는 상영 · 러닝타임 미정)",
@@ -1205,7 +1224,7 @@ const TITLES = [
   trailer:{ko:"[국제시장2] 티저 예고편", en:"Ode to My Father 2 | Teaser Trailer | CJ ENM", url:"https://www.youtube.com/watch?v=4bGeW5ellD4"},
 },
 {
-  id:"hyeonhok", poster:"hyeonhok", month:"jan", kind:"series", dateISO:"2027-01-06", status:"upcoming", countries:["KR","GLOBAL"], platform:"disney",
+  id:"hyeonhok", poster:"hyeonhok", month:"jan", kind:"series", dateISO:"2027-01-06", status:"upcoming", countries:["KR","GLOBAL"], platform:"disney", rating:{kr:"15+",us:null},
   ko:{
     title:"현혹", sub:"Portraits of Delusion · 9부작", badge:"1.6 공개",
     genre:"시대극 · 미스터리 · 뱀파이어", runtime:"시리즈 9부작 (1~4화 → 3화 → 2화 순차 공개)",
@@ -1243,7 +1262,7 @@ const TITLES = [
   trailer:{ko:"현혹 | 티저 예고편 | 디즈니+", en:"Portraits of Delusion | Teaser Trailer | Disney+ Korea", url:"https://www.youtube.com/watch?v=csBdXFyENq4"},
 },
 {
-  id:"ahsoka2", poster:"ahsoka2", month:"jan", kind:"series", dateISO:"2027-01-20", status:"upcoming", countries:["US","GLOBAL"], platform:"disney",
+  id:"ahsoka2", poster:"ahsoka2", month:"jan", kind:"series", dateISO:"2027-01-20", status:"upcoming", countries:["US","GLOBAL"], platform:"disney", rating:{kr:"12+",us:"TV-14"},
   ko:{
     title:"아소카 시즌 2", sub:"Ahsoka S2 · 8부작", badge:"1.20 공개",
     genre:"SF · 스페이스 오페라", runtime:"시리즈 8부작 (회당 약 46분)",
@@ -1281,7 +1300,7 @@ const TITLES = [
   trailer:{ko:"[아소카 시즌 2] 티저 예고편", en:"Star Wars: Ahsoka Season 2 | Teaser Trailer", url:"https://www.youtube.com/watch?v=q8ZTkmBf6Aw"},
 },
 {
-  id:"signal2", poster:"signal2", month:"dec", kind:"series", dateISO:"2026-12-07", status:"released", countries:["KR"], platform:"tving",
+  id:"signal2", poster:"signal2", month:"dec", kind:"series", dateISO:"2026-12-07", status:"released", countries:["KR"], platform:"tving", rating:{kr:"15+",us:null},
   ko:{
     title:"두번째 시그널", sub:"Signal Season 2 · 8부작", badge:"12.7 공개",
     genre:"범죄 · 스릴러", runtime:"시리즈 8부작 (tvN 월화 · 티빙 독점 스트리밍)",
@@ -1319,7 +1338,7 @@ const TITLES = [
   trailer:{ko:"[두번째 시그널] 무전이 울리고 모든 게 틀어졌다 | 종합 예고 | TVING", en:"Signal Season 2 | Official Trailer | TVING", url:"https://www.youtube.com/watch?v=x6yiw4Ch0W8"},
 },
 {
-  id:"daetalchul", poster:"daetalchul", month:"dec", kind:"series", dateISO:"2026-12-02", status:"released", countries:["KR"], platform:"tving",
+  id:"daetalchul", poster:"daetalchul", month:"dec", kind:"series", dateISO:"2026-12-02", status:"released", countries:["KR"], platform:"tving", rating:{kr:"15+",us:null},
   ko:{
     title:"대탈출 : 도시괴담", sub:"The Great Escape: Urban Legends", badge:"12.2 공개",
     genre:"예능 · 탈출 어드벤처", runtime:"예능 · 매주 수요일 2회 공개 (티빙 독점)",
@@ -1357,7 +1376,7 @@ const TITLES = [
   trailer:{ko:"[대탈출 : 도시괴담] 당신은 이 규칙을 지켜낼 수 있겠습니까? | 티저 예고 | TVING", en:"The Great Escape: Urban Legends | Teaser | TVING", url:"https://www.youtube.com/watch?v=fbO48R9cDco"},
 },
 {
-  id:"daeri", poster:"daeri", month:"nov", kind:"series", dateISO:"2026-11-23", status:"released", countries:["KR"], platform:"tving",
+  id:"daeri", poster:"daeri", month:"nov", kind:"series", dateISO:"2026-11-23", status:"released", countries:["KR"], platform:"tving", rating:{kr:"15+",us:null},
   ko:{
     title:"대리수능", sub:"The Substitute · 10부작", badge:"11.23 공개",
     genre:"범죄 · 스릴러", runtime:"시리즈 10부작 (매주 월요일 2회 · 티빙 독점)",
@@ -1395,7 +1414,7 @@ const TITLES = [
   trailer:{ko:"[대리수능] 간절함이 불러온 최악의 선택? | 메인 예고 | TVING", en:"The Substitute | Main Trailer | TVING", url:"https://www.youtube.com/watch?v=ceAT7mPs5x0"},
 },
 {
-  id:"cross2", poster:"cross2", month:"dec", kind:"movie", dateISO:"2026-12-25", status:"upcoming", countries:["KR","GLOBAL"], platform:"netflix",
+  id:"cross2", poster:"cross2", month:"dec", kind:"movie", dateISO:"2026-12-25", status:"upcoming", countries:["KR","GLOBAL"], platform:"netflix", rating:{kr:"15+",us:"TV-MA"},
   ko:{
     title:"크로스 2", sub:"Mission: Cross 2", badge:"12.25 공개",
     genre:"액션 · 코미디", runtime:"장편 영화",
@@ -1433,7 +1452,7 @@ const TITLES = [
   trailer:{ko:"크로스 2 | 티저 예고편 | 넷플릭스", en:"Mission: Cross 2 | Official Teaser | Netflix", url:"https://www.youtube.com/watch?v=bAygxXqKlLk"},
 },
 {
-  id:"tantara", poster:"tantara", month:"dec", kind:"series", dateISO:"2026-12-11", status:"upcoming", countries:["KR","GLOBAL"], platform:"netflix",
+  id:"tantara", poster:"tantara", month:"dec", kind:"series", dateISO:"2026-12-11", status:"upcoming", countries:["KR","GLOBAL"], platform:"netflix", rating:{kr:"19+",us:"TV-MA"},
   ko:{
     title:"천천히 강렬하게", sub:"Tantara · 22부작", badge:"12.11 공개",
     genre:"시대극 · 음악", runtime:"시리즈 22부작 (3주 분할 공개)",
@@ -1471,7 +1490,7 @@ const TITLES = [
   trailer:{ko:"천천히 강렬하게 | 공식 예고편 | 넷플릭스", en:"Tantara | Official Trailer | Netflix Korea", url:"https://www.youtube.com/watch?v=S-RAaQZHpws"},
 },
 {
-  id:"blueroad", poster:"blueroad", month:"nov", kind:"series", dateISO:"2026-11-20", status:"released", countries:["KR","GLOBAL"], platform:"netflix",
+  id:"blueroad", poster:"blueroad", month:"nov", kind:"series", dateISO:"2026-11-20", status:"released", countries:["KR","GLOBAL"], platform:"netflix", rating:{kr:"19+",us:"TV-MA"},
   ko:{
     title:"푸른길", sub:"The Blue Road", badge:"11.20 공개",
     genre:"범죄 · 스릴러", runtime:"시리즈",
@@ -1509,7 +1528,7 @@ const TITLES = [
   trailer:{ko:"푸른길 | 공식 예고편 | 넷플릭스", en:"The Blue Road | Official Trailer | Netflix Korea", url:"https://www.youtube.com/watch?v=KR4FSCGPtLM"},
 },
 {
-  id:"hon", poster:"hon", month:"soon", kind:"series", dateISO:null, status:"production", countries:["KR","GLOBAL"], platform:"netflix",
+  id:"hon", poster:"hon", month:"soon", kind:"series", dateISO:null, status:"production", countries:["KR","GLOBAL"], platform:"netflix", rating:{kr:null,us:null},
   ko:{
     title:"혼: 삼각의 시간", sub:"The Twilight Between Us", badge:"제작 확정", release:"공개일 미정",
     genre:"사극 · 로맨스 · 액션", runtime:"시리즈",
@@ -1547,7 +1566,7 @@ const TITLES = [
   trailer:null,
 },
 {
-  id:"cliff", poster:"cliff", month:"dec", kind:"movie", dateISO:"2026-12-23", status:"upcoming", countries:["US","GLOBAL"], platform:"netflix",
+  id:"cliff", poster:"cliff", month:"dec", kind:"movie", dateISO:"2026-12-23", status:"upcoming", countries:["US","GLOBAL"], platform:"netflix", rating:{kr:"19+",us:"R"},
   ko:{
     title:"클리프 부스의 더 뻔뻔한 모험", sub:"The Further Mis-Adventures of Cliff Booth", badge:"12.23 공개",
     genre:"범죄 · 코미디 드라마", runtime:"143분 · 청소년관람불가",
@@ -1583,7 +1602,7 @@ const TITLES = [
   trailer:{ko:"공식 예고편 (Netflix)", en:"Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=RjEZaUBbUvU"},
 },
 {
-  id:"raygunn", poster:"raygunn", month:"dec", kind:"movie", dateISO:"2026-12-18", status:"upcoming", countries:["US","GLOBAL"], platform:"netflix", anim:true,
+  id:"raygunn", poster:"raygunn", month:"dec", kind:"movie", dateISO:"2026-12-18", status:"upcoming", countries:["US","GLOBAL"], platform:"netflix", rating:{kr:"12+",us:"PG"}, anim:true,
   ko:{
     title:"레이 건", sub:"Ray Gunn", badge:"12.18 공개",
     genre:"애니메이션 · SF 누아르", runtime:"1시간 59분 · PG",
@@ -1619,7 +1638,7 @@ const TITLES = [
   trailer:{ko:"공식 예고편 (Netflix)", en:"Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=VL-xjzQFWsY"},
 },
 {
-  id:"pride", poster:"pride", month:"dec", kind:"series", dateISO:"2026-12-03", status:"released", countries:["US","GLOBAL"], platform:"netflix",
+  id:"pride", poster:"pride", month:"dec", kind:"series", dateISO:"2026-12-03", status:"released", countries:["US","GLOBAL"], platform:"netflix", rating:{kr:"12+",us:"TV-PG"},
   ko:{
     title:"오만과 편견", sub:"Pride and Prejudice · 6부작", badge:"12.03 공개",
     genre:"시대극 · 로맨스", runtime:"리미티드 시리즈 6부작",
@@ -1657,7 +1676,7 @@ const TITLES = [
   trailer:{ko:"오만과 편견 | 공식 예고편 | 넷플릭스", en:"Pride and Prejudice | Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=KuRYRhP6kag"},
 },
 {
-  id:"jonbenet", poster:"jonbenet", month:"dec", kind:"series", dateISO:"2026-12-10", status:"upcoming", countries:["US","GLOBAL"], platform:"netflix",
+  id:"jonbenet", poster:"jonbenet", month:"dec", kind:"series", dateISO:"2026-12-10", status:"upcoming", countries:["US","GLOBAL"], platform:"netflix", rating:{kr:"19+",us:"TV-MA"},
   ko:{
     title:"존베네 램지 살인 사건", sub:"The Murder of JonBenét Ramsey · 8부작", badge:"12.10 공개",
     genre:"실화 · 범죄 드라마", runtime:"리미티드 시리즈 8부작",
@@ -1695,7 +1714,7 @@ const TITLES = [
   trailer:{ko:"존베네 램지 살인 사건 | 공식 예고편 | 넷플릭스", en:"The Murder of JonBenét Ramsey | Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=3cSNBmJxHhg"},
 },
 {
-  id:"quiztopia", poster:"quiztopia", month:"dec", kind:"series", dateISO:"2026-12-17", status:"upcoming", countries:["JP","GLOBAL"], platform:"netflix",
+  id:"quiztopia", poster:"quiztopia", month:"dec", kind:"series", dateISO:"2026-12-17", status:"upcoming", countries:["JP","GLOBAL"], platform:"netflix", rating:{kr:"15+",us:"TV-MA"},
   ko:{
     title:"국민 퀴즈", sub:"Quiztopia · 8부작", badge:"12.17 공개",
     genre:"디스토피아 · 스릴러", runtime:"시리즈 8부작 (전편 한 번에)",
@@ -1733,7 +1752,7 @@ const TITLES = [
   trailer:{ko:"「국민 퀴즈」 메인 예고편 - Netflix", en:"Quiztopia | Main Trailer | Netflix Japan", url:"https://www.youtube.com/watch?v=PwhKysOKphA"},
 },
 {
-  id:"emilyparis", poster:"emilyparis", month:"dec", kind:"series", dateISO:"2026-12-24", status:"upcoming", countries:["US","GLOBAL"], platform:"netflix",
+  id:"emilyparis", poster:"emilyparis", month:"dec", kind:"series", dateISO:"2026-12-24", status:"upcoming", countries:["US","GLOBAL"], platform:"netflix", rating:{kr:"15+",us:"TV-MA"},
   ko:{
     title:"에밀리, 파리에 가다: 마지막 시즌", sub:"Emily in Paris · 시즌 6 (마지막)", badge:"2026.12.24 공개",
     genre:"로맨스 · 코미디", runtime:"시즌 6, 10부작 (전편 동시 공개)",
@@ -1769,7 +1788,7 @@ const TITLES = [
   trailer:{ko:"에밀리, 파리에 가다: 마지막 시즌 | 공식 예고편 | 넷플릭스", en:"Emily in Paris: The Final Season | Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=1pYYKv9bjLs"},
 },
 {
-  id:"retired", poster:"retired", month:"jan", kind:"series", dateISO:"2027-01-04", status:"upcoming", countries:["KR"], platform:"tving",
+  id:"retired", poster:"retired", month:"jan", kind:"series", dateISO:"2027-01-04", status:"upcoming", countries:["KR"], platform:"tving", rating:{kr:"15+",us:null},
   ko:{
     title:"은퇴요원+관리팀", sub:"Retired Personnel Management · tvN 월화 · 티빙·웨이브", badge:"1.4 첫 방송",
     genre:"첩보 · 코미디 · 브로맨스", runtime:"12부작 · 월·화 밤 8시 45분 (1.4 ~ 2.9 예정)",
@@ -1807,7 +1826,7 @@ const TITLES = [
   trailer:{ko:"은퇴요원+관리팀 | 관리팀 티저 | tvN", en:"Retired Personnel Management | Teaser | tvN", url:"https://www.youtube.com/watch?v=cb2LV-IbhH4"},
 },
 {
-  id:"ccw3", poster:"ccw3", month:"jan", kind:"series", dateISO:"2027-01-05", status:"upcoming", countries:["KR","GLOBAL"], platform:"netflix",
+  id:"ccw3", poster:"ccw3", month:"jan", kind:"series", dateISO:"2027-01-05", status:"upcoming", countries:["KR","GLOBAL"], platform:"netflix", rating:{kr:"12+",us:"TV-MA"},
   ko:{
     title:"흑백요리사: 요리 계급 전쟁 시즌3", sub:"Culinary Class Wars · 시즌 3", badge:"2027.01.05 공개",
     genre:"요리 · 서바이벌", runtime:"시리즈 (식당 대항전)",
@@ -1845,7 +1864,7 @@ const TITLES = [
   trailer:{ko:"흑백요리사: 요리 계급 전쟁 시즌3 | 공식 티저 예고편 | 넷플릭스", en:"Culinary Class Wars: Season 3 | Official Teaser | Netflix", url:"https://www.youtube.com/watch?v=orboqg1oHnI"},
 },
 {
-  id:"thetake", poster:"thetake", month:"jan", kind:"movie", dateISO:"2027-01-15", status:"upcoming", countries:["US","GLOBAL"], platform:"netflix",
+  id:"thetake", poster:"thetake", month:"jan", kind:"movie", dateISO:"2027-01-15", status:"upcoming", countries:["US","GLOBAL"], platform:"netflix", rating:{kr:null,us:"R"},
   ko:{
     title:"더 테이크", sub:"The Take", badge:"2027.01.15 공개",
     genre:"범죄 · 스릴러", runtime:"1시간 45분",
@@ -1883,7 +1902,7 @@ const TITLES = [
   trailer:{ko:"더 테이크 | 공식 티저 | 넷플릭스", en:"The Take | Official Teaser | Netflix", url:"https://www.youtube.com/watch?v=XR0zx5NUu-I"},
 },
   {
-  id:"painter", poster:"painter", month:"jan", kind:"movie", dateISO:"2027-01-15", status:"upcoming", countries:["KR","US","GLOBAL"], platform:"disney",
+  id:"painter", poster:"painter", month:"jan", kind:"movie", dateISO:"2027-01-15", status:"upcoming", countries:["KR","US","GLOBAL"], platform:"disney", rating:{kr:null,us:"R"},
   ko:{
     title:"페인터",
     sub:"Painter · 디즈니+ · 훌루",
@@ -1922,10 +1941,10 @@ const TITLES = [
       {name:"John Wick: Chapter 4 [4K UHD + Blu-ray + Digital]", price:"$17.44", why:"The film Derek Kolstad wrote before this one, and the clearest place to see the grammar Painter is built on: long takes, few cuts, a body that keeps moving.", store:"amazon", url:"https://www.amazon.com/dp/B0BZ5DCBPZ?tag=oscartechnews-20"}
     ]
   },
-  trailer:{ko:"페인터 | 티저 예고편 | 디즈니+", en:"Painter | Official Trailer | Hulu", url:"https://www.youtube.com/watch?v=IwDGfppKxSE"},
+  trailer:{ko:"페인터 | 공식 예고편 | Hulu", en:"Painter | Official Trailer | Hulu", url:"https://www.youtube.com/watch?v=Dp2OqbNz9yQ"},
 },
 {
-  id:"awakening", poster:"awakening", month:"jan", kind:"series", dateISO:"2027-01-15", status:"upcoming", countries:["KR"], platform:"netflix",
+  id:"awakening", poster:"awakening", month:"jan", kind:"series", dateISO:"2027-01-15", status:"upcoming", countries:["KR"], platform:"netflix", rating:{kr:"15+",us:null},
   ko:{
     title:"각성",
     sub:"EXCITATIO · SBS 금토 · 넷플릭스 동시 공개",
@@ -1966,7 +1985,7 @@ const TITLES = [
   trailer:{ko:"각성 | 오프닝 타이틀 티저 | SBS", en:"EXCITATIO | Opening Title Teaser | SBS", url:"https://www.youtube.com/watch?v=VgMs75e3QVM"},
 },
 {
-  id:"assembly", poster:"assembly", month:"jan", kind:"series", dateISO:"2027-01-16", status:"upcoming", countries:["KR"], platform:"tving",
+  id:"assembly", poster:"assembly", month:"jan", kind:"series", dateISO:"2027-01-16", status:"upcoming", countries:["KR"], platform:"tving", rating:{kr:"15+",us:null},
   ko:{
     title:"의원님이 보우하사",
     sub:"My Ghostly Running Mate · tvN 토일 · 티빙",
@@ -2005,7 +2024,7 @@ const TITLES = [
   trailer:null,
 },
 {
-  id:"blueeye", poster:"blueeye", month:"jan", kind:"series", dateISO:"2027-01-19", status:"upcoming", countries:["US","GLOBAL"], platform:"netflix", anim:true,
+  id:"blueeye", poster:"blueeye", month:"jan", kind:"series", dateISO:"2027-01-19", status:"upcoming", countries:["US","GLOBAL"], platform:"netflix", rating:{kr:"19+",us:"TV-MA"}, anim:true,
   ko:{
     title:"푸른 눈의 사무라이 시즌 2", sub:"Blue Eye Samurai · 6부작", badge:"2027.01.19 공개",
     genre:"애니메이션 · 시대극 액션", runtime:"시리즈 6부작",
@@ -2043,7 +2062,7 @@ const TITLES = [
   trailer:{ko:"푸른 눈의 사무라이 시즌 2 | 공식 예고편 | 넷플릭스", en:"Blue Eye Samurai: Season 2 | Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=fW6mHTk-XAk"},
 },
 {
-  id:"sakamoto", poster:"sakamoto", month:"jan", kind:"series", dateISO:"2027-01-18", status:"upcoming", countries:["JP","GLOBAL"], platform:"netflix", anim:true,
+  id:"sakamoto", poster:"sakamoto", month:"jan", kind:"series", dateISO:"2027-01-18", status:"upcoming", countries:["JP","GLOBAL"], platform:"netflix", rating:{kr:"19+",us:"TV-MA"}, anim:true,
   ko:{
     title:"사카모토 데이즈 시즌 2", sub:"SAKAMOTO DAYS · 2기", badge:"2027.01.18 공개",
     genre:"액션 · 코미디 애니메이션", runtime:"애니메이션 시리즈 (주 1회)",
@@ -2081,7 +2100,7 @@ const TITLES = [
   trailer:{ko:"사카모토 데이즈 2기 | 공식 예고편 | Netflix Anime", en:"SAKAMOTO DAYS Season 2 | Official Trailer | Netflix Anime", url:"https://www.youtube.com/watch?v=EwWkyHaSmkE"},
 },
 {
-  id:"threebody", poster:"threebody", month:"jan", kind:"series", dateISO:"2027-01-14", status:"upcoming", countries:["US","GLOBAL"], platform:"netflix",
+  id:"threebody", poster:"threebody", month:"jan", kind:"series", dateISO:"2027-01-14", status:"upcoming", countries:["US","GLOBAL"], platform:"netflix", rating:{kr:"19+",us:"TV-MA"},
   ko:{
     title:"삼체 시즌 2", sub:"3 Body Problem · 6부작", badge:"2027.01.14 공개",
     genre:"SF · 스릴러", runtime:"시리즈 6부작 (회당 1시간)",
@@ -2121,7 +2140,7 @@ const TITLES = [
   trailer:{ko:"삼체 시즌 2 | 공식 예고편 | 넷플릭스", en:"3 Body Problem: Season 2 | Official Teaser | Netflix", url:"https://www.youtube.com/watch?v=KInfw7kCPkc"},
 },
 {
-  id:"ink", poster:"ink", month:"jan", kind:"movie", dateISO:"2027-01-08", status:"upcoming", countries:["US"], platform:"netflix",
+  id:"ink", poster:"ink", month:"jan", kind:"movie", dateISO:"2027-01-08", status:"upcoming", countries:["US"], platform:"netflix", rating:{kr:null,us:"R"},
   ko:{
     title:"잉크", sub:"INK · 대니 보일", badge:"2027.01.08 (미국·중남미)",
     genre:"드라마 · 실화", runtime:"장편 영화",
@@ -2157,7 +2176,7 @@ const TITLES = [
   trailer:{ko:"잉크 | 공식 예고편 | 넷플릭스", en:"INK | Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=IdIaiqvtUCw"},
 },
   {
-  id:"hirayasumi", poster:"hirayasumi", month:"jan", kind:"series", dateISO:"2027-01-10", status:"upcoming", countries:["JP","GLOBAL"], platform:"netflix", anim:true,
+  id:"hirayasumi", poster:"hirayasumi", month:"jan", kind:"series", dateISO:"2027-01-10", status:"upcoming", countries:["JP","GLOBAL"], platform:"netflix", rating:{kr:null,us:null}, anim:true,
   ko:{
     title:"매일, 휴일",
     sub:"히라야스미 · 넷플릭스 · NHK",
@@ -2195,7 +2214,7 @@ const TITLES = [
   trailer:{ko:"히라야스미 | 예고편 | Netflix Japan", en:"Hirayasumi | Official Trailer | Netflix Anime", url:"https://www.youtube.com/watch?v=3uHJk9TRiV4"},
 },
 {
-  id:"sticks", poster:"sticks", month:"feb", kind:"series", dateISO:"2027-02-04", status:"upcoming", countries:["US","GLOBAL"], platform:"netflix",
+  id:"sticks", poster:"sticks", month:"feb", kind:"series", dateISO:"2027-02-04", status:"upcoming", countries:["US","GLOBAL"], platform:"netflix", rating:{kr:null,us:null},
   ko:{
     title:"더 스틱스", sub:"The Sticks · 8부작", badge:"2.4 공개",
     genre:"스포츠 드라마 · 청춘 · 가족", runtime:"시즌 1 · 8부작 (2월 4일 전편 공개)",
@@ -2226,7 +2245,7 @@ const TITLES = [
   trailer:{ko:"The Sticks | 공식 예고편 | Netflix", en:"The Sticks | Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=pD9SPUJ-kWk"},
 },
 {
-  id:"narnia", poster:"narnia", month:"feb", kind:"movie", dateISO:"2027-02-12", status:"upcoming", countries:["US","GLOBAL"], platform:"netflix",
+  id:"narnia", poster:"narnia", month:"feb", kind:"movie", dateISO:"2027-02-12", status:"upcoming", countries:["US","GLOBAL"], platform:"netflix", rating:{kr:null,us:"PG"},
   ko:{
     title:"나니아: 마법사의 조카", sub:"Narnia: The Magician's Nephew · 넷플릭스 4.02", badge:"2027.02.12 극장",
     genre:"판타지 · 모험", runtime:"장편 영화 (IMAX·극장 개봉)",
@@ -2262,7 +2281,7 @@ const TITLES = [
   trailer:{ko:"나니아: 마법사의 조카 | 공식 예고편 | Netflix", en:"NARNIA: THE MAGICIAN'S NEPHEW | Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=gDJ-ini7fF0"},
 },
 {
-  id:"onepiece", poster:"onepiece", month:"feb", kind:"series", dateISO:"2027-02-04", status:"upcoming", countries:["JP","GLOBAL"], platform:"netflix", anim:true,
+  id:"onepiece", poster:"onepiece", month:"feb", kind:"series", dateISO:"2027-02-04", status:"upcoming", countries:["JP","GLOBAL"], platform:"netflix", rating:{kr:null,us:null}, anim:true,
   ko:{
     title:"THE ONE PIECE", sub:"ONE PIECE 리메이크 · 7부작", badge:"2027.02.04 공개",
     genre:"애니메이션 · 모험", runtime:"7부작 (약 300분, 전편 동시 공개)",
@@ -2298,7 +2317,7 @@ const TITLES = [
   trailer:{ko:"THE ONE PIECE | 공식 예고편 | Netflix", en:"THE ONE PIECE | Official Trailer | Netflix", url:"https://www.youtube.com/watch?v=Dh8wBxUv3Is"},
 },
 {
-  id:"ageinnocence", poster:"ageinnocence", month:"feb", kind:"series", dateISO:"2027-02-18", status:"upcoming", countries:["US","GLOBAL"], platform:"netflix",
+  id:"ageinnocence", poster:"ageinnocence", month:"feb", kind:"series", dateISO:"2027-02-18", status:"upcoming", countries:["US","GLOBAL"], platform:"netflix", rating:{kr:null,us:null},
   ko:{
     title:"순수의 시대", sub:"The Age of Innocence · 8부작", badge:"2027.02.18 공개",
     genre:"시대극 · 로맨스", runtime:"8부작 (전편 동시 공개)",
@@ -2326,7 +2345,7 @@ const TITLES = [
   trailer:null,
 },
 {
-  id:"fight84", poster:"fight84", month:"feb", kind:"movie", dateISO:"2027-02-19", status:"upcoming", countries:["US","GLOBAL"], platform:"netflix",
+  id:"fight84", poster:"fight84", month:"feb", kind:"movie", dateISO:"2027-02-19", status:"upcoming", countries:["US","GLOBAL"], platform:"netflix", rating:{kr:null,us:"PG-13"},
   ko:{
     title:"파이트 포 84", sub:"Fight for '84 · 실화", badge:"2027.02.19 공개",
     genre:"스포츠 · 드라마", runtime:"장편 영화",
@@ -2354,7 +2373,7 @@ const TITLES = [
   trailer:null,
 },
 {
-  id:"kennedy", poster:"kennedy", month:"mar", kind:"series", dateISO:"2027-03-25", status:"upcoming", countries:["US","GLOBAL"], platform:"netflix",
+  id:"kennedy", poster:"kennedy", month:"mar", kind:"series", dateISO:"2027-03-25", status:"upcoming", countries:["US","GLOBAL"], platform:"netflix", rating:{kr:null,us:null},
   ko:{
     title:"케네디", sub:"Kennedy · 8부작", badge:"2027.03.25 공개",
     genre:"시대극 · 가족 드라마", runtime:"8부작 (전편 동시 공개)",
@@ -2390,7 +2409,7 @@ const TITLES = [
   trailer:{ko:"케네디 | 퍼스트룩 | 넷플릭스", en:"Kennedy | First Look | Netflix", url:"https://www.youtube.com/watch?v=c7ajLOTAgyc"},
 },
 {
-  id:"jojo", poster:"jojo", month:"jun", kind:"series", dateISO:"2027-06-25", status:"upcoming", countries:["JP","GLOBAL"], platform:"netflix", anim:true,
+  id:"jojo", poster:"jojo", month:"jun", kind:"series", dateISO:"2027-06-25", status:"upcoming", countries:["JP","GLOBAL"], platform:"netflix", rating:{kr:"19+",us:"TV-MA"}, anim:true,
   ko:{
     title:"스틸 볼 런 조조의 기묘한 모험 4th–6th STAGE", sub:"STEEL BALL RUN · 12화", badge:"2027.06.25 공개",
     genre:"애니메이션 · 액션 · 모험", runtime:"애니메이션 시리즈 12화 (매주 금요일)",
@@ -2429,7 +2448,7 @@ const TITLES = [
 },
 /* ── 2026.12.17 추가분: 해외 애니메이션 12편 (2026.12 ~ 2027.06) ── */
 {
-  id:"angrybirds3", poster:"angrybirds3", month:"dec", kind:"movie", dateISO:"2026-12-23", status:"upcoming", countries:["US","GLOBAL"], platform:"theater", anim:true,
+  id:"angrybirds3", poster:"angrybirds3", month:"dec", kind:"movie", dateISO:"2026-12-23", status:"upcoming", countries:["US","GLOBAL"], platform:"theater", rating:{kr:"all",us:"PG"}, anim:true,
   ko:{
     title:"앵그리버드 더 무비 3", sub:"The Angry Birds Movie 3 · 96분", badge:"2026.12.23 개봉",
     genre:"애니메이션 · 코미디 어드벤처", runtime:"96분 · 극장 개봉",
@@ -2467,7 +2486,7 @@ const TITLES = [
   trailer:{ko:"앵그리버드 더 무비 3 | 공식 예고편 2 | 파라마운트", en:"The Angry Birds Movie 3 | Official Trailer 2 | Paramount Pictures", url:"https://www.youtube.com/watch?v=FjYzudbOzlY"},
 },
 {
-  id:"mahoyo", poster:"mahoyo", month:"jan", kind:"movie", dateISO:"2027-01-29", status:"upcoming", countries:["JP","US","GLOBAL"], platform:"theater", anim:true,
+  id:"mahoyo", poster:"mahoyo", month:"jan", kind:"movie", dateISO:"2027-01-29", status:"upcoming", countries:["JP","US","GLOBAL"], platform:"theater", rating:{kr:null,us:"PG-13"}, anim:true,
   ko:{
     title:"마법사의 밤", sub:"Witch on the Holy Night · 북미 개봉", badge:"2027.01.29 개봉(북미)",
     genre:"애니메이션 · 판타지", runtime:"장편 · 일본 2026.11.20 개봉",
@@ -2505,7 +2524,7 @@ const TITLES = [
   trailer:{ko:"마법사의 밤 | 공식 예고편 2 | 크런치롤", en:"Witch on the Holy Night | Official Trailer 2 | Crunchyroll", url:"https://www.youtube.com/watch?v=UGnGTBBszJI"},
 },
 {
-  id:"bridebarrier", poster:"bridebarrier", month:"jan", kind:"series", dateISO:"2027-01-06", status:"upcoming", countries:["JP","GLOBAL"], platform:"netflix", anim:true,
+  id:"bridebarrier", poster:"bridebarrier", month:"jan", kind:"series", dateISO:"2027-01-06", status:"upcoming", countries:["JP","GLOBAL"], platform:"netflix", rating:{kr:null,us:null}, anim:true,
   ko:{
     title:"결계사의 꽃 한 송이", sub:"Bride of the Barrier Master · 1화 1시간 스페셜", badge:"2027.01.06 공개",
     genre:"애니메이션 · 로맨스 판타지", runtime:"TV 애니메이션 · 매주 수요일 (넷플릭스 동시·선행)",
@@ -2543,7 +2562,7 @@ const TITLES = [
   trailer:{ko:"결계사의 꽃 한 송이 | 공식 예고편 | 넷플릭스", en:"Bride of the Barrier Master | Official Trailer | Netflix Anime", url:"https://www.youtube.com/watch?v=c67T_cUNykc"},
 },
 {
-  id:"gundamseedzero", poster:"gundamseedzero", month:"jan", kind:"movie", dateISO:"2027-01-15", status:"upcoming", countries:["JP","GLOBAL"], platform:"theater", anim:true,
+  id:"gundamseedzero", poster:"gundamseedzero", month:"jan", kind:"movie", dateISO:"2027-01-15", status:"upcoming", countries:["JP","GLOBAL"], platform:"theater", rating:{kr:null,us:null}, anim:true,
   ko:{
     title:"기동전사 건담 SEED FREEDOM ZERO", sub:"Mobile Suit Gundam SEED FREEDOM ZERO · 360관 이상", badge:"2027.01.15 개봉(일본)",
     genre:"애니메이션 · SF 로봇 액션", runtime:"극장판 · 일본 360관 이상 개봉",
@@ -2581,7 +2600,7 @@ const TITLES = [
   trailer:{ko:"기동전사 건담 SEED FREEDOM ZERO | 본예고 | 건담 채널", en:"Mobile Suit Gundam SEED FREEDOM ZERO | Main Trailer | Gundam Channel", url:"https://www.youtube.com/watch?v=hW_NDIKdpr4"},
 },
 {
-  id:"iceage6", poster:"iceage6", month:"feb", kind:"movie", dateISO:"2027-02-05", status:"upcoming", countries:["US","GLOBAL"], platform:"theater", anim:true,
+  id:"iceage6", poster:"iceage6", month:"feb", kind:"movie", dateISO:"2027-02-05", status:"upcoming", countries:["US","GLOBAL"], platform:"theater", rating:{kr:null,us:null}, anim:true,
   ko:{
     title:"아이스 에이지: 보일링 포인트", sub:"Ice Age: Boiling Point · 6번째 이야기", badge:"2027.02.05 개봉",
     genre:"애니메이션 · 모험 · 코미디", runtime:"장편 · 극장 개봉",
@@ -2619,7 +2638,7 @@ const TITLES = [
   trailer:{ko:"아이스 에이지: 보일링 포인트 | 공식 예고편 | 디즈니", en:"Ice Age: Boiling Point | Official Trailer | Disney", url:"https://www.youtube.com/watch?v=e67Qtn_3hkc"},
 },
 {
-  id:"ghostnight", poster:"ghostnight", month:"feb", kind:"movie", dateISO:"2027-02-11", status:"upcoming", countries:["JP","GLOBAL"], platform:"theater", anim:true,
+  id:"ghostnight", poster:"ghostnight", month:"feb", kind:"movie", dateISO:"2027-02-11", status:"upcoming", countries:["JP","GLOBAL"], platform:"theater", rating:{kr:null,us:null}, anim:true,
   ko:{
     title:"고스트 / 밤의 끝", sub:"ghost – end of night · 나쓰메 신고 첫 극장 장편", badge:"2027.02.11 개봉(일본)",
     genre:"애니메이션 · SF 드라마", runtime:"장편 · 일본 극장 개봉",
@@ -2657,7 +2676,7 @@ const TITLES = [
   trailer:{ko:"영화 ghost / 밤의 끝 | 본예고 | 반다이남코 필름웍스", en:"ghost – end of night | Main Trailer | Bandai Namco Filmworks", url:"https://www.youtube.com/watch?v=U-M6dQImHrI"},
 },
 {
-  id:"medalist", poster:"medalist", month:"feb", kind:"movie", dateISO:"2027-02-19", status:"upcoming", countries:["JP","GLOBAL"], platform:"theater", anim:true,
+  id:"medalist", poster:"medalist", month:"feb", kind:"movie", dateISO:"2027-02-19", status:"upcoming", countries:["JP","GLOBAL"], platform:"theater", rating:{kr:null,us:null}, anim:true,
   ko:{
     title:"극장판 메달리스트", sub:"Medalist the Movie · 전일본 노비스 편", badge:"2027.02.19 개봉(일본)",
     genre:"애니메이션 · 스포츠 · 청춘", runtime:"장편 · 일본 극장 개봉",
@@ -2695,7 +2714,7 @@ const TITLES = [
   trailer:{ko:"극장판 메달리스트 | 특보 | 2027.02.19", en:"Medalist the Movie | Teaser | Feb 19, 2027", url:"https://www.youtube.com/watch?v=FacTE-pO9dI"},
 },
 {
-  id:"gatto", poster:"gatto", month:"mar", kind:"movie", dateISO:"2027-03-05", status:"upcoming", countries:["US","GLOBAL"], platform:"theater", anim:true,
+  id:"gatto", poster:"gatto", month:"mar", kind:"movie", dateISO:"2027-03-05", status:"upcoming", countries:["US","GLOBAL"], platform:"theater", rating:{kr:null,us:null}, anim:true,
   ko:{
     title:"가토", sub:"Gatto · 픽사 오리지널", badge:"2027.03.05 개봉",
     genre:"애니메이션 · 판타지", runtime:"장편 · 극장 개봉",
@@ -2733,7 +2752,7 @@ const TITLES = [
   trailer:{ko:"가토 | 공식 예고편 | 픽사", en:"Gatto | Official Trailer | Pixar", url:"https://www.youtube.com/watch?v=fq7Q-dtIZeM"},
 },
 {
-  id:"doraemon46", poster:"doraemon46", month:"mar", kind:"movie", dateISO:"2027-03-05", status:"upcoming", countries:["JP","GLOBAL"], platform:"theater", anim:true,
+  id:"doraemon46", poster:"doraemon46", month:"mar", kind:"movie", dateISO:"2027-03-05", status:"upcoming", countries:["JP","GLOBAL"], platform:"theater", rating:{kr:null,us:null}, anim:true,
   ko:{
     title:"극장판 도라에몽: 노비타의 증기시간차", sub:"Doraemon the Movie: Nobita's Steam-Powered Time Machine · 46번째", badge:"2027.03.05 개봉(일본)",
     genre:"애니메이션 · 가족 · 모험", runtime:"장편 · 일본 극장 개봉",
@@ -2771,7 +2790,7 @@ const TITLES = [
   trailer:{ko:"극장판 도라에몽: 노비타의 증기시간차 | 예고편 | 2027.03.05", en:"Doraemon: Nobita's Steam-Powered Time Machine | Trailer | Mar 5, 2027", url:"https://www.youtube.com/watch?v=kN-4-GGvDa8"},
 },
 {
-  id:"girlsbandcry", poster:"girlsbandcry", month:"may", kind:"movie", dateISO:"2027-05-21", status:"upcoming", countries:["JP","GLOBAL"], platform:"theater", anim:true,
+  id:"girlsbandcry", poster:"girlsbandcry", month:"may", kind:"movie", dateISO:"2027-05-21", status:"upcoming", countries:["JP","GLOBAL"], platform:"theater", rating:{kr:null,us:null}, anim:true,
   ko:{
     title:"걸즈 밴드 크라이 THE MOVIE", sub:"Girls Band Cry THE MOVIE · 완전 신작", badge:"2027.05.21 개봉(일본)",
     genre:"애니메이션 · 음악 · 청춘", runtime:"장편 · 일본 극장 개봉",
@@ -2809,7 +2828,7 @@ const TITLES = [
   trailer:{ko:"걸즈 밴드 크라이 THE MOVIE | 특보 | 2027.05.21", en:"Girls Band Cry THE MOVIE | Teaser | May 21, 2027", url:"https://www.youtube.com/watch?v=cuywy0zVBPo"},
 },
 {
-  id:"spiderverse3", poster:"spiderverse3", month:"jun", kind:"movie", dateISO:"2027-06-18", status:"upcoming", countries:["US","GLOBAL"], platform:"theater", anim:true,
+  id:"spiderverse3", poster:"spiderverse3", month:"jun", kind:"movie", dateISO:"2027-06-18", status:"upcoming", countries:["US","GLOBAL"], platform:"theater", rating:{kr:null,us:null}, anim:true,
   ko:{
     title:"스파이더맨: 비욘드 더 스파이더버스", sub:"Spider-Man: Beyond the Spider-Verse · 3부작 완결", badge:"2027.06.18 개봉(미국)",
     genre:"애니메이션 · 슈퍼히어로", runtime:"장편 · IMAX·극장 개봉",
@@ -2847,7 +2866,7 @@ const TITLES = [
   trailer:{ko:"스파이더맨: 비욘드 더 스파이더버스 | 공식 예고편 | 소니 픽처스", en:"Spider-Man: Beyond the Spider-Verse | Official Trailer | Sony Pictures", url:"https://www.youtube.com/watch?v=pDFKv81BxFU"},
 },
 {
-  id:"shrek5", poster:"shrek5", month:"jun", kind:"movie", dateISO:"2027-06-30", status:"upcoming", countries:["US","GLOBAL"], platform:"theater", anim:true,
+  id:"shrek5", poster:"shrek5", month:"jun", kind:"movie", dateISO:"2027-06-30", status:"upcoming", countries:["US","GLOBAL"], platform:"theater", rating:{kr:null,us:"PG"}, anim:true,
   ko:{
     title:"슈렉 5", sub:"Shrek 5 · 17년 만의 다섯 번째 이야기", badge:"2027.06.30 개봉(미국)",
     genre:"애니메이션 · 판타지 코미디", runtime:"장편 · 극장 개봉",
@@ -2909,7 +2928,7 @@ function setUrlLang(v){
   }catch(e){ /* 미니앱 등에서는 주소를 바꾸지 않습니다 */ }
 }
 let lang = (urlLang() || LS.get("np_lang","ko"))==="en" ? "en" : "ko";
-let fMonth = "all", fKind = "all", fCountry = "all", fPlat = "all", fAnim = false;
+let fMonth = "all", fKind = "all", fCountry = "all", fPlat = "all", fAnim = false, fRating = "all";
 let view = "grid", rankTab = "user";
 let q = "", qToks = [];          // 검색어와, 대소문자·문장부호를 걷어낸 검색 토큰
 let currentId = null;
@@ -2957,7 +2976,7 @@ const YTSTATS = {
     fight84:{videoId:null, likes:null, updatedAt:null},
     kennedy:{videoId:"c7ajLOTAgyc", likes:7612, updatedAt:"2026-12-17T00:11:55.000Z"},
     jojo:{videoId:"13wjnh_3gx8", likes:40176, updatedAt:"2026-12-17T00:11:51.000Z"},
-    painter:{videoId:"IwDGfppKxSE", likes:46, updatedAt:"2026-12-16T00:26:26.115Z"},
+    painter:{videoId:"Dp2OqbNz9yQ", likes:null, updatedAt:"2026-12-17T00:30:00.000Z"},
     awakening:{videoId:"VgMs75e3QVM", likes:147, updatedAt:"2026-12-17T00:12:02.000Z"},
     assembly:{videoId:null, likes:null, updatedAt:null},
     retired:{videoId:"cb2LV-IbhH4", likes:381, updatedAt:"2026-12-17T00:12:06.000Z"},
@@ -3731,6 +3750,68 @@ function inPlat(item){ return fPlat==="all" || platOf(item)===fPlat; }
 /* 애니메이션 분류 — TITLES에서 anim:true 인 작품만. 다른 필터와 AND 로 겹칩니다. */
 function isAnim(item){ return !!item.anim; }
 function inAnim(item){ return !fAnim || isAnim(item); }
+/* ─────────────── 시청연령(관람등급) ───────────────
+   rating:{kr,us} — kr은 한국 등급(전체=all, 12+, 15+, 19+, null=미정), us는 미국 기준(PG-13, TV-MA 등, 없으면 null).
+   한국어 화면은 한국 등급을, English 화면은 미국 등급(없으면 한국 등급)을 배지로 보여 줍니다. */
+const RATE_LEVEL = {"all":"all", "12+":"12", "15+":"15", "19+":"19"};
+function ratingOf(item){ return (item && item.rating) || {}; }
+function krEn(k){ return k === "all" ? "ALL" : k; }
+function krKoFull(k){ return k === "all" ? "전체 관람가" : k.replace("+", "세 이상 관람가"); }
+function usLevelClass(us){
+  if(/^(G|TV-Y|TV-Y7|TV-G|TV-PG)$/.test(us)) return "all";
+  if(us === "PG") return "12";
+  if(us === "PG-13" || us === "TV-14") return "15";
+  return "19";
+}
+function ratingBadgeOf(item){
+  const r = ratingOf(item);
+  if(lang === "en"){
+    if(r.us) return { text: r.us, cls: "r-" + usLevelClass(r.us), title: "US rating " + r.us + (r.kr ? " · Korea " + krEn(r.kr) : "") };
+    if(r.kr) return { text: krEn(r.kr), cls: "r-" + RATE_LEVEL[r.kr], title: "Korea rating " + krEn(r.kr) };
+    return { text: "TBD", cls: "r-tbd", title: "Rating not announced yet" };
+  }
+  if(r.kr) return { text: r.kr === "all" ? "전체" : r.kr, cls: "r-" + RATE_LEVEL[r.kr], title: "관람등급 " + krKoFull(r.kr) + (r.us ? " · 미국 " + r.us : "") };
+  return { text: "미정", cls: "r-tbd", title: r.us ? "한국 등급 미정 · 미국 " + r.us : "공식 등급 발표 전" };
+}
+function rateBadge(item, extraCls){
+  const b = ratingBadgeOf(item);
+  return `<span class="rate ${b.cls}${extraCls ? " " + extraCls : ""}" title="${escapeHtml(b.title)}">${escapeHtml(b.text)}</span>`;
+}
+function ratingDetail(item){
+  const r = ratingOf(item);
+  if(lang === "en"){
+    const parts = [];
+    if(r.us) parts.push(r.us + " (US)");
+    if(r.kr) parts.push(krEn(r.kr) + " (Korea)");
+    return parts.length ? parts.join(" · ") : "TBD — not yet rated";
+  }
+  if(!r.kr && !r.us) return "미정 — 공식 등급 발표 전";
+  const parts = [];
+  if(r.kr) parts.push(krKoFull(r.kr) + " (한국)");
+  else parts.push("한국 등급 미정");
+  if(r.us) parts.push(r.us + " (미국)");
+  return parts.join(" · ");
+}
+function ratingBucket(item){
+  const r = ratingOf(item);
+  return r.kr ? (r.kr === "all" ? "allages" : r.kr) : "tbd";
+}
+function inRating(item){ return fRating === "all" || ratingBucket(item) === fRating; }
+function ratingFilterLabel(v){
+  if(v === "allages") return t("ratingAllAges");
+  if(v === "tbd") return t("ratingTbd");
+  return v;
+}
+function ratingSearchText(item){
+  const r = ratingOf(item), parts = ["관람등급", "시청등급", "등급"];
+  if(r.kr){
+    if(r.kr === "all") parts.push("전체", "전체관람가", "전체 연령", "all ages");
+    else parts.push(r.kr, r.kr.replace("+", "세"), r.kr.replace("+", ""));
+    if(r.kr === "19+") parts.push("청불", "청소년 관람불가", "19세 미만", "adults only");
+  } else { parts.push("미정", "tbd"); }
+  if(r.us) parts.push(r.us, r.us.replace(/-/g, " "));
+  return parts.join(" ");
+}
 function platBadge(item, cls){ const k = platOf(item); return `<span class="${cls||"badge plat"} ${k}">${platTag(k)}</span>`; }
 function primaryCty(item){
   const cs = item.countries || ["GLOBAL"];
@@ -3743,7 +3824,7 @@ function inCountry(item){
   return cs.indexOf(fCountry) >= 0;
 }
 function filterList(){
-  const list = TITLES.filter(x=>inQuery(x) && inCountry(x) && inMonth(x) && inKind(x) && inPlat(x) && inAnim(x));
+  const list = TITLES.filter(x=>inQuery(x) && inCountry(x) && inMonth(x) && inKind(x) && inPlat(x) && inAnim(x) && inRating(x));
   if(!qToks.length) return list;
   // 검색 중에는 제목·출연진이 맞은 작품을 앞으로 (점수가 같으면 데이터 순서 그대로)
   return list.map(x=>({x, s:queryScore(x)})).sort((a,b)=> b.s - a.s).map(r=>r.x);
@@ -3771,7 +3852,7 @@ function idxOf(item){
     });
     const p = platMeta(platOf(item));
     const t = normText(T.join(" ")), c = normText(C.join(" ")), g = normText(G.join(" "));
-    IDX[item.id] = { t, c, g, hay: [t, c, g, normText(S.join(" ")), normText(p.ko + " " + p.en + " " + p.tag)].join(" ") };
+    IDX[item.id] = { t, c, g, hay: [t, c, g, normText(S.join(" ")), normText(p.ko + " " + p.en + " " + p.tag), normText(ratingSearchText(item))].join(" ") };
   }
   return IDX[item.id];
 }
@@ -3808,6 +3889,7 @@ function scopeLabel(){
   if(fMonth!=="all") parts.push(monthLabel(fMonth));
   if(fKind!=="all") parts.push(kindLabel(fKind));
   if(fAnim) parts.push(t("animShort"));
+  if(fRating!=="all") parts.push(t("ratingShort") + " " + ratingFilterLabel(fRating));
   return parts.join(" · ");
 }
 function kindLabel(k){
@@ -3926,8 +4008,21 @@ function renderFilters(){
     `<button class="chip" type="button" data-fm="${m.k}" aria-pressed="${fMonth===m.k}">${m.l}<span class="n">${m.n}</span></button>`).join("");  $("#kindRow").innerHTML = kinds.map(k=>
     `<button class="chip" type="button" data-fk="${k.k}" aria-pressed="${fKind===k.k}">${k.l}<span class="n">${k.n}</span></button>`).join("");
   const animCount = aBase.filter(isAnim).length;
-  $("#animRow").innerHTML = `<button class="chip anim" type="button" data-fa="1" aria-pressed="${fAnim}" aria-label="${fAnim ? t("animOff") : t("animAria")}">${t("animLabel")}<span class="n">${animCount}</span></button>`;
-  $$("#animRow .chip").forEach(b=>b.onclick=()=>{ fAnim=!fAnim; renderFilters(); renderGrid(); });
+  const rBase = TITLES.filter(x=>inQuery(x) && inCountry(x) && inMonth(x) && inKind(x) && inPlat(x) && inAnim(x));
+  const rCount = {all:"0"}; ["allages","12+","15+","19+","tbd"].forEach(k=>rCount[k]=0);
+  rBase.forEach(x=>{ rCount[ratingBucket(x)]++; });
+  const rOpts = [
+    {k:"all", l:t("ratingAll"), n:rBase.length, c:""},
+    {k:"allages", l:t("ratingAllAges"), n:rCount.allages, c:"r-all"},
+    {k:"12+", l:"12+", n:rCount["12+"], c:"r-12"},
+    {k:"15+", l:"15+", n:rCount["15+"], c:"r-15"},
+    {k:"19+", l:"19+", n:rCount["19+"], c:"r-19"},
+    {k:"tbd", l:t("ratingTbd"), n:rCount.tbd, c:"r-tbd"}
+  ];
+  $("#animRow").innerHTML = `<button class="chip anim" type="button" data-fa="1" aria-pressed="${fAnim}" aria-label="${fAnim ? t("animOff") : t("animAria")}">${t("animLabel")}<span class="n">${animCount}</span></button>`
+    + rOpts.map(o=>`<button class="chip ratechip ${o.c}" type="button" data-fr="${o.k}" aria-pressed="${fRating===o.k}" aria-label="${t("ratingAria")} ${o.l}">${o.l}<span class="n">${o.n}</span></button>`).join("");
+  $$("#animRow .chip[data-fa]").forEach(b=>b.onclick=()=>{ fAnim=!fAnim; renderFilters(); renderGrid(); });
+  $$("#animRow .chip[data-fr]").forEach(b=>b.onclick=()=>{ const v=b.dataset.fr; fRating = (v!=="all" && fRating===v) ? "all" : v; renderFilters(); renderGrid(); });
   $$("#platformRow .chip").forEach(b=>b.onclick=()=>{ fPlat=b.dataset.fp; renderFilters(); renderGrid(); });
   $$("#countryRow .chip").forEach(b=>b.onclick=()=>{ fCountry=b.dataset.fc; renderFilters(); renderGrid(); });
   $$("#monthRow .chip").forEach(b=>b.onclick=()=>{ fMonth=b.dataset.fm; if(view==="cal") jumpCalToMonth(fMonth); renderFilters(); renderGrid(); });
@@ -3983,6 +4078,7 @@ function cardHTML(item){
         <span class="when${badgeCls}" title="${L.badge}">${whenTxt}</span>
         <span class="sep" aria-hidden="true"></span>
         <span class="kind">${kindLabel(item.kind)}</span>
+        ${rateBadge(item)}
       </span>
       ${titleHTML}
       <span class="psub">${L.sub}</span>
@@ -4070,7 +4166,7 @@ function renderCalendar(){
   const wrap = $("#calView");
   if(!wrap) return;
   if(!calReady) initCalCursor();
-  const base = TITLES.filter(x=>inQuery(x) && inCountry(x) && inKind(x) && inAnim(x));
+  const base = TITLES.filter(x=>inQuery(x) && inCountry(x) && inKind(x) && inAnim(x) && inRating(x));
   const mKey = `${calY}-${pad2(calM+1)}`;
   const inThis = base.filter(x=>x.dateISO && x.dateISO.slice(0,7)===mKey)
     .sort((a,b)=>a.dateISO.localeCompare(b.dateISO));
@@ -4191,7 +4287,7 @@ function renderRanking(){
     scope.innerHTML = `<span>${t("rankScopeFilter")}: <b>${escapeHtml(scopeLabel())}</b> · ${base.length}${lang==="ko" ? t("rankCount") : " " + (base.length===1 ? "title" : t("rankCount"))}</span>
       <button type="button" data-rankall>${t("rankAll")}</button>`;
     const btn = $("[data-rankall]", scope);
-    if(btn) btn.onclick = ()=>{ fCountry="all"; fMonth="all"; fKind="all"; fPlat="all"; fAnim=false; clearSearch(); };
+    if(btn) btn.onclick = ()=>{ fCountry="all"; fMonth="all"; fKind="all"; fPlat="all"; fAnim=false; fRating="all"; clearSearch(); };
   }
 
   const body = $("#rankBody");
@@ -4305,6 +4401,7 @@ function openSheet(id){
       <div class="fade"></div>
       <div class="hbadges">
         ${platBadge(item)}
+        ${rateBadge(item)}
         <span class="badge ${item.status==="production"?"gold":""}">${L.badge}</span>
         <span class="badge ghost">${statusLine(item)}</span>
         <span class="badge ghost">${kindLabel(item.kind)}</span>
@@ -4321,6 +4418,7 @@ function openSheet(id){
         <div><dt>${t("metaGenre")}</dt><dd>${L.genre}</dd></div>
         <div><dt>${t("metaMaker")}</dt><dd>${L.maker}</dd></div>
         <div><dt>${t("metaRun")}</dt><dd>${L.runtime}</dd></div>
+        <div><dt>${t("metaRate")}</dt><dd>${ratingDetail(item)}</dd></div>
       </dl>
 
       <section class="sec">

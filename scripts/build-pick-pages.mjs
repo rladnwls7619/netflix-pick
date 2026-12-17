@@ -226,6 +226,49 @@ const kindWord = (item, lang) => {
   return lang === "ko" ? "시리즈" : "Series";
 };
 
+/* ─────────────── 시청연령(관람등급) ───────────────
+   rating:{kr,us} — kr은 한국 등급(전체=all, 12+, 15+, 19+, null=미정), us는 미국 기준(PG-13, TV-MA 등, null=없음/미정).
+   한국어 페이지는 한국 등급을, English 페이지는 미국 등급(없으면 한국 등급)을 대표 배지로 씁니다. */
+const RATE_LEVEL = { all: "all", "12+": "12", "15+": "15", "19+": "19" };
+const ratingOf = (item) => (item && item.rating) || {};
+const krEn = (k) => (k === "all" ? "ALL" : k);
+const krKoFull = (k) => (k === "all" ? "전체 관람가" : k.replace("+", "세 이상 관람가"));
+function usLevelClass(us) {
+  if (/^(G|TV-Y|TV-Y7|TV-G|TV-PG)$/.test(us)) return "all";
+  if (us === "PG") return "12";
+  if (us === "PG-13" || us === "TV-14") return "15";
+  return "19";
+}
+function rateBadgeOf(item, lang) {
+  const r = ratingOf(item);
+  if (lang === "en") {
+    if (r.us) return { text: r.us, cls: "r-" + usLevelClass(r.us) };
+    if (r.kr) return { text: krEn(r.kr), cls: "r-" + RATE_LEVEL[r.kr] };
+    return { text: "TBD", cls: "r-tbd" };
+  }
+  if (r.kr) return { text: r.kr === "all" ? "전체" : r.kr, cls: "r-" + RATE_LEVEL[r.kr] };
+  return { text: "미정", cls: "r-tbd" };
+}
+function rateBadgeHTML(item, lang) {
+  const b = rateBadgeOf(item, lang);
+  return `<span class="badge rate ${b.cls}">${esc(b.text)}</span>`;
+}
+function rateDetail(item, lang) {
+  const r = ratingOf(item);
+  if (lang === "en") {
+    const p = [];
+    if (r.us) p.push(r.us + " (US)");
+    if (r.kr) p.push(krEn(r.kr) + " (Korea)");
+    return p.length ? p.join(" · ") : "TBD — not yet rated";
+  }
+  if (!r.kr && !r.us) return "미정 — 공식 등급 발표 전";
+  const p = [];
+  if (r.kr) p.push(krKoFull(r.kr) + " (한국)");
+  else p.push("한국 등급 미정");
+  if (r.us) p.push(r.us + " (미국)");
+  return p.join(" · ");
+}
+
 /* ─────────────── 관련 작품 ─────────────── */
 function relatedTo(item, n = 4) {
   const base = Date.parse((item.dateISO || "2099-01-01") + "T00:00:00Z");
@@ -288,6 +331,11 @@ a{color:inherit}
 .badge.disney{background:var(--navy)} .badge.tving{background:var(--pink)}
 .badge.theater{background:var(--gold);color:#20180a}
 .badge.plain{background:rgba(255,255,255,.16);color:#f2f0ea;backdrop-filter:blur(4px);letter-spacing:.06em;font-family:Pretendard,sans-serif;font-weight:600;font-size:11px}
+.badge.rate{background:#1F8F5F;color:#fff;letter-spacing:.04em;font-variant-numeric:tabular-nums}
+.badge.rate.r-12{background:#2C6FDB}
+.badge.rate.r-15{background:#E8A317;color:#1a1200}
+.badge.rate.r-19{background:#D7192D}
+.badge.rate.r-tbd{background:rgba(255,255,255,.1);border:1px dashed rgba(255,255,255,.46);color:#f2f0ea;backdrop-filter:blur(4px);font-family:Pretendard,sans-serif;font-weight:600}
 .h1block{padding:22px 2px 0}
 h1{font-family:'Black Han Sans',Pretendard,sans-serif;font-weight:400;font-size:clamp(30px,7.4vw,50px);line-height:1.08;margin:0;letter-spacing:-.02em}
 .sub{font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:15px;letter-spacing:.04em;color:var(--muted);margin:8px 0 0}
@@ -297,6 +345,7 @@ h1{font-family:'Black Han Sans',Pretendard,sans-serif;font-weight:400;font-size:
 .facts div{background:rgba(255,255,255,.025);padding:13px 14px}
 .facts dt{font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted2);margin:0 0 4px}
 .facts dd{margin:0;font-size:13.5px;line-height:1.5}
+.facts div:last-child:nth-child(odd){grid-column:1/-1}
 article section{margin:38px 0 0}
 h2{font-family:'Black Han Sans',Pretendard,sans-serif;font-weight:400;font-size:22px;letter-spacing:-.01em;margin:0 0 12px;
   display:flex;align-items:center;gap:10px}
@@ -444,7 +493,7 @@ function buildPick(item, lang) {
 
   const T = lang === "ko"
     ? {
-        date: dl.ko, platform: "플랫폼", genre: "장르", format: "형식·편수", maker: "연출·각본", area: "공개 지역",
+        date: dl.ko, platform: "플랫폼", genre: "장르", format: "형식·편수", maker: "연출·각본", area: "공개 지역", rate: "관람등급",
         syn: "줄거리", pts: "관전 포인트", cast: "출연", trailer: "공식 예고편", likes: "유튜브 좋아요",
         likeNone: "집계 전", watch: "유튜브에서 보기", goods: "어울리는 추천 아이템",
         goodsNote: "쿠팡·아마존 제휴 링크입니다. 구매 시 일정 수수료가 발생하며, 가격·재고는 확인 시점 기준으로 달라질 수 있습니다.",
@@ -455,12 +504,12 @@ function buildPick(item, lang) {
         noTrailer: "공식 예고편이 아직 공개되지 않았습니다. 공개되면 이 자리에 영상과 좋아요 수를 함께 올립니다.",
         src: "출처 · 유튜브 공식 예고편 페이지(실제 좋아요 수)",
         asOfWord: "기준", home: "PICKLIST", works: "작품", main: "메인", langLabel: "English",
-        foot1: "<b>출처</b> · 넷플릭스 미디어센터(media.netflix.com)와 Netflix Tudum, 디즈니+ 코리아·티빙 공식 채널, 배급사 보도자료. 공개일·출연·연출 정보는 2026년 12월 14일 확인 기준입니다.",
+        foot1: "<b>출처</b> · 넷플릭스 미디어센터(media.netflix.com)와 Netflix Tudum, 디즈니+ 코리아·티빙 공식 채널, 배급사 보도자료. 관람등급은 영상물등급위원회·플랫폼 공식 표기와 미국 등급(MPA·OTT)을 2026년 12월 17일 기준으로 정리했고, 확정 전 작품은 '미정'으로 표시합니다. 공개일·출연·연출 정보도 같은 기준입니다.",
         foot2: "<b>고지</b> · 예고편은 작품의 공식 배급 채널 영상만 연결했습니다. 상품 링크는 쿠팡·아마존 제휴 링크입니다.",
         headWord: "작품 페이지"
       }
     : {
-        date: dl.en, platform: "Platform", genre: "Genre", format: "Format", maker: "Direction & writing", area: "Availability",
+        date: dl.en, platform: "Platform", genre: "Genre", format: "Format", maker: "Direction & writing", area: "Availability", rate: "Rating (Korea / US)",
         syn: "Synopsis", pts: "Why it's worth watching", cast: "Cast", trailer: "Official trailer", likes: "YouTube likes",
         likeNone: "Not collected yet", watch: "Watch on YouTube", goods: "What to pair it with",
         goodsNote: "Coupang and Amazon affiliate links. We may earn a commission; prices and stock change.",
@@ -471,7 +520,7 @@ function buildPick(item, lang) {
         noTrailer: "No official trailer has been released yet. The video and its like count will appear here once it is.",
         src: "Source · the official trailer's YouTube page (real like counts)",
         asOfWord: "as of", home: "PICKLIST", works: "Titles", main: "Home", langLabel: "한국어",
-        foot1: "<b>Sources</b> · Netflix Media Center and Tudum, the official Disney+ Korea and TVING channels, distributor releases. Dates, cast and credits verified Dec 13, 2026.",
+        foot1: "<b>Sources</b> · Netflix Media Center and Tudum, the official Disney+ Korea and TVING channels, distributor releases. Age ratings follow KMRB, platform pages and US ratings (MPA / Netflix / Disney+), checked Dec 17, 2026; titles still awaiting a rating are marked TBD. Dates, cast and credits verified Dec 17, 2026.",
         foot2: "<b>Disclosure</b> · Trailers link only to each title's official channel. Product links are Coupang and Amazon affiliate links.",
         headWord: "Title page"
       };
@@ -516,7 +565,7 @@ function buildPick(item, lang) {
     // EN 페이지는 /pick/<slug>/en/ 이므로 한 단계 더 올라가야 합니다.
     return `<a href="${lang === "ko" ? `../${slugOf(x)}/` : `../../${slugOf(x)}/en/`}">
       <img src="${root}posters/${x.poster}-640.jpg" alt="${esc(rl.title)} — ${lang === "ko" ? "공식 예고편 이미지" : "official trailer still"}" width="640" height="360" loading="lazy" decoding="async">
-      <span class="rt"><b>${esc(rl.title)}</b><span>${esc(platName(platOf(x), lang))} · ${esc(listDate(x, lang))}</span></span>
+      <span class="rt"><b>${esc(rl.title)}</b><span>${esc(platName(platOf(x), lang))} · ${esc(listDate(x, lang))} · ${esc(rateBadgeOf(x, lang).text)}</span></span>
     </a>`;
   }).join("");
 
@@ -551,6 +600,7 @@ ${masthead(lang, root, lang === "ko" ? "en/" : "../", T.langLabel)}
       <div class="shade" aria-hidden="true"></div>
       <div class="badges">
         <span class="badge ${plat}">${platTag(plat, lang)}</span>
+        ${rateBadgeHTML(item, lang)}
         <span class="badge plain">${esc(dText)}</span>
         <span class="badge plain">${esc(statusText(item, lang))}</span>
         <span class="badge plain">${esc(kindW)}</span>
@@ -571,6 +621,7 @@ ${masthead(lang, root, lang === "ko" ? "en/" : "../", T.langLabel)}
       <div><dt>${T.format}</dt><dd>${esc(L.runtime)}</dd></div>
       <div><dt>${T.maker}</dt><dd>${esc(L.maker)}</dd></div>
       <div><dt>${T.area}</dt><dd>${esc(ctyText(item, lang))}</dd></div>
+      <div><dt>${T.rate}</dt><dd>${esc(rateDetail(item, lang))}</dd></div>
     </dl>
 
     <section>
@@ -663,6 +714,14 @@ function buildJsonLd(item, lang, { canonical, altKo, altEn, ogImage, upDate }) {
   };
   // 공개된 작품만 datePublished. 개봉 전 작품은 날짜를 사실과 다르게 넣지 않습니다.
   if (item.status === "released" && item.dateISO) entity.datePublished = item.dateISO;
+  // 관람등급(확인된 것만). 미정 작품은 넣지 않습니다.
+  {
+    const rr = ratingOf(item);
+    const cr = [];
+    if (rr.kr) cr.push((rr.kr === "all" ? "전체관람가" : rr.kr.replace("+", "세 이상 관람가")) + " (KR)");
+    if (rr.us) cr.push(rr.us + " (US)");
+    if (cr.length) entity.contentRating = cr.join(" / ");
+  }
   if (vid) {
     entity.trailer = {
       "@type": "VideoObject",
@@ -723,7 +782,7 @@ function buildHub(lang) {
     const href = lang === "ko" ? `${slugOf(x)}/` : `../${slugOf(x)}/en/`;
     return `<a class="relcard" href="${href}">
       <img src="${root}posters/${x.poster}-640.jpg" alt="${esc(L.title)} — ${lang === "ko" ? "공식 예고편 이미지" : "official trailer still"}" width="640" height="360" loading="lazy" decoding="async">
-      <span class="rt"><b>${esc(L.title)}</b><span>${esc(platName(platOf(x), lang))} · ${esc(listDate(x, lang))}</span></span>
+      <span class="rt"><b>${esc(L.title)}</b><span>${esc(platName(platOf(x), lang))} · ${esc(listDate(x, lang))} · ${esc(rateBadgeOf(x, lang).text)}</span></span>
     </a>`;
   }).join("");
 

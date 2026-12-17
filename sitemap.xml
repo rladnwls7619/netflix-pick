@@ -322,6 +322,24 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://thepicklist.vercel.app/pick/pride-and-prejudice/"/>
   </url>
   <url>
+    <loc>https://thepicklist.vercel.app/pick/gift/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/gift/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thepicklist.vercel.app/pick/gift/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thepicklist.vercel.app/pick/gift/"/>
+  </url>
+  <url>
+    <loc>https://thepicklist.vercel.app/pick/gift/en/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/gift/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thepicklist.vercel.app/pick/gift/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thepicklist.vercel.app/pick/gift/"/>
+  </url>
+  <url>
     <loc>https://thepicklist.vercel.app/pick/jonbenet-ramsey/</loc>
     <lastmod>2026-12-17</lastmod>
     <changefreq>weekly</changefreq>
@@ -374,6 +392,24 @@
     <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/emily-in-paris-final-season/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://thepicklist.vercel.app/pick/emily-in-paris-final-season/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://thepicklist.vercel.app/pick/emily-in-paris-final-season/"/>
+  </url>
+  <url>
+    <loc>https://thepicklist.vercel.app/pick/high-korea-under-the-influence/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/high-korea-under-the-influence/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thepicklist.vercel.app/pick/high-korea-under-the-influence/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thepicklist.vercel.app/pick/high-korea-under-the-influence/"/>
+  </url>
+  <url>
+    <loc>https://thepicklist.vercel.app/pick/high-korea-under-the-influence/en/</loc>
+    <lastmod>2026-12-17</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://thepicklist.vercel.app/pick/high-korea-under-the-influence/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thepicklist.vercel.app/pick/high-korea-under-the-influence/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://thepicklist.vercel.app/pick/high-korea-under-the-influence/"/>
   </url>
   <url>
     <loc>https://thepicklist.vercel.app/pick/retired-personnel-management/</loc>

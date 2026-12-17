@@ -93,6 +93,8 @@ const SLUGS = {
   kennedy: "kennedy",
   jojo: "steel-ball-run",
   painter: "painter",
+  gift: "gift",
+  highkorea: "high-korea-under-the-influence",
   awakening: "awakening",
   assembly: "my-ghostly-running-mate",
   retired: "retired-personnel-management",

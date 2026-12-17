@@ -4517,7 +4517,27 @@ function openSheet(id){
   $("#panel").focus({preventScroll:true});
 }
 
+/* 예고편 iframe을 DOM에서 걷어내 재생을 즉시 멈춥니다.
+   모달을 숨기기만 하면 iframe이 살아 있어 소리가 백그라운드에서 계속 납니다.
+   (먼저 src를 about:blank로 바꿔 플레이어를 종료시킨 뒤 요소를 제거합니다.) */
+function stopTrailerPlayback(){
+  const body = $("#sheetBody");
+  if(!body) return;
+  body.querySelectorAll("iframe").forEach(f=>{
+    try{ f.src = "about:blank"; }catch(_){}
+    f.remove();
+  });
+  body.querySelectorAll("video,audio").forEach(m=>{
+    try{
+      m.pause();
+      m.removeAttribute("src");
+      m.load();
+    }catch(_){}
+  });
+}
+
 function closeSheet(){
+  stopTrailerPlayback();   // ★ 닫기(×·배경·Escape) 어느 경로든 재생을 먼저 끊습니다
   const sheet = $("#sheet");
   sheet.dataset.open = "0";
   sheet.setAttribute("aria-hidden","true");

@@ -23,6 +23,7 @@
     --text:#F2F0EA; --muted:#9B9BA7; --muted2:#6f6f7d;
     --r:16px; --r-lg:22px;
     --shadow:0 18px 44px rgba(0,0,0,.55);
+    --nav-h:56px;   /* 상단 바 높이 — JS가 실제 높이로 갱신합니다(안전영역 포함) */
     color-scheme:dark;
   }
   *{box-sizing:border-box}
@@ -78,6 +79,9 @@
   .chiprow{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;min-width:0;padding-bottom:2px;-webkit-mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 26px),transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 calc(100% - 26px),transparent 100%)}
   .chiprow::-webkit-scrollbar{display:none}
   .chiprow + .chiprow{margin-top:8px}
+  /* 같은 줄 안에서 성격이 다른 칩을 나누는 세로 구분선 — 숫자 대신 선만 */
+  .chipdiv{flex:0 0 auto;width:1px;align-self:stretch;margin:5px 3px;
+    background:linear-gradient(180deg,transparent,rgba(255,255,255,.24),transparent)}
   .chip{appearance:none;flex:0 0 auto;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted);
     font:600 12.5px/1 Pretendard,sans-serif;padding:9px 14px;border-radius:999px;cursor:pointer;transition:.18s;white-space:nowrap}
   .chip:hover{color:var(--text);border-color:rgba(255,255,255,.24)}
@@ -555,6 +559,8 @@
   /* 행마다 유저 좋아요(♥)와 유튜브 좋아요(▶)를 나란히 — 정렬 기준 쪽만 밝게 */
   .rkstats{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:7px;line-height:1;
     font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:12px;letter-spacing:.02em;color:var(--muted2)}
+  /* 순위 줄에도 관람등급 배지 — 좋아요 수 옆에서 한눈에 보이게 */
+  .rkstats .rate{font-size:9px;padding:3px 5px;margin-right:1px}
   .rkst{display:inline-flex;align-items:center;gap:3px;white-space:nowrap;opacity:.86;transition:opacity .18s}
   .rkst i{font-style:normal;font-size:10.5px;line-height:1}
   .rkst.u i{color:var(--red-soft)}
@@ -570,6 +576,18 @@
   .rankfoot{margin:14px 0 0;font-size:10.5px;color:var(--muted2);line-height:1.65}
   /* ── 달력 뷰 ── */
   .calwrap{padding:6px 0 10px}
+  /* 달력 고정 — 아래로 내려도 달력이 상단 바 바로 밑에 붙어 있습니다.
+     달력이 화면보다 길면(짧은 노트북·큰 글자) 달력 안에서만 스크롤되고, 달 표시 줄도 함께 붙습니다. */
+  .calsticky{position:sticky;top:var(--nav-h,56px);z-index:20;padding-top:6px;
+    background:rgba(11,11,15,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+    max-height:calc(100vh - var(--nav-h,56px));max-height:calc(100dvh - var(--nav-h,56px));overflow-y:auto;overscroll-behavior:contain;scrollbar-width:none}
+  .calsticky::-webkit-scrollbar{display:none}
+  .calsticky.stuck{border-bottom:1px solid rgba(255,255,255,.09);box-shadow:0 20px 28px -22px rgba(0,0,0,.9)}
+  .calsticky .calhead{position:sticky;top:0;z-index:2;background:rgba(11,11,15,.95);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+  .calsticky .calhead::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:rgba(11,11,15,.95)}
+  /* 달력 뷰에서는 필터 바가 스크롤과 함께 지나가 달력이 상단 바 밑에 붙을 자리를 비켜 줍니다
+     (달은 달력 자체의 ‹ 2026년 12월 › 로 바꾸고, 필터는 위로 올려 다시 고릅니다). */
+  body[data-view="cal"] .filters{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding-top:0}
   .calhead{display:flex;align-items:center;gap:10px;margin:0 0 12px}
   .cnav{appearance:none;width:36px;height:36px;flex:0 0 auto;border-radius:50%;border:1px solid var(--line);
     background:rgba(255,255,255,.04);color:var(--text);font:400 19px/1 Pretendard,sans-serif;cursor:pointer;display:grid;place-items:center;transition:.18s}
@@ -640,7 +658,7 @@
        달력·목록을 볼 때 방해가 되므로 모바일에서는 붙어 있지 않고 스크롤되어 지나가게 둔다.
        각 칩 줄은 한 줄을 유지하고 가로로 민다(줄바꿈하면 필터 4줄이 9줄이 된다). */
     .filters{position:static;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding-top:0}
-    #platformRow,#countryRow,#monthRow,#kindRow,#animRow{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding-bottom:3px}
+    #platformRow,#countryRow,#monthRow,#kindRow,#rateRow{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;padding-bottom:3px}
     .chiprow + .chiprow{margin-top:6px}
   }
   @media(max-width:420px){
@@ -722,8 +740,8 @@
     <div class="chiprow" id="platformRow"></div>
     <div class="chiprow" id="countryRow"></div>
     <div class="chiprow" id="monthRow"></div>
-    <div class="chiprow" id="kindRow"></div>
-    <div class="chiprow" id="animRow"></div>
+    <div class="chiprow" id="kindRow" aria-label="형식·애니메이션 / Type"></div>
+    <div class="chiprow" id="rateRow" aria-label="관람등급 / Age rating"></div>
   </nav>
 
   <main class="grid" id="grid"></main>
@@ -746,14 +764,16 @@
   </section>
 
   <section class="calwrap" id="calView" hidden aria-live="polite">
-    <div class="calhead">
-      <button class="cnav" type="button" data-calprev id="calPrevBtn" aria-label="이전 달">‹</button>
-      <div class="clab"><b id="calLabel"></b><span id="calSub"></span></div>
-      <button class="cnav" type="button" data-calnext id="calNextBtn" aria-label="다음 달">›</button>
-      <button class="ctoday" type="button" data-caltoday id="calTodayBtn">이번 달</button>
+    <div class="calsticky" id="calSticky">
+      <div class="calhead">
+        <button class="cnav" type="button" data-calprev id="calPrevBtn" aria-label="이전 달">‹</button>
+        <div class="clab"><b id="calLabel"></b><span id="calSub"></span></div>
+        <button class="cnav" type="button" data-calnext id="calNextBtn" aria-label="다음 달">›</button>
+        <button class="ctoday" type="button" data-caltoday id="calTodayBtn">이번 달</button>
+      </div>
+      <div class="caldow" id="calDow" aria-hidden="true"></div>
+      <div class="calgrid" id="calGrid"></div>
     </div>
-    <div class="caldow" id="calDow" aria-hidden="true"></div>
-    <div class="calgrid" id="calGrid"></div>
     <div class="calrow" id="calLineup"></div>
     <div class="caltba" id="calTba"></div>
   </section>
@@ -3980,7 +4000,7 @@ function renderPickIndex(){
 
 function renderFilters(){
   // 칩 줄 innerHTML을 다시 그리면 가로 스크롤 위치가 처음으로 되돌아가므로 저장했다가 되돌립니다.
-  const rowSels = ["#platformRow","#countryRow","#monthRow","#kindRow","#animRow"];
+  const rowSels = ["#platformRow","#countryRow","#monthRow","#kindRow","#rateRow"];
   const rowScroll = rowSels.map(s=>{ const el = $(s); return el ? el.scrollLeft : 0; });
   const cBase = TITLES.filter(x=>inQuery(x) && inMonth(x) && inKind(x) && inPlat(x));
   const mBase = TITLES.filter(x=>inQuery(x) && inCountry(x) && inKind(x) && inPlat(x));
@@ -4011,9 +4031,12 @@ function renderFilters(){
   $("#countryRow").innerHTML = countries.map(c=>
     `<button class="chip cty" type="button" data-fc="${c.k}" aria-pressed="${fCountry===c.k}" aria-label="${t("ctyLabel")} ${c.l}">${c.l}<span class="n">${c.n}</span></button>`).join("");
   $("#monthRow").innerHTML = months.map(m=>
-    `<button class="chip" type="button" data-fm="${m.k}" aria-pressed="${fMonth===m.k}">${m.l}<span class="n">${m.n}</span></button>`).join("");  $("#kindRow").innerHTML = kinds.map(k=>
-    `<button class="chip" type="button" data-fk="${k.k}" aria-pressed="${fKind===k.k}">${k.l}<span class="n">${k.n}</span></button>`).join("");
+    `<button class="chip" type="button" data-fm="${m.k}" aria-pressed="${fMonth===m.k}">${m.l}<span class="n">${m.n}</span></button>`).join("");  /* 전체·영화·시리즈·기대작 옆에 🎬 애니메이션 칩을 나란히 — 같은 '작품 종류'를 고르는 줄입니다. */
   const animCount = aBase.filter(isAnim).length;
+  $("#kindRow").innerHTML = kinds.map(k=>
+    `<button class="chip" type="button" data-fk="${k.k}" aria-pressed="${fKind===k.k}">${k.l}<span class="n">${k.n}</span></button>`).join("")
+    + `<span class="chipdiv" aria-hidden="true"></span>`
+    + `<button class="chip anim" type="button" data-fa="1" aria-pressed="${fAnim}" aria-label="${fAnim ? t("animOff") : t("animAria")}">${t("animLabel")}<span class="n">${animCount}</span></button>`;
   const rBase = TITLES.filter(x=>inQuery(x) && inCountry(x) && inMonth(x) && inKind(x) && inPlat(x) && inAnim(x));
   const rCount = {all:"0"}; ["allages","12+","15+","19+","tbd"].forEach(k=>rCount[k]=0);
   rBase.forEach(x=>{ rCount[ratingBucket(x)]++; });
@@ -4025,10 +4048,10 @@ function renderFilters(){
     {k:"19+", l:"19+", n:rCount["19+"], c:"r-19"},
     {k:"tbd", l:t("ratingTbd"), n:rCount.tbd, c:"r-tbd"}
   ];
-  $("#animRow").innerHTML = `<button class="chip anim" type="button" data-fa="1" aria-pressed="${fAnim}" aria-label="${fAnim ? t("animOff") : t("animAria")}">${t("animLabel")}<span class="n">${animCount}</span></button>`
-    + rOpts.map(o=>`<button class="chip ratechip ${o.c}" type="button" data-fr="${o.k}" aria-pressed="${fRating===o.k}" aria-label="${t("ratingAria")} ${o.l}">${o.l}<span class="n">${o.n}</span></button>`).join("");
-  $$("#animRow .chip[data-fa]").forEach(b=>b.onclick=()=>{ fAnim=!fAnim; renderFilters(); renderGrid(); });
-  $$("#animRow .chip[data-fr]").forEach(b=>b.onclick=()=>{ const v=b.dataset.fr; fRating = (v!=="all" && fRating===v) ? "all" : v; renderFilters(); renderGrid(); });
+  /* 다섯 번째 줄은 관람등급 전용 — '관람등급 전체'로 언제든 모든 등급을 함께 봅니다. */
+  $("#rateRow").innerHTML = rOpts.map(o=>`<button class="chip ratechip ${o.c}" type="button" data-fr="${o.k}" aria-pressed="${fRating===o.k}" aria-label="${t("ratingAria")} ${o.l}">${o.l}<span class="n">${o.n}</span></button>`).join("");
+  $$("#kindRow .chip[data-fa]").forEach(b=>b.onclick=()=>{ fAnim=!fAnim; renderFilters(); renderGrid(); });
+  $$("#rateRow .chip[data-fr]").forEach(b=>b.onclick=()=>{ const v=b.dataset.fr; fRating = (v!=="all" && fRating===v) ? "all" : v; renderFilters(); renderGrid(); });
   $$("#platformRow .chip").forEach(b=>b.onclick=()=>{ fPlat=b.dataset.fp; renderFilters(); renderGrid(); });
   $$("#countryRow .chip").forEach(b=>b.onclick=()=>{ fCountry=b.dataset.fc; renderFilters(); renderGrid(); });
   $$("#monthRow .chip").forEach(b=>b.onclick=()=>{ fMonth=b.dataset.fm; if(view==="cal") jumpCalToMonth(fMonth); renderFilters(); renderGrid(); });
@@ -4102,6 +4125,8 @@ function renderGrid(){
   const list = filterList();
   const grid = $("#grid"), rv = $("#rankView"), cv = $("#calView");
   const isRank = view === "rank", isCal = view === "cal";
+  // 달력 뷰에서 필터 바가 고정을 풀도록(달력이 상단 바 밑에 붙을 자리) body에 뷰를 표시합니다.
+  document.body.dataset.view = view;
   if(rv) rv.hidden = !isRank;
   if(cv) cv.hidden = !isCal;
   if(grid) grid.hidden = isRank || isCal;
@@ -4236,6 +4261,7 @@ function renderCalendar(){
     : "";
 
   $$("#calView [data-open]").forEach(b=>b.onclick=()=>openSheet(b.dataset.open));
+  syncCalStuck();
 }
 
 /* ─────────────── 순위 대시보드 ─────────────── */
@@ -4261,6 +4287,7 @@ function rankRowHTML(item, i, value, max, isYt){
         <span class="rksub"><span class="rkplat ${platOf(item)}">${platTag(platOf(item))}</span>${escapeHtml(L.badge)} · ${escapeHtml(ctyTxt)} · ${monthLabel(item.month)}</span>
         <span class="rkbar ${isYt?"yt":""} ${value>0?"":"zero"}"><i style="width:${pct}%"></i></span>
         <span class="rkstats">
+          ${rateBadge(item)}
           <span class="rkst u ${isYt?"":"on"}" title="${escapeHtml(t("rankUserCap"))} ${nf(uVotes)}"><i aria-hidden="true">♥</i>${t("rankUserShort")} <b>${nf(uVotes)}</b></span>
           <span class="rkdot" aria-hidden="true">·</span>
           <span class="rkst y ${isYt?"on":""}" title="${escapeHtml(yAria)}"><i aria-hidden="true">▶</i>${t("rankYtShort")} <b>${yNum}</b></span>
@@ -4593,6 +4620,28 @@ document.addEventListener("keydown", e=>{
 });
 
 /* ─────────────── boot ─────────────── */
+/* 상단 바 실제 높이를 --nav-h 로 — 달력이 그 바로 밑에 붙습니다(안전영역·글자 크기 반영). */
+function syncNavH(){
+  const tb = document.querySelector(".topbar");
+  if(!tb) return;
+  document.documentElement.style.setProperty("--nav-h", Math.round(tb.getBoundingClientRect().height) + "px");
+}
+/* 달력이 실제로 붙어 있는 순간에만 그림자·경계선을 줍니다. */
+function syncCalStuck(){
+  const box = $("#calSticky");
+  if(!box) return;
+  if(view !== "cal"){ box.classList.remove("stuck"); return; }
+  const navH = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--nav-h")) || 56;
+  box.classList.toggle("stuck", box.getBoundingClientRect().top <= navH + 0.5);
+}
+let calStuckQueued = false;
+addEventListener("scroll", ()=>{
+  if(calStuckQueued) return;
+  calStuckQueued = true;
+  requestAnimationFrame(()=>{ calStuckQueued = false; syncCalStuck(); });
+}, {passive:true});
+addEventListener("resize", ()=>{ syncNavH(); syncCalStuck(); });
+syncNavH();
 document.documentElement.lang = lang;   // ?lang=en 으로 들어와도 <html lang>이 맞게
 initCalCursor();
 renderChrome();

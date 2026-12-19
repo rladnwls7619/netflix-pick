@@ -118,6 +118,9 @@ const SLUGS = {
   girlsbandcry: "girls-band-cry-the-movie",
   spiderverse3: "spider-man-beyond-the-spider-verse",
   shrek5: "shrek-5",
+  heartsping: "heartsping-legend-of-the-whale-heartstone",
+  spiderman2: "your-friendly-neighborhood-spider-man-season-2",
+  fujiyamaboy: "from-neet-to-peak",
 };
 for (const t of TITLES) {
   if (!SLUGS[t.id]) throw new Error(`슬러그가 없습니다: ${t.id} — scripts/build-pick-pages.mjs 의 SLUGS 에 추가하세요.`);

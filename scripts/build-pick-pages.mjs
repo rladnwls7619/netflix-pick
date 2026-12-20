@@ -121,6 +121,10 @@ const SLUGS = {
   heartsping: "heartsping-legend-of-the-whale-heartstone",
   spiderman2: "your-friendly-neighborhood-spider-man-season-2",
   fujiyamaboy: "from-neet-to-peak",
+  sonic4: "sonic-the-hedgehog-4",
+  wildwood: "wildwood",
+  yourground: "on-your-ground",
+  twistedwonderland: "twisted-wonderland-episode-of-savanaclaw",
 };
 for (const t of TITLES) {
   if (!SLUGS[t.id]) throw new Error(`슬러그가 없습니다: ${t.id} — scripts/build-pick-pages.mjs 의 SLUGS 에 추가하세요.`);

@@ -125,6 +125,9 @@ const SLUGS = {
   wildwood: "wildwood",
   yourground: "on-your-ground",
   twistedwonderland: "twisted-wonderland-episode-of-savanaclaw",
+  golddigger: "gold-digger",
+  haikyu: "haikyu-vs-the-little-giant",
+  opgodvalley: "one-piece-film-god-valley",
 };
 for (const t of TITLES) {
   if (!SLUGS[t.id]) throw new Error(`슬러그가 없습니다: ${t.id} — scripts/build-pick-pages.mjs 의 SLUGS 에 추가하세요.`);

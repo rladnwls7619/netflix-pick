@@ -128,6 +128,13 @@ const SLUGS = {
   golddigger: "gold-digger",
   haikyu: "haikyu-vs-the-little-giant",
   opgodvalley: "one-piece-film-god-valley",
+  gumihodam: "tale-of-the-nine-tailed-origins",
+  mymonster: "my-cutie-pie-monster",
+  thetwin: "the-twin",
+  teencop: "teen-cop",
+  prisongourmet: "prison-gourmet",
+  godzillakong: "godzilla-x-kong-supernova",
+  exorcist: "the-exorcist-martyrs",
 };
 for (const t of TITLES) {
   if (!SLUGS[t.id]) throw new Error(`슬러그가 없습니다: ${t.id} — scripts/build-pick-pages.mjs 의 SLUGS 에 추가하세요.`);

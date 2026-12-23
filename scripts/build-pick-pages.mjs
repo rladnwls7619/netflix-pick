@@ -135,6 +135,10 @@ const SLUGS = {
   prisongourmet: "prison-gourmet",
   godzillakong: "godzilla-x-kong-supernova",
   exorcist: "the-exorcist-martyrs",
+  zelda: "the-legend-of-zelda",
+  nighttales: "night-tales-club",
+  playdead: "play-dead",
+  bread: "bread-barbershop-timemachine",
 };
 for (const t of TITLES) {
   if (!SLUGS[t.id]) throw new Error(`슬러그가 없습니다: ${t.id} — scripts/build-pick-pages.mjs 의 SLUGS 에 추가하세요.`);

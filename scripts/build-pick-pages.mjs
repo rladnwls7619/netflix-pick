@@ -142,6 +142,8 @@ const SLUGS = {
   xchange5: "exchange-5",
   ghosts: "anything-but-ghosts",
   werwulf: "werwulf",
+  falseangels: "fall-in-love-you-false-angels",
+  grotesqqque: "grotesqqque",
 };
 for (const t of TITLES) {
   if (!SLUGS[t.id]) throw new Error(`슬러그가 없습니다: ${t.id} — scripts/build-pick-pages.mjs 의 SLUGS 에 추가하세요.`);

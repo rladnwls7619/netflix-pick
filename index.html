@@ -216,6 +216,18 @@
   .guidebar .gbar-links a:hover{background:rgba(229,9,20,.28);border-color:rgba(229,9,20,.7)}
   .guidebar[hidden]{display:none !important}
 
+  /* ── 에디터 노트 (정적 편집 블록) ── */
+  .editorial{margin:14px 0 0;border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;background:rgba(255,255,255,.025)}
+  .editorial h2{margin:0 0 8px;font-size:16px;line-height:1.4;letter-spacing:-.01em}
+  .editorial h3{margin:16px 0 6px;font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  .editorial p{margin:0 0 8px;font-size:13px;line-height:1.75;color:#d9d6df}
+  .editorial ul{margin:0;padding:0;list-style:none;display:grid;gap:7px}
+  .editorial li{font-size:13px;line-height:1.7;color:#d9d6df}
+  .editorial li b{color:#fff}
+  .editorial a{color:#fff;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(232,195,122,.55)}
+  .editorial a:hover{text-decoration-color:var(--gold)}
+  .editorial .ed-date{font-size:11px;color:var(--muted2)}
+
   /* ── ad ── */
   .adzone{margin:26px 0 10px}
   .adlabel{display:flex;align-items:center;gap:8px;font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted2);margin-bottom:8px}
@@ -754,6 +766,28 @@
       <a href="guide/2027-ott-pricing-guide/">OTT 요금제 가이드 →</a>
     </div>
   </nav>
+
+  <section class="editorial" aria-label="에디터 노트">
+    <h2>이번 주 뭐 볼까, 어디서 볼까 — PICKLIST 에디터 노트</h2>
+    <p>PICKLIST는 넷플릭스·디즈니+·티빙·극장에서 2026년 11월부터 2027년 8월까지 공개·개봉하는 기대작 84편(애니메이션 29편 포함)을 한 화면에서 비교하는 기대작 캘린더입니다. 각 플랫폼의 공식 발표와 배급사 보도자료를 직접 읽고, 국내 이용자에게 필요한 공개일·플랫폼·출연진만 골라 다시 정리합니다. 작품마다 줄거리·관전 포인트를 직접 쓰고, 예고편 좋아요 수는 매일 오전 9시에 갱신합니다.</p>
+    <p>수록 기준은 단순합니다. 공식 채널에서 공개일이 확인된 작품만 올리고, 날짜가 바뀌면 그날 바로 고칩니다. 예고편이 공개되지 않았거나 일정이 확정되지 않은 작품은 그 상태를 그대로 표시합니다. 아래 목록은 플랫폼·월·장르로 걸러 보고, 달력·인기 순위 보기로도 비교할 수 있습니다.</p>
+    <h3>연말·새해 주목작</h3>
+    <ul>
+      <li><b><a href="pick/mission-cross-2/">크로스 2</a></b> <span class="ed-date">12월 25일 넷플릭스</span> — 황정민·염정아 부부가 국보급 문화재 환수 작전에 나서는 액션 코미디 속편. 연말에 가볍게 볼 한국 영화로 먼저 꼽았습니다.</li>
+      <li><b><a href="pick/high-korea-under-the-influence/">하이 코리아: 약한 사람들</a></b> <span class="ed-date">12월 29일 넷플릭스</span> — 마약 유통책 인터뷰를 담은 탐사 다큐멘터리. 연말 라인업에서 유일하게 무게감이 다른 작품이라 따로 표시해 둡니다.</li>
+      <li><b><a href="pick/heartsping-legend-of-the-whale-heartstone/">사랑의 하츄핑: 고래보석의 전설</a></b> <span class="ed-date">12월 30일 디즈니+</span> — 아이와 함께 볼 가족 애니메이션. 방학 시즌 공개라 가족 단위 시청 계획에 넣기 좋습니다.</li>
+      <li><b><a href="pick/culinary-class-wars-3/">흑백요리사: 요리 계급 전쟁 시즌3</a></b> <span class="ed-date">1월 5일 넷플릭스</span> — 백종원·안성재 심사위원이 돌아오는 요리 서바이벌. 예고편 반응이 1월 신작 중에서도 높은 편입니다.</li>
+      <li><b><a href="pick/hyeonhok/">현혹</a></b> <span class="ed-date">1월 6일 디즈니+</span> — 수지·김선호 주연의 시대극 미스터리. 디즈니+ 한국 오리지널 중 새해 첫 주목작으로 골랐습니다.</li>
+    </ul>
+    <h3>에디터 가이드</h3>
+    <ul>
+      <li><a href="guide/2027-first-half-ott-theater-guide/">2027 상반기 플랫폼 비교 가이드</a> — 1~6월 60편을 플랫폼별로 비교해 구독 선택 기준을 정리했습니다.</li>
+      <li><a href="guide/2027-january-releases/">2027년 1월 신작 31편 총정리</a> — 날짜별·플랫폼별 체크리스트로 1월 공개작을 한 번에 훑을 수 있습니다.</li>
+      <li><a href="guide/2027-theater-anime-guide/">2027 극장 애니메이션 캘린더</a> — 극장 애니 14편을 개봉 순으로, 가족·입문자·마니아별 추천 기준과 함께 모았습니다.</li>
+      <li><a href="guide/2027-ott-pricing-guide/">OTT 요금제·추천 조합 가이드</a> — 넷플릭스·디즈니+·티빙 요금제와 동시접속 조건을 비교했습니다.</li>
+    </ul>
+    <p>운영 원칙과 자료 출처는 <a href="about.html">소개 페이지</a>에 적어 두었습니다. 잘못된 공개일이나 출연 정보를 발견하면 문의 페이지로 알려 주세요. 확인 후 바로 고칩니다.</p>
+  </section>
 
   <nav class="filters" aria-label="필터 / Filters">
     <div class="viewtabs" id="viewTabs" role="tablist">

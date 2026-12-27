@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>에디터 가이드 — 2027 기대작 플랫폼 비교·극장 애니 캘린더 | PICKLIST</title>
+<meta name="description" content="PICKLIST가 84편(애니메이션 29편)의 공개일·플랫폼·예고편 좋아요 데이터를 직접 비교해 쓴 에디터 가이드. 2027 상반기 넷플릭스·디즈니+·티빙·극장 플랫폼별 비교 가이드와 2027 극장 애니메이션 캘린더·관전 포인트를 모았습니다.">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">
+<link rel="canonical" href="https://thepicklist.vercel.app/guide/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="PICKLIST">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="에디터 가이드 — 2027 기대작 플랫폼 비교·극장 애니 캘린더 | PICKLIST">
+<meta property="og:description" content="2027 상반기 넷플릭스·디즈니+·티빙·극장 60편 플랫폼별 비교 가이드와 2027 극장 애니메이션 14편 캘린더. 실제 데이터로 직접 쓴 두 편의 해설.">
+<meta property="og:url" content="https://thepicklist.vercel.app/guide/">
+<meta property="og:image" content="https://thepicklist.vercel.app/og-image.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="에디터 가이드 — 2027 기대작 플랫폼 비교·극장 애니 캘린더 | PICKLIST">
+<meta name="twitter:description" content="2027 상반기 60편 플랫폼별 비교 가이드와 2027 극장 애니메이션 14편 캘린더.">
+<meta name="twitter:image" content="https://thepicklist.vercel.app/og-image.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23E50914'/%3E%3Ctext x='32' y='46' font-family='Helvetica,Arial' font-size='38' font-weight='bold' fill='%23fff' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --ink:#0B0B0F; --ink2:#111117; --ink3:#191922;
+  --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.06);
+  --red:#E50914; --gold:#E8C37A; --navy:#1F57E0; --pink:#FF2E63;
+  --text:#F2F0EA; --muted:#9B9BA7; --muted2:#6f6f7d;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--ink); color:var(--text);
+  font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
+  line-height:1.72; letter-spacing:-.01em; word-break:keep-all; overflow-wrap:break-word;
+  background-image:
+    radial-gradient(120% 60% at 10% -10%, rgba(229,9,20,.18), transparent 60%),
+    radial-gradient(80% 50% at 95% 0%, rgba(232,195,122,.09), transparent 62%);
+  background-attachment:fixed;
+  padding-bottom:calc(40px + env(safe-area-inset-bottom));
+}
+a{color:#f2b7ba;text-decoration:underline;text-underline-offset:2px}
+.wrap{max-width:880px;margin:0 auto;padding:0 18px}
+.mast{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 18px 12px;max-width:880px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;min-width:0}
+.brand .mark{width:7px;height:26px;background:var(--red);border-radius:2px;box-shadow:0 0 18px rgba(229,9,20,.8);flex:0 0 auto}
+.brand b{font-family:'Barlow Condensed',Pretendard,sans-serif;font-weight:700;font-size:20px;letter-spacing:.14em;text-transform:uppercase;line-height:1;color:var(--text)}
+.brand small{display:block;font-size:10px;letter-spacing:.06em;color:var(--muted);font-weight:500;margin-top:4px;text-transform:none}
+.mastnav{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.mastnav a{font-size:12px;font-weight:600;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:7px 12px;background:rgba(255,255,255,.04);white-space:nowrap}
+.mastnav a:hover{color:var(--text);border-color:rgba(255,255,255,.28)}
+.mastnav a.cur{color:#fff;border-color:rgba(229,9,20,.55);background:rgba(229,9,20,.16)}
+.crumb{font-size:11.5px;color:var(--muted2);padding:0 0 16px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.crumb a{color:var(--muted);text-decoration:none;border-bottom:1px solid transparent}
+.crumb a:hover{border-bottom-color:rgba(255,255,255,.35)}
+.crumb i{font-style:normal;opacity:.5}
+.kicker{font-family:'Barlow Condensed',sans-serif;font-size:12px;letter-spacing:.36em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
+h1{font-family:'Black Han Sans',Pretendard,sans-serif;font-weight:400;font-size:clamp(30px,8vw,46px);line-height:1.1;margin:0;letter-spacing:-.02em}
+.lead{margin:14px 0 0;color:#dedbd5;font-size:15.5px;line-height:1.72;max-width:64ch}
+.byline{margin:14px 0 0;font-size:12px;color:var(--muted2);line-height:1.6}
+.byline b{color:var(--muted);font-weight:600}
+main section{margin:34px 0 0}
+h2{font-family:'Black Han Sans',Pretendard,sans-serif;font-weight:400;font-size:clamp(20px,5vw,25px);line-height:1.3;letter-spacing:-.01em;margin:0 0 12px}
+p{margin:0 0 13px;font-size:15px;color:#ddd9d2}
+ul{padding-left:19px;margin:0 0 12px}
+li{font-size:14.5px;color:#d7d3cc;margin:5px 0}
+strong{color:#fff}
+.gcards{display:grid;gap:18px;margin:6px 0 0}
+.gcard{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:18px;overflow:hidden;
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.018));
+  transition:transform .25s cubic-bezier(.2,.7,.2,1),border-color .25s,box-shadow .25s}
+.gcard:hover{transform:translateY(-3px);border-color:rgba(255,255,255,.26);box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.gcard .mosaic{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line2)}
+.gcard .mosaic span{display:block;aspect-ratio:16/10;overflow:hidden;background:#08080b}
+.gcard .mosaic img{display:block;width:100%;height:100%;object-fit:cover}
+.gcard .gbody{padding:16px 17px 18px}
+.ptags{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 9px}
+.ptag{font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;padding:3px 7px;border-radius:3px;background:rgba(232,195,122,.16);color:var(--gold);font-weight:700}
+.gcard h2{font-family:'Black Han Sans',Pretendard,sans-serif;font-weight:400;font-size:clamp(19px,4.8vw,24px);line-height:1.28;margin:0 0 8px}
+.gcard p{margin:0 0 10px;font-size:13.5px;color:var(--muted);line-height:1.66}
+.gcard .gmeta{font-size:11.5px;color:var(--muted2);display:flex;flex-wrap:wrap;gap:4px 12px}
+.gcard .more{display:inline-block;margin-top:11px;font-size:12.5px;font-weight:700;color:#fff;background:rgba(229,9,20,.16);border:1px solid rgba(229,9,20,.42);border-radius:999px;padding:7px 12px}
+.stats{display:flex;gap:18px 26px;flex-wrap:wrap;margin:14px 0 4px}
+.stats div{border-left:2px solid rgba(229,9,20,.55);padding-left:11px;min-width:120px}
+.stats b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:22px;line-height:1.15;color:var(--text)}
+.stats span{font-size:11px;letter-spacing:.02em;color:var(--muted2);line-height:1.5;display:block}
+.note{border:1px solid var(--line);border-radius:13px;padding:13px 15px;background:rgba(255,255,255,.03);font-size:12.5px;color:var(--muted);line-height:1.68;margin:14px 0}
+.note b{color:#e9e5dc}
+.cta{margin:26px 0 0;border:1px solid var(--line);border-radius:14px;padding:15px 16px;background:rgba(229,9,20,.07);display:grid;gap:10px}
+.cta p{margin:0;font-size:13.5px;color:#e2ded6}
+.cta a{display:inline-block;width:fit-content;font-size:13px;font-weight:700;text-decoration:none;background:var(--red);color:#fff;padding:10px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(229,9,20,.35)}
+footer{margin-top:44px;padding-top:18px;border-top:1px solid var(--line2);color:var(--muted2);font-size:11.5px;line-height:1.75}
+footer p{margin:0 0 6px;font-size:11.5px;color:var(--muted2)}
+footer b{color:var(--muted);font-weight:600}
+footer a{color:var(--muted);text-decoration:none;border-bottom:1px solid transparent}
+footer a:hover{border-bottom-color:rgba(255,255,255,.35)}
+.footnav{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;padding-top:12px;border-top:1px solid var(--line2)}
+.footnav a{color:var(--muted);text-decoration:none;font-size:11.5px;border-bottom:1px solid transparent}
+@media(max-width:560px){
+  .gcard .mosaic{grid-template-columns:repeat(2,1fr)}
+  .gcard .mosaic span:nth-child(n+3){display:none}
+  .wrap{padding:0 14px}
+  .mast{padding:14px 14px 10px}
+  .mastnav a{padding:6px 10px;font-size:11.5px}
+}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://thepicklist.vercel.app/guide/#page","url":"https://thepicklist.vercel.app/guide/","name":"에디터 가이드 — 2027 기대작 플랫폼 비교·극장 애니 캘린더 | PICKLIST","description":"PICKLIST가 84편(애니메이션 29편)의 공개일·플랫폼·예고편 좋아요 데이터를 직접 비교해 쓴 에디터 가이드 모음.","inLanguage":"ko-KR","isPartOf":{"@type":"WebSite","name":"PICKLIST","url":"https://thepicklist.vercel.app/"},"publisher":{"@type":"Organization","name":"PICKLIST","url":"https://thepicklist.vercel.app/"},"mainEntity":{"@type":"ItemList","numberOfItems":2,"itemListElement":[{"@type":"ListItem","position":1,"item":{"@type":"Article","@id":"https://thepicklist.vercel.app/guide/2027-first-half-ott-theater-guide/#article","url":"https://thepicklist.vercel.app/guide/2027-first-half-ott-theater-guide/","headline":"2027 상반기 넷플릭스·디즈니+·티빙·극장 기대작, 플랫폼별 비교 가이드","datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"ko-KR","author":{"@type":"Person","name":"김우진"},"image":"https://thepicklist.vercel.app/posters/sonic4.jpg"}},{"@type":"ListItem","position":2,"item":{"@type":"Article","@id":"https://thepicklist.vercel.app/guide/2027-theater-anime-guide/#article","url":"https://thepicklist.vercel.app/guide/2027-theater-anime-guide/","headline":"2027 극장 애니메이션·화제작 캘린더 & 관전 포인트","datePublished":"2026-12-27","dateModified":"2026-12-27","inLanguage":"ko-KR","author":{"@type":"Person","name":"김우진"},"image":"https://thepicklist.vercel.app/posters/gatto.jpg"}}]}},{"@type":"BreadcrumbList","@id":"https://thepicklist.vercel.app/guide/#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"PICKLIST","item":"https://thepicklist.vercel.app/"},{"@type":"ListItem","position":2,"name":"가이드","item":"https://thepicklist.vercel.app/guide/"}]}]}</script>
+<!-- Google AdSense (게시자 ID: pub-4403933447678778) -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-4403933447678778" crossorigin="anonymous"></script>
+<!-- Vercel Web Analytics (Hobby 무료 · 월 5만 이벤트) -->
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<header class="mast">
+  <a class="brand" href="../">
+    <span class="mark" aria-hidden="true"></span>
+    <span><b>PICKLIST</b><small>넷플릭스 · 디즈니+ · 티빙 · 극장</small></span>
+  </a>
+  <nav class="mastnav" aria-label="사이트 메뉴">
+    <a class="cur" href="./">가이드</a>
+    <a href="../pick/">작품 전체</a>
+  </nav>
+</header>
+<div class="wrap">
+  <nav class="crumb" aria-label="현재 위치">
+    <a href="../">PICKLIST</a><i aria-hidden="true">›</i><span>가이드</span>
+  </nav>
+
+  <main>
+    <p class="kicker">Editor's Guide</p>
+    <h1>PICKLIST 에디터 가이드</h1>
+    <p class="lead">84편의 공개일과 플랫폼, 예고편 지표를 나란히 놓고 직접 쓴 해설입니다. “이번에 뭘 볼까, 어디에 구독료를 쓸까”가 고민될 때 목록보다 먼저 읽어 보면 좋은 두 편을 모았습니다.</p>
+    <p class="byline"><b>운영 김우진</b> · 2026년 12월 27일 · PICKLIST 수록 84편(애니메이션 29편) 기준</p>
+
+    <section>
+      <h2>왜 가이드를 따로 쓰나요</h2>
+      <p>PICKLIST에는 넷플릭스·디즈니+·티빙·극장에서 2026년 11월부터 2027년 8월까지 공개·개봉하는 기대작 84편(애니메이션 29편)이 실려 있습니다. 작품마다 공개일, 출연진과 제작진, 줄거리, 공식 예고편과 유튜브 좋아요 수를 한 페이지에 정리해 두었습니다. 그런데 작품을 하나씩 열어 보는 것만으로는 “상반기에 어떤 플랫폼을 구독하는 게 나을까”, “극장에는 무엇을 보러 가야 할까” 같은 질문에 답하기 어렵습니다.</p>
+      <p>그래서 작품 목록과 별도로, 숫자를 가로로 놓고 비교하는 해설 글을 씁니다. 플랫폼별로 몇 편이 언제 몰려 있는지, 예고편 반응이 어디에 쏠려 있는지, 취향에 따라 무엇을 고르면 좋은지를 PICKLIST가 모은 실제 데이터 안에서만 풀어 씁니다. 평점이나 추정치는 넣지 않았습니다.</p>
+
+      <h2>지금 읽을 수 있는 글</h2>
+      <div class="gcards">
+        <a class="gcard" href="2027-first-half-ott-theater-guide/">
+          <div class="mosaic" aria-hidden="true">
+            <span><img src="../posters/thetake-640.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></span>
+            <span><img src="../posters/spiderman2-640.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></span>
+            <span><img src="../posters/assembly-640.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></span>
+            <span><img src="../posters/sonic4-640.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></span>
+          </div>
+          <div class="gbody">
+            <p class="ptags"><span class="ptag">Platform Guide</span><span class="ptag">2027 상반기</span></p>
+            <h2>2027 상반기 넷플릭스·디즈니+·티빙·극장 기대작, 플랫폼별 비교 가이드</h2>
+            <p>2027년 1~6월 공개 예정작 60편을 플랫폼별로 나눠 비교했습니다. 넷플릭스 24편, 디즈니+ 7편, 티빙 4편, 극장 25편 — 숫자 뒤에 숨은 각 플랫폼의 색깔과 구독자 유형별 선택 기준, 예고편 좋아요 상위작, 자주 묻는 질문까지 담았습니다.</p>
+            <p class="gmeta"><span>2026년 12월 27일</span><span>2027년 1~6월 60편</span><span>예고편 좋아요 2026.12.27 기준</span></p>
+            <span class="more">글 읽기 →</span>
+          </div>
+        </a>
+
+        <a class="gcard" href="2027-theater-anime-guide/">
+          <div class="mosaic" aria-hidden="true">
+            <span><img src="../posters/gatto-640.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></span>
+            <span><img src="../posters/spiderverse3-640.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></span>
+            <span><img src="../posters/shrek5-640.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></span>
+            <span><img src="../posters/haikyu-640.jpg" alt="" width="640" height="360" loading="lazy" decoding="async"></span>
+          </div>
+          <div class="gbody">
+            <p class="ptags"><span class="ptag">Animation Calendar</span><span class="ptag">2027</span></p>
+            <h2>2027 극장 애니메이션·화제작 캘린더 &amp; 관전 포인트</h2>
+            <p>2027년에 극장에서 개봉하는 애니메이션 14편을 개봉 순으로 정리하고, 가족·입문자·마니아별로 무엇을 골라야 하는지, 제작진·음악·성우는 어떻게 다른지, 예매 전에 무엇을 확인해야 하는지 담았습니다. 《가토》 국내 개봉일(3월 10일)과 함께 봅니다.</p>
+            <p class="gmeta"><span>2026년 12월 27일</span><span>극장 애니메이션 14편</span><span>관전 포인트 비교표</span></p>
+            <span class="more">글 읽기 →</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section>
+      <h2>숫자로 보는 PICKLIST</h2>
+      <div class="stats">
+        <div><b>84편</b><span>수록 작품 (2026.11~2027.8)</span></div>
+        <div><b>4개 플랫폼</b><span>넷플릭스 37 · 디즈니+ 9<br>티빙 9 · 극장 29</span></div>
+        <div><b>29편</b><span>애니메이션<br>(극장 15 · 넷플릭스 9 · 디즈니+ 3 · 티빙 2)</span></div>
+        <div><b>60편</b><span>2027년 1~6월 공개 예정</span></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>편집 기준</h2>
+      <ul>
+        <li><strong>숫자는 직접 셉니다.</strong> 플랫폼별 편수는 PICKLIST에 수록된 84편을 공개일 기준으로 센 값입니다. 공개일이 날짜까지 정해지지 않고 월만 발표된 작품은 그 월에 포함하고, 가이드 안에 따로 표시합니다.</li>
+        <li><strong>좋아요 수는 실제 값입니다.</strong> 유튜브 공식 예고편 페이지의 좋아요 수를 매일 오전 9시(KST)에 다시 읽습니다. 가이드에 적은 수치는 작성 시점(2026년 12월 27일) 기준이며, 최신 수치는 각 작품 페이지와 메인 화면에서 볼 수 있습니다.</li>
+        <li><strong>확인되지 않은 정보는 쓰지 않습니다.</strong> 개봉일·출연·제작진이 바뀌면 작품 페이지를 먼저 고치고 가이드에도 반영합니다. 별점이나 임의의 평점은 만들지 않습니다.</li>
+        <li><strong>제휴 없이 씁니다.</strong> 가이드는 특정 플랫폼·배급사와 관계없이 운영자가 직접 쓰며, 제휴 링크를 넣지 않습니다.</li>
+      </ul>
+      <div class="note">
+        <p style="margin:0"><b>자료 출처</b> · 넷플릭스 미디어센터(media.netflix.com)와 Netflix Tudum, 디즈니+ 코리아·티빙 공식 채널, 극장 배급사 보도자료, 유튜브 공식 예고편 페이지. 작품 정보와 지표는 2026년 12월 27일 기준입니다.</p>
+      </div>
+    </section>
+
+    <div class="cta">
+      <p>가이드에서 다룬 작품은 작품별 페이지에서 공개일·출연·줄거리·공식 예고편과 함께 볼 수 있습니다.</p>
+      <a href="../pick/">작품 전체 84편 보기 →</a>
+    </div>
+  </main>
+
+  <footer>
+    <p><b>출처</b> · 넷플릭스 미디어센터(media.netflix.com)·Netflix Tudum, 디즈니+ 코리아·티빙 공식 채널과 보도자료, 극장 배급사 보도자료, 유튜브 공식 예고편 페이지(좋아요 수 실측). 2026년 12월 27일 기준.</p>
+    <p><b>고지</b> · 예고편은 작품의 공식 배급 채널 영상만 연결했습니다. PICKLIST는 넷플릭스·디즈니+·티빙 및 각 배급사와 제휴 관계가 없는 비공식 큐레이션 사이트입니다.</p>
+    <nav class="footnav" aria-label="사이트 안내">
+      <a href="../">메인</a>
+      <a href="../pick/">작품 전체</a>
+      <a href="./">가이드</a>
+      <a href="../about.html">소개</a>
+      <a href="../terms.html">이용약관</a>
+      <a href="../privacy.html">개인정보처리방침</a>
+      <a href="../contact.html">문의</a>
+    </nav>
+  </footer>
+</div>
+</body>
+</html>

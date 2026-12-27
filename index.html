@@ -206,6 +206,16 @@
   .hrt{font-size:12px}
   .srcnote{margin:13px 0 0;font-size:10.5px;color:var(--muted2);line-height:1.6;letter-spacing:0}
 
+  /* ── 에디터 가이드 띠배너 ── */
+  .guidebar{margin:14px 0 0;border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:linear-gradient(135deg,rgba(232,195,122,.09),rgba(255,255,255,.02));display:grid;gap:9px}
+  .guidebar .gbar-main{display:flex;flex-direction:column;gap:3px;text-decoration:none;min-width:0}
+  .guidebar .gbar-title{font-family:'Barlow Condensed',Pretendard,sans-serif;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  .guidebar .gbar-sub{font-size:12.5px;color:#d9d6df;line-height:1.5}
+  .guidebar .gbar-links{display:flex;flex-wrap:wrap;gap:8px}
+  .guidebar .gbar-links a{font-size:12px;font-weight:700;color:#fff;text-decoration:none;background:rgba(229,9,20,.16);border:1px solid rgba(229,9,20,.42);border-radius:999px;padding:7px 12px;white-space:nowrap}
+  .guidebar .gbar-links a:hover{background:rgba(229,9,20,.28);border-color:rgba(229,9,20,.7)}
+  .guidebar[hidden]{display:none !important}
+
   /* ── ad ── */
   .adzone{margin:26px 0 10px}
   .adlabel{display:flex;align-items:center;gap:8px;font-family:'Barlow Condensed',sans-serif;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted2);margin-bottom:8px}
@@ -732,6 +742,17 @@
     <p class="srcnote" id="ytAsOfLine"></p>
   </section>
 
+  <nav class="guidebar" id="guideBar" aria-label="에디터 가이드">
+    <a class="gbar-main" href="guide/">
+      <span class="gbar-title">에디터 가이드</span>
+      <span class="gbar-sub">2027 상반기 플랫폼별 비교 · 극장 애니메이션 캘린더</span>
+    </a>
+    <div class="gbar-links">
+      <a href="guide/2027-first-half-ott-theater-guide/">상반기 플랫폼 비교 →</a>
+      <a href="guide/2027-theater-anime-guide/">극장 애니 캘린더 →</a>
+    </div>
+  </nav>
+
   <nav class="filters" aria-label="필터 / Filters">
     <div class="viewtabs" id="viewTabs" role="tablist">
       <button type="button" data-view="grid" role="tab" aria-pressed="true">🎬 <span id="tabGrid">작품</span></button>
@@ -809,6 +830,7 @@
     <p>PICKLIST — 넷플릭스 이달의 기대작을 한 화면에 정리한 비공식 큐레이션 사이트입니다.</p>
     <nav class="footnav" aria-label="사이트 안내">
       <a href="about.html">소개</a>
+      <a href="guide/">가이드</a>
       <a href="terms.html">이용약관</a>
       <a href="privacy.html">개인정보처리방침</a>
       <a href="contact.html">문의</a>
@@ -5456,8 +5478,17 @@ function renderChrome(){
   const adz = $(".adzone"); if(adz) adz.setAttribute("aria-label", t("ad"));
   const flt = $(".filters"); if(flt) flt.setAttribute("aria-label", lang==="ko" ? "필터" : "Filters");
   const L = lang==="ko"
-    ? {about:"소개", terms:"이용약관", privacy:"개인정보처리방침", contact:"문의", nav:"사이트 안내", works:"작품별 페이지"}
-    : {about:"About", terms:"Terms of Use", privacy:"Privacy Policy", contact:"Contact", nav:"Site information", works:"Every title"};
+    ? {about:"소개", guide:"가이드", terms:"이용약관", privacy:"개인정보처리방침", contact:"문의", nav:"사이트 안내", works:"작품별 페이지"}
+    : {about:"About", guide:"Guides", terms:"Terms of Use", privacy:"Privacy Policy", contact:"Contact", nav:"Site information", works:"Every title"};
+  const gb = $("#guideBar");
+  if (gb) {
+    const ko = lang === "ko";
+    const gt = gb.querySelector(".gbar-title"), gs = gb.querySelector(".gbar-sub"), gl = gb.querySelectorAll(".gbar-links a");
+    if (gt) gt.textContent = ko ? "에디터 가이드" : "Editor's guides";
+    if (gs) gs.textContent = ko ? "2027 상반기 플랫폼별 비교 · 극장 애니메이션 캘린더" : "2027 first-half platform guide · theatrical animation calendar";
+    if (gl[0]) gl[0].textContent = ko ? "상반기 플랫폼 비교 →" : "First-half platform guide →";
+    if (gl[1]) gl[1].textContent = ko ? "극장 애니 캘린더 →" : "Theatrical animation calendar →";
+  }
   $("#foot").innerHTML = `<p>${t("foot1")}</p><p>${t("foot2")}</p><p>${t("foot3")}</p>
     <p style="margin-top:10px;opacity:.75">Netflix · Media Center / Tudum · Disney+ Korea · TVING · ${lang==="ko"?"배급사 공식 채널":"distributor channels"} — <a href="https://media.netflix.com/ko/" target="_blank" rel="noopener">media.netflix.com</a></p>
     <nav class="footnav" aria-label="${L.nav}">
@@ -5466,6 +5497,7 @@ function renderChrome(){
       <a href="privacy.html">${L.privacy}</a>
       <a href="contact.html">${L.contact}</a>
       ${PICK_PAGES ? `<a href="pick/">${L.works}</a>` : ""}
+      ${PICK_PAGES ? `<a href="guide/">${L.guide}</a>` : ""}
     </nav>`;
   renderPickIndex();
 }
@@ -5473,8 +5505,9 @@ function renderChrome(){
 /* ─────────────── 작품별 페이지 목록 ─────────────── */
 function renderPickIndex(){
   const box = $("#pickIndex"); if(!box) return;
-  // 미니앱(오프라인)에는 pick/ 폴더가 함께 배포되지 않으므로 목록을 숨기고, 남은 링크도 지웁니다.
+  // 미니앱(오프라인)에는 pick/·guide/ 폴더가 함께 배포되지 않으므로 목록과 가이드 띠배너를 숨깁니다.
   box.hidden = !PICK_PAGES;
+  const gbBar = $("#guideBar"); if (gbBar) gbBar.hidden = !PICK_PAGES;
   if(!PICK_PAGES){
     const c = $("#pickChips"); if(c) c.innerHTML = "";
     const a = $("#pickIndexAll"); if(a) a.removeAttribute("href");

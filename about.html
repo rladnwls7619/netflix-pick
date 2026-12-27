@@ -3,19 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>소개 · About — PICKLIST 넷플릭스 이달의 픽</title>
-<meta name="description" content="PICKLIST(넷플릭스 이달의 픽)는 넷플릭스 공식 자료를 직접 확인해 월별 기대작을 정리하는 큐레이션 사이트입니다. 만드는 이유, 자료 출처, 정리 기준과 매일 갱신 방식을 소개합니다.">
+<title>소개 · About — PICKLIST (넷플릭스·디즈니+·티빙·극장 기대작 캘린더)</title>
+<meta name="description" content="PICKLIST는 넷플릭스·디즈니+·티빙·극장의 2026년 11월~2027년 8월 기대작 84편(애니메이션 29편)을 공식 발표와 보도자료, 실제 예고편 지표로 정리하는 큐레이션 사이트입니다. 자료 출처, 편집 기준, 에디터 가이드와 매일 갱신 방식을 소개합니다.">
 <link rel="canonical" href="https://thepicklist.vercel.app/about">
 <meta name="robots" content="index,follow">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="PICKLIST">
 <meta property="og:title" content="소개 · About — PICKLIST">
+<meta property="og:description" content="넷플릭스·디즈니+·티빙·극장 기대작 84편(애니메이션 29편)을 공식 발표와 실제 예고편 지표로 정리하는 PICKLIST의 자료 출처, 편집 기준, 에디터 가이드를 소개합니다.">
 <meta property="og:url" content="https://thepicklist.vercel.app/about">
 <meta property="og:image" content="https://thepicklist.vercel.app/posters/cross2.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="소개 · About — PICKLIST">
+<meta name="twitter:description" content="넷플릭스·디즈니+·티빙·극장 기대작 84편을 정리하는 PICKLIST의 자료 출처, 편집 기준, 에디터 가이드.">
+<meta name="twitter:image" content="https://thepicklist.vercel.app/posters/cross2.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23E50914'/%3E%3Ctext x='32' y='46' font-family='Helvetica,Arial' font-size='38' font-weight='bold' fill='%23fff' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
 <style>
   :root{--ink:#0B0B0F;--line:rgba(255,255,255,.10);--text:#F2F0EA;--muted:#9B9BA7;--muted2:#6f6f7d;--red:#E50914;--gold:#E8C37A;color-scheme:dark}
   *{box-sizing:border-box}
-  body{margin:0;background:var(--ink);color:var(--text);line-height:1.7;letter-spacing:-.01em;
+  body{margin:0;background:var(--ink);color:var(--text);line-height:1.72;letter-spacing:-.01em;
     font-family:Pretendard,-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
     background-image:radial-gradient(120% 70% at 12% -8%, rgba(229,9,20,.18), transparent 60%);background-attachment:fixed;
     padding-bottom:calc(40px + env(safe-area-inset-bottom))}
@@ -25,6 +31,7 @@
   .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text)}
   .mark{width:7px;height:26px;background:var(--red);border-radius:2px;box-shadow:0 0 18px rgba(229,9,20,.8)}
   .wm{font-family:'Barlow Condensed',Pretendard,sans-serif;font-weight:700;font-size:19px;letter-spacing:.14em;text-transform:uppercase;line-height:1}
+  .wm small{display:block;font-family:Pretendard,sans-serif;font-size:10px;letter-spacing:.06em;color:var(--muted);font-weight:500;margin-top:4px;text-transform:none}
   .back{font-size:12.5px;color:var(--muted);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 13px}
   .back:hover{color:var(--text);border-color:rgba(255,255,255,.3)}
   h1{font-family:'Black Han Sans',Pretendard,sans-serif;font-weight:400;font-size:clamp(26px,7vw,36px);margin:20px 0 4px;line-height:1.15}
@@ -40,10 +47,14 @@
   .box{border:1px solid var(--line);border-radius:13px;padding:14px 16px;background:rgba(255,255,255,.035);margin:14px 0}
   .box p{margin:0;font-size:12.5px;color:var(--muted)}
   .box p + p{margin-top:8px}
-  .stats{display:flex;gap:22px;flex-wrap:wrap;margin:16px 0 4px}
-  .stats div{border-left:2px solid rgba(229,9,20,.55);padding-left:10px}
-  .stats b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:20px;line-height:1.1}
-  .stats span{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted2)}
+  .stats{display:flex;gap:18px 22px;flex-wrap:wrap;margin:16px 0 4px}
+  .stats div{border-left:2px solid rgba(229,9,20,.55);padding-left:10px;min-width:110px}
+  .stats b{display:block;font-family:'Barlow Condensed',sans-serif;font-size:20px;line-height:1.15}
+  .stats span{font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted2);line-height:1.5;display:block}
+  .glinks{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:8px}
+  .glinks li{margin:0;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.028);font-size:13px;line-height:1.65}
+  .glinks b{display:block;font-size:13.5px;color:#fff;margin-bottom:2px}
+  .glinks span{display:block;color:var(--muted);font-size:12.5px}
   table{width:100%;border-collapse:collapse;margin:10px 0;font-size:12.5px}
   th,td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.08)}
   th{color:var(--muted2);font-weight:600;font-size:11px;letter-spacing:.08em;text-transform:uppercase;width:30%}
@@ -63,50 +74,62 @@
 <div class="wrap">
   <header>
     <div class="top">
-      <a class="brand" href="./"><span class="mark" aria-hidden="true"></span><span class="wm">PICKLIST</span></a>
+      <a class="brand" href="./"><span class="mark" aria-hidden="true"></span><span class="wm">PICKLIST<small>넷플릭스 · 디즈니+ · 티빙 · 극장</small></span></a>
       <a class="back" href="./">← 작품 목록으로 / Back to picks</a>
     </div>
   </header>
 
   <main>
     <h1>PICKLIST 소개</h1>
-    <p class="lead">“이번 달에 넷플릭스에서 뭐 볼까?”를 한 화면에서 끝내려고 만든 월간 기대작 정리 페이지입니다.</p>
-    <p class="meta">운영 김우진 · 최초 공개 2026년 12월 9일 · 매일 오전 9시 갱신</p>
+    <p class="lead">“이번 주 뭐 볼까, 어디서 볼까?” — 넷플릭스·디즈니+·티빙·극장에서 2026년 11월부터 2027년 8월까지 공개되는 기대작 84편을 한 화면에서 비교하는 기대작 캘린더입니다.</p>
+    <p class="meta">운영 김우진 · 최초 공개 2026년 12월 9일 · 매일 오전 9시 예고편 지표 갱신</p>
 
-    <p>PICKLIST(넷플릭스 이달의 픽)는 넷플릭스가 공개한 작품 정보를 사람이 직접 읽고, 국내 이용자에게 필요한 것만 골라 다시 정리하는 <strong>큐레이션 사이트</strong>입니다. 단순 검색으로는 알기 어려운 “언제 공개되는지”, “어느 나라 작품인지”, “지금 화제인지”를 한 번에 비교할 수 있게 하는 것이 목적입니다.</p>
+    <p>PICKLIST는 넷플릭스·디즈니+·티빙의 공식 발표와 극장 배급사 보도자료를 사람이 직접 읽고, 국내 이용자에게 필요한 것만 골라 다시 정리하는 <strong>큐레이션 사이트</strong>입니다. 2026년 12월 9일 넷플릭스 단독 페이지로 시작해, 지금은 넷플릭스·디즈니+·티빙·극장 네 곳의 84편(애니메이션 29편)을 다룹니다. 단순 검색으로는 알기 어려운 “언제 공개되는지”, “어느 플랫폼인지”, “지금 반응은 어떤지”를 한 번에 비교할 수 있게 하는 것이 목적입니다.</p>
 
     <div class="stats">
-      <div><b>84편</b><span>수록 작품 (11월~8월 · 애니 29편)</span></div>
-      <div><b>3개국</b><span>한국 · 미국 · 일본</span></div>
-      <div><b>매일 09:00</b><span>예고편 지표 갱신</span></div>
+      <div><b>84편</b><span>수록 작품 (2026.11~2027.8)</span></div>
+      <div><b>4개 플랫폼</b><span>넷플릭스 37 · 디즈니+ 9 · 티빙 9 · 극장 29</span></div>
+      <div><b>29편</b><span>애니메이션 (극장 15 · 넷플릭스 9 · 디즈니+ 3 · 티빙 2)</span></div>
+      <div><b>매일 09:00</b><span>예고편 좋아요 갱신</span></div>
     </div>
 
     <h2>무엇을 볼 수 있나요</h2>
     <ul>
-      <li><strong>월별·국가별 기대작</strong> — 거주국가(대한민국·미국·일본)와 공개 시기(월)로 걸러 봅니다. 같은 작품이라도 공개일과 공개 방식이 국가마다 다를 수 있어 국가 필터를 따로 두었습니다.</li>
+      <li><strong>플랫폼별 필터</strong> — 넷플릭스·디즈니+·티빙·극장 중 어디서 볼지 고르고, 거주국가(대한민국·미국·일본)와 공개 시기(월)로 걸러 봅니다. 같은 작품이라도 공개일과 공개 방식이 국가마다 달라 국가 필터를 따로 두었습니다.</li>
+      <li><strong>애니메이션 필터</strong> — 🎬 애니메이션을 켜면 84편 가운데 애니메이션 29편만 모아 봅니다. 다른 필터와 함께 적용됩니다.</li>
       <li><strong>달력 보기</strong> — 공개일이 확정된 작품을 날짜 칸에 모아, 이번 달에 무엇이 나오는지 한눈에 봅니다.</li>
-      <li><strong>인기 순위</strong> — 이 사이트 방문자의 ‘나도 기대해요’와 공식 예고편의 실제 유튜브 좋아요 수를 나란히 놓고 비교합니다.</li>
-      <li><strong>작품 상세</strong> — 공식 예고편, 출연·연출, 공개일, 그리고 공개된 정보를 바탕으로 직접 쓴 줄거리·관전 포인트를 담았습니다.</li>
+      <li><strong>인기 순위</strong> — 방문자의 ‘나도 기대해요’와 공식 예고편의 실제 유튜브 좋아요 수를 나란히 놓고 비교합니다.</li>
+      <li><strong>작품 상세 페이지</strong> — 84편 모두 작품마다 한 페이지씩 있습니다. 공식 예고편, 출연·연출, 공개일, 그리고 공개된 정보를 바탕으로 직접 쓴 줄거리·관전 포인트를 담았습니다.</li>
+      <li><strong>에디터 가이드</strong> — 숫자를 가로로 놓고 비교한 해설 글을 <a href="guide/">/guide/</a>에 따로 모았습니다.</li>
       <li><strong>추천 아이템</strong> — 작품 분위기와 어울리는 책·굿즈를 골라 쿠팡·아마존 링크로 연결했습니다. 제휴 링크이며, 구매 시 운영자에게 소정의 수수료가 지급될 수 있습니다(가격은 구매자에게 동일합니다).</li>
+    </ul>
+
+    <h2>에디터 가이드 (/guide/)</h2>
+    <p>목록만으로는 “어디에 구독료를 쓸까”, “극장에는 무엇을 보러 갈까”를 정하기 어려워서, PICKLIST가 모은 데이터를 직접 비교한 해설 글을 씁니다. 모든 글은 운영자가 직접 쓰고, 제휴 링크를 넣지 않습니다.</p>
+    <ul class="glinks">
+      <li><b><a href="guide/2027-first-half-ott-theater-guide/">2027 상반기 넷플릭스·디즈니+·티빙·극장 기대작, 플랫폼별 비교 가이드</a></b><span>2027년 1~6월 60편을 플랫폼별로 비교. 플랫폼별 편수·색깔, 예고편 좋아요 상위작, 구독자 유형별 선택 기준과 자주 묻는 질문.</span></li>
+      <li><b><a href="guide/2027-theater-anime-guide/">2027 극장 애니메이션·화제작 캘린더 &amp; 관전 포인트</a></b><span>2027년 극장 애니메이션 14편을 개봉 순으로. 가족·입문자·마니아별 추천 기준, 제작진·음악·성우 비교표, 예매 전 체크포인트.</span></li>
+      <li><b><a href="guide/">에디터 가이드 전체 보기 →</a></b><span>새 가이드가 나오면 이곳에 모아 둡니다.</span></li>
     </ul>
 
     <h2>자료는 어디서 가져오나요</h2>
     <table>
-      <tr><th>작품·공개일</th><td>Netflix Media Center(media.netflix.com, 한국어·영어·일본어), About Netflix 보도자료, Netflix Tudum</td></tr>
-      <tr><th>예고편·좋아요 수</th><td>넷플릭스 공식 유튜브 채널의 예고편. 좋아요 수는 YouTube 공개 데이터에서 매일 수집합니다.</td></tr>
-      <tr><th>이미지</th><td>넷플릭스가 배포한 공식 키아트(포스터)만 사용하며, 영상은 임베드로만 연결합니다.</td></tr>
-      <tr><th>줄거리·관전 포인트</th><td>공개된 작품 소개를 읽고 운영자가 직접 요약·작성합니다. 공식 소개문을 그대로 옮기지 않습니다.</td></tr>
+      <tr><th>작품·공개일</th><td>Netflix Media Center(media.netflix.com, 한국어·영어·일본어), Netflix Tudum, 디즈니+ 코리아 공식 발표, 티빙 공식 채널·보도자료, 극장 배급사(월트디즈니 컴퍼니 코리아·워너브러더스·소니 픽처스·CJ ENM·롯데엔터테인먼트·NEW 등) 보도자료</td></tr>
+      <tr><th>예고편·좋아요 수</th><td>넷플릭스·디즈니+·티빙·배급사의 공식 유튜브 채널에 올라온 예고편. 좋아요 수는 YouTube 공개 데이터에서 매일 오전 9시(KST)에 수집합니다.</td></tr>
+      <tr><th>이미지</th><td>플랫폼·배급사가 공개한 공식 키아트(예고편 썸네일)만 사용하며, 영상은 임베드·링크로만 연결합니다.</td></tr>
+      <tr><th>줄거리·관전 포인트·가이드</th><td>공개된 작품 소개와 예고편을 읽고 운영자가 직접 요약·작성합니다. 공식 소개문을 그대로 옮기지 않으며, 가이드의 숫자는 PICKLIST 데이터를 직접 셉니다.</td></tr>
     </table>
 
     <h2>정리 원칙</h2>
     <ul>
-      <li>확인하지 못한 정보는 쓰지 않습니다. 공개일이 정해지지 않은 작품은 ‘제작 중’으로 표시하고, 예고편이 없으면 좋아요 수를 비워 둡니다.</li>
+      <li>확인하지 못한 정보는 쓰지 않습니다. 공개일이 날짜까지 정해지지 않은 작품은 ‘제작 중’ 또는 월 단위로 표시하고, 예고편이 없으면 좋아요 수를 비워 둡니다.</li>
       <li>별점이나 임의의 좋아요 수를 만들어 넣지 않습니다. 화면에 보이는 숫자는 실제 유튜브 지표이거나, 방문자가 직접 누른 집계입니다.</li>
-      <li>작품 정보가 바뀌면(공개일 변경·연기·캐스팅 변경) 해당 작품을 먼저 고칩니다.</li>
+      <li>기준일을 밝힙니다. 작품 정보와 예고편 좋아요는 각 페이지에 기준 시각(예: 2026년 12월 27일)을 적고, 매일 갱신됩니다.</li>
+      <li>작품 정보가 바뀌면(공개일 변경·연기·캐스팅 변경) 해당 작품을 먼저 고치고, 그 내용을 인용한 가이드에도 반영합니다.</li>
     </ul>
 
     <h2>만드는 사람</h2>
-    <p>프로그래밍을 전공하지 않은 직장인이 부업으로 만들고 운영합니다. 넷플릭스와는 아무런 제휴 관계가 없는 <strong>비공식 팬 큐레이션</strong>이며, 넷플릭스의 상표와 작품 이미지는 각 권리자에게 있습니다. 사이트에 잘못된 정보가 있다면 <a href="contact.html">문의 페이지</a>로 알려 주세요. 확인 후 바로 고칩니다.</p>
+    <p>프로그래밍을 전공하지 않은 직장인이 부업으로 만들고 운영합니다. 넷플릭스·디즈니+·티빙 및 각 배급사와 아무런 제휴 관계가 없는 <strong>비공식 팬 큐레이션</strong>이며, 각 플랫폼의 상표와 작품 이미지는 각 권리자에게 있습니다. 사이트에 잘못된 정보가 있다면 <a href="contact.html">문의 페이지</a>로 알려 주세요. 확인 후 바로 고칩니다.</p>
 
     <div class="box">
       <p>운영: 김우진 · 문의: <a href="mailto:rladnwls7619@gmail.com">rladnwls7619@gmail.com</a></p>
@@ -115,29 +138,42 @@
 
     <section class="en" lang="en">
       <h1>About PICKLIST</h1>
-      <p class="lead">A monthly Netflix picks page built to answer one question in a single screen: “What should I watch this month?”</p>
-      <p class="meta">Run by Woojin Kim · Launched 9 December 2026 · Updated daily at 09:00 KST</p>
+      <p class="lead">A release calendar for Netflix, Disney+, TVING and cinemas — 84 titles from November 2026 through August 2027, 29 of them animation, compared on one screen.</p>
+      <p class="meta">Run by Woojin Kim · Launched 9 December 2026 · Trailer metrics refreshed daily at 09:00 KST</p>
 
       <h2>What this is</h2>
-      <p>PICKLIST collects release information Netflix publishes on its Media Center, Tudum and press releases, then re-writes it for viewers in Korea. Every title has an official trailer, a release date, cast and credits, a synopsis and viewing notes written by the editor — not copied from the official logline.</p>
+      <p>PICKLIST collects release information that Netflix, Disney+ and TVING publish on their official channels, along with theatrical distributor releases, and rewrites it for viewers in Korea. It started in December 2026 as a Netflix-only page and now covers <strong>84 titles across four platforms</strong> — Netflix (37), Disney+ (9), TVING (9) and cinemas (29) — including <strong>29 animated titles</strong> (cinemas 15, Netflix 9, Disney+ 3, TVING 2). Every title has an official trailer, a release date, cast and credits, a synopsis and viewing notes written by the editor — not copied from the official logline.</p>
 
       <h2>What you can do here</h2>
       <ul>
-        <li>Filter by country (Korea, US, Japan) and by release month, because the same title can premiere on different dates in different regions.</li>
+        <li>Filter by platform (Netflix, Disney+, TVING, cinemas), by country (Korea, US, Japan) and by release month, because the same title can premiere on different dates in different regions.</li>
+        <li>Switch on the animation filter to see the 29 animated titles only, combined with any other filter.</li>
         <li>Switch to the calendar view to see which confirmed titles land this month.</li>
         <li>Compare the visitor “I'm in” count with the trailer's real YouTube like count on one leaderboard.</li>
-        <li>Open a title for its official trailer, cast, release date and recommended books or goods. Product links are Coupang and Amazon affiliate links; purchases may earn the operator a small commission at no extra cost to you.</li>
+        <li>Open any of the 84 title pages for its official trailer, cast, release date, viewing notes and recommended books or goods. Product links are Coupang and Amazon affiliate links; purchases may earn the operator a small commission at no extra cost to you.</li>
+        <li>Read the Editor's Guides at <a href="guide/">/guide/</a> — data-driven comparison articles written by the editor, with no affiliate links.</li>
       </ul>
+
+      <h2>Editor's guides</h2>
+      <ul class="glinks">
+        <li><b><a href="guide/2027-first-half-ott-theater-guide/">2027 first half: Netflix, Disney+, TVING and cinemas compared</a></b><span>60 titles from January to June 2027, platform by platform — counts, strengths, top trailers, picks for each kind of viewer and an FAQ.</span></li>
+        <li><b><a href="guide/2027-theater-anime-guide/">2027 theatrical animation calendar &amp; what to watch for</a></b><span>14 animated films opening in cinemas in 2027 in release order, with a crew/music/cast comparison and pre-booking checks.</span></li>
+        <li><b><a href="guide/">All guides →</a></b><span>New guides are collected here.</span></li>
+      </ul>
+
+      <h2>Sources</h2>
+      <p>Release dates and credits come from the Netflix Media Center (media.netflix.com) and Netflix Tudum, official Disney+ Korea and TVING channels, and theatrical distributor releases (Walt Disney Korea, Warner Bros., Sony Pictures, CJ ENM, Lotte Entertainment, NEW). Trailer like counts are read from each title's official YouTube trailer every morning at 09:00 KST. Only official key art is used, and videos are embedded or linked, never re-hosted. Synopses, viewing notes and guides are written by the editor from published materials.</p>
 
       <h2>Editorial rules</h2>
       <ul>
         <li>No invented numbers. Ratings and fake like counts are not used; every figure shown is either a real YouTube metric or a count of real visitor clicks.</li>
-        <li>Titles with no confirmed date are labelled “in production”; titles with no trailer show no like count.</li>
-        <li>When a release date or cast changes, that title is corrected first.</li>
+        <li>Titles with no confirmed day are labelled “in production” or by month; titles with no trailer show no like count.</li>
+        <li>Dates and metrics carry the date they were checked (e.g. 27 December 2026).</li>
+        <li>When a release date or cast changes, that title is corrected first, and any guide quoting it is updated.</li>
       </ul>
 
       <h2>Independence</h2>
-      <p>PICKLIST is an unofficial fan curation project, not affiliated with or endorsed by Netflix. Netflix and title artwork belong to their respective owners. Spotted a mistake? <a href="contact.html">Tell us</a> and it will be fixed.</p>
+      <p>PICKLIST is an unofficial fan curation project, not affiliated with or endorsed by Netflix, Disney+, TVING or any distributor. Platform names and title artwork belong to their respective owners. Spotted a mistake? <a href="contact.html">Tell us</a> and it will be fixed.</p>
 
       <div class="box">
         <p>Contact: <a href="mailto:rladnwls7619@gmail.com">rladnwls7619@gmail.com</a> · Privacy: <a href="privacy.html">Privacy Policy</a></p>
@@ -148,7 +184,7 @@
 
   <footer>
     © 2026 PICKLIST ·
-    <a href="./">작품 목록</a><a href="about.html">소개</a><a href="terms.html">이용약관</a><a href="privacy.html">개인정보처리방침</a><a href="contact.html">문의</a>
+    <a href="./">작품 목록</a><a href="guide/">가이드</a><a href="about.html">소개</a><a href="terms.html">이용약관</a><a href="privacy.html">개인정보처리방침</a><a href="contact.html">문의</a>
   </footer>
 </div>
 </body>

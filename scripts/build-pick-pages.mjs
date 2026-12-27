@@ -983,6 +983,15 @@ const policy = [
 for (const [p, pr, cf] of policy) {
   entries.push(urlEntry(`${ORIGIN}/${p}`, { changefreq: cf, priority: pr }));
 }
+/* 에디터 가이드 (/guide/) — HTML을 직접 관리하는 해설 페이지. 사이트맵을 다시 만들 때도 빠지지 않게 여기에 적어 둡니다. */
+const guides = [
+  ["guide/", "0.8", "weekly"],
+  ["guide/2027-first-half-ott-theater-guide/", "0.8", "monthly"],
+  ["guide/2027-theater-anime-guide/", "0.8", "monthly"],
+];
+for (const [p, pr, cf] of guides) {
+  entries.push(urlEntry(`${ORIGIN}/${p}`, { changefreq: cf, priority: pr }));
+}
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">

@@ -747,6 +747,7 @@ ${noteFaq}
       <a href="${root}">${T.main}</a>
       <a href="${lang === "ko" ? "../" : "../../en/"}">${T.allTitles}</a>
       <a href="${root}about.html">${lang === "ko" ? "소개" : "About"}</a>
+      <a href="${root}guide/">${lang === "ko" ? "에디터 가이드" : "Editor guides"}</a>
       <a href="${root}terms.html">${lang === "ko" ? "이용약관" : "Terms"}</a>
       <a href="${root}privacy.html">${lang === "ko" ? "개인정보처리방침" : "Privacy"}</a>
       <a href="${root}contact.html">${lang === "ko" ? "문의" : "Contact"}</a>
@@ -915,6 +916,7 @@ ${masthead(lang, root, lang === "ko" ? "en/" : "../", T.langLabel)}
     <nav class="footnav" aria-label="${lang === "ko" ? "사이트 안내" : "Site information"}">
       <a href="${root}">${T.main}</a>
       <a href="${root}about.html">${lang === "ko" ? "소개" : "About"}</a>
+      <a href="${root}guide/">${lang === "ko" ? "에디터 가이드" : "Editor guides"}</a>
       <a href="${root}terms.html">${lang === "ko" ? "이용약관" : "Terms"}</a>
       <a href="${root}privacy.html">${lang === "ko" ? "개인정보처리방침" : "Privacy"}</a>
       <a href="${root}contact.html">${lang === "ko" ? "문의" : "Contact"}</a>

@@ -745,11 +745,13 @@
   <nav class="guidebar" id="guideBar" aria-label="에디터 가이드">
     <a class="gbar-main" href="guide/">
       <span class="gbar-title">에디터 가이드</span>
-      <span class="gbar-sub">2027 상반기 플랫폼별 비교 · 극장 애니메이션 캘린더</span>
+      <span class="gbar-sub">2027 상반기 비교 · 극장 애니 · 1월 신작 31편 · OTT 요금제</span>
     </a>
     <div class="gbar-links">
       <a href="guide/2027-first-half-ott-theater-guide/">상반기 플랫폼 비교 →</a>
       <a href="guide/2027-theater-anime-guide/">극장 애니 캘린더 →</a>
+      <a href="guide/2027-january-releases/">1월 신작 31편 →</a>
+      <a href="guide/2027-ott-pricing-guide/">OTT 요금제 가이드 →</a>
     </div>
   </nav>
 
@@ -5485,9 +5487,11 @@ function renderChrome(){
     const ko = lang === "ko";
     const gt = gb.querySelector(".gbar-title"), gs = gb.querySelector(".gbar-sub"), gl = gb.querySelectorAll(".gbar-links a");
     if (gt) gt.textContent = ko ? "에디터 가이드" : "Editor's guides";
-    if (gs) gs.textContent = ko ? "2027 상반기 플랫폼별 비교 · 극장 애니메이션 캘린더" : "2027 first-half platform guide · theatrical animation calendar";
+    if (gs) gs.textContent = ko ? "2027 상반기 비교 · 극장 애니 · 1월 신작 31편 · OTT 요금제" : "2027 first-half guide · theatre animation · January releases · OTT pricing";
     if (gl[0]) gl[0].textContent = ko ? "상반기 플랫폼 비교 →" : "First-half platform guide →";
     if (gl[1]) gl[1].textContent = ko ? "극장 애니 캘린더 →" : "Theatrical animation calendar →";
+    if (gl[2]) gl[2].textContent = ko ? "1월 신작 31편 →" : "January releases →";
+    if (gl[3]) gl[3].textContent = ko ? "OTT 요금제 가이드 →" : "OTT pricing guide →";
   }
   $("#foot").innerHTML = `<p>${t("foot1")}</p><p>${t("foot2")}</p><p>${t("foot3")}</p>
     <p style="margin-top:10px;opacity:.75">Netflix · Media Center / Tudum · Disney+ Korea · TVING · ${lang==="ko"?"배급사 공식 채널":"distributor channels"} — <a href="https://media.netflix.com/ko/" target="_blank" rel="noopener">media.netflix.com</a></p>

@@ -16,6 +16,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { EDITORIAL_NOTES } from "./editorial-notes.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const ORIGIN = "https://thepicklist.vercel.app";
@@ -457,8 +458,23 @@ footer a:hover{border-bottom-color:rgba(255,255,255,.35)}
 }
 `;
 
+/* ─────────────── 에디터 보강 노트 (검색 노출 상위 6편만) ───────────────
+   EDITORIAL_NOTES(scripts/editorial-notes.mjs)에 있는 슬러그에만 섹션과 전용 CSS를 붙입니다.
+   다른 작품 페이지에는 아무것도 더하지 않아, 다른 페이지 HTML은 그대로(바이트 동일) 남습니다. */
+const NOTE_CSS = `.ednote ol.pts li span b{display:block;color:#fff;font-size:15px;line-height:1.5;margin:0 0 4px}
+.rel.also3{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rel.also3 .rt .why{display:block;font-style:normal;font-family:Pretendard,-apple-system,"Apple SD Gothic Neo",system-ui,sans-serif;font-size:12px;letter-spacing:-.01em;text-transform:none;color:#c9c6c0;line-height:1.55;margin-top:5px}
+@media(min-width:640px){.rel.also3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.faq details{border:1px solid rgba(255,255,255,.09);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.025);margin:0 0 8px}
+.faq summary{cursor:pointer;font-size:14.5px;font-weight:700;color:#fff;line-height:1.5}
+.faq details p{margin:8px 0 0;font-size:13.5px;line-height:1.7;color:#d9d7d2}`;
+const noteOf = (item, lang) => {
+  const row = EDITORIAL_NOTES[slugOf(item)];
+  return row && row[lang] ? row[lang] : null;
+};
+
 /* ─────────────── 머리말 ─────────────── */
-function head({ lang, title, desc, canonical, altKo, altEn, ogImage, ogType, jsonld }) {
+function head({ lang, title, desc, canonical, altKo, altEn, ogImage, ogType, jsonld, extraCss }) {
   return `<!doctype html>
 <html lang="${lang}">
 <head>
@@ -486,7 +502,8 @@ function head({ lang, title, desc, canonical, altKo, altEn, ogImage, ogType, jso
 <meta name="twitter:description" content="${esc(desc)}">
 <meta name="twitter:image" content="${ogImage}">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23E50914'/%3E%3Ctext x='32' y='46' font-family='Helvetica,Arial' font-size='38' font-weight='bold' fill='%23fff' text-anchor='middle'%3EP%3C/text%3E%3C/svg%3E">
-<style>${CSS}</style>
+<style>${CSS}</style>${extraCss ? `
+<style>${extraCss}</style>` : ""}
 <script type="application/ld+json">${jsonld}</script>
 <!-- Vercel Web Analytics (Hobby 무료 · 월 5만 이벤트) -->
 <script>
@@ -575,6 +592,33 @@ function buildPick(item, lang) {
 
   const jsonld = JSON.stringify(buildJsonLd(item, lang, { canonical, altKo, altEn, ogImage, upDate })).replace(/</g, "\\u003c");
 
+  /* 에디터 보강 노트 — 해당 6편에만 */
+  const note = noteOf(item, lang);
+  const notePoints = note
+    ? "\n    <section class=\"ednote\">\n      <h2>" + esc(note.deepTitle) + "</h2>\n      <ol class=\"pts\">" +
+      note.points.map((p, i) => `<li><i>0${i + 1}</i><span><b>${esc(p.h)}</b>${esc(p.t)}</span></li>`).join("") +
+      "</ol>\n    </section>"
+    : "";
+  const noteAlsoCards = note ? note.also.map((a) => {
+    const x = TITLES.find((t) => SLUGS[t.id] === a.slug);
+    if (!x) return "";
+    const rl = x[lang];
+    const href = lang === "ko" ? `../${a.slug}/` : `../../${a.slug}/en/`;
+    const altTail = lang === "ko" ? "공식 예고편 이미지" : "official trailer still";
+    return `<a href="${href}">
+      <img src="${root}posters/${x.poster}-640.jpg" alt="${esc(rl.title)} — ${altTail}" width="640" height="360" loading="lazy" decoding="async">
+      <span class="rt"><b>${esc(rl.title)}</b><span>${esc(platName(platOf(x), lang))} · ${esc(listDate(x, lang))} · ${esc(rateBadgeOf(x, lang).text)}</span><i class="why">${esc(a.why)}</i></span>
+    </a>`;
+  }).join("") : "";
+  const noteAlso = note
+    ? `\n    <section class="notealso">\n      <h2>${esc(note.alsoTitle)}</h2>\n      <div class="rel also3">${noteAlsoCards}</div>\n    </section>`
+    : "";
+  const noteFaqItems = note ? note.faq.map((f, i) =>
+    `<details${i === 0 ? " open" : ""}>\n        <summary>${esc(f.q)}</summary>\n        <p>${esc(f.a)}</p>\n      </details>`).join("\n      ") : "";
+  const noteFaq = note
+    ? `\n    <section class="faq" id="faq">\n      <h2>${esc(note.faqTitle)}</h2>\n      ${noteFaqItems}\n    </section>`
+    : "";
+
   const ptItems = L.pts.map((p, i) => `<li><i>0${i + 1}</i><span>${esc(p)}</span></li>`).join("");
   const cast = L.cast.map((c) => `<li>${esc(c)}</li>`).join("");
 
@@ -618,6 +662,7 @@ function buildPick(item, lang) {
   return `${head({
     lang, title: titleTag, desc, canonical, altKo, altEn, ogImage,
     ogType: item.kind === "movie" ? "video.movie" : "video.tv_show", jsonld,
+    extraCss: note ? NOTE_CSS : null,
   })}
 <body>
 ${masthead(lang, root, lang === "ko" ? "en/" : "../", T.langLabel)}
@@ -666,7 +711,7 @@ ${masthead(lang, root, lang === "ko" ? "en/" : "../", T.langLabel)}
     <section>
       <h2>${T.pts}</h2>
       <ol class="pts">${ptItems}</ol>
-    </section>
+    </section>${notePoints}
 
     <section>
       <h2>${T.cast}</h2>
@@ -687,8 +732,8 @@ ${masthead(lang, root, lang === "ko" ? "en/" : "../", T.langLabel)}
     <section>
       <h2>${T.rel}</h2>
       <div class="rel">${relCards}</div>
-    </section>
-
+    </section>${noteAlso}
+${noteFaq}
     <div class="cta">
       <p>${T.ctaP}</p>
       <a href="${root}">${T.ctaA} →</a>
@@ -796,6 +841,21 @@ function buildJsonLd(item, lang, { canonical, altKo, altEn, ogImage, upDate }) {
     inLanguage: lang === "ko" ? "ko-KR" : "en-US",
     isPartOf: { "@type": "WebSite", name: "PICKLIST", url: ORIGIN + "/" },
   });
+
+  /* 에디터 보강 노트가 있는 6편은 FAQPage 구조화 데이터도 함께 */
+  const note = noteOf(item, lang);
+  if (note) {
+    graph.push({
+      "@type": "FAQPage",
+      "@id": canonical + "#faq",
+      inLanguage: lang === "ko" ? "ko-KR" : "en-US",
+      mainEntity: note.faq.map((f) => ({
+        "@type": "Question",
+        name: f.q,
+        acceptedAnswer: { "@type": "Answer", text: f.a },
+      })),
+    });
+  }
 
   return { "@context": "https://schema.org", "@graph": graph };
 }
@@ -988,6 +1048,8 @@ const guides = [
   ["guide/", "0.8", "weekly"],
   ["guide/2027-first-half-ott-theater-guide/", "0.8", "monthly"],
   ["guide/2027-theater-anime-guide/", "0.8", "monthly"],
+  ["guide/2027-january-releases/", "0.8", "monthly"],
+  ["guide/2027-ott-pricing-guide/", "0.8", "monthly"],
 ];
 for (const [p, pr, cf] of guides) {
   entries.push(urlEntry(`${ORIGIN}/${p}`, { changefreq: cf, priority: pr }));

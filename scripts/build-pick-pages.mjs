@@ -624,7 +624,7 @@ function buildPick(item, lang) {
   const ptItems = L.pts.map((p, i) => `<li><i>0${i + 1}</i><span>${esc(p)}</span></li>`).join("");
   const cast = L.cast.map((c) => `<li>${esc(c)}</li>`).join("");
 
-  const goods = (L.products || []).slice()
+  const goods = (L.products || []).slice(0, 2) // P1: 제휴 아이템은 최대 2개까지만
     .sort((a, b) => (a.store === "coupang" ? 0 : 1) - (b.store === "coupang" ? 0 : 1))
     .map((p) => {
       const href = p.store === "coupang"

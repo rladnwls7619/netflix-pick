@@ -5847,7 +5847,7 @@ function renderFilters(){
   $$("#platformRow .chip").forEach(b=>b.onclick=()=>{ fPlat=b.dataset.fp; renderFilters(); renderGrid(); });
   $$("#countryRow .chip").forEach(b=>b.onclick=()=>{ fCountry=b.dataset.fc; renderFilters(); renderGrid(); });
   $$("#monthRow .chip").forEach(b=>b.onclick=()=>{ fMonth=b.dataset.fm; if(view==="cal") jumpCalToMonth(fMonth); renderFilters(); renderGrid(); });
-  $$("#kindRow .chip").forEach(b=>b.onclick=()=>{ fKind=b.dataset.fk; renderFilters(); renderGrid(); });
+  $$("#kindRow .chip[data-fk]").forEach(b=>b.onclick=()=>{ fKind=b.dataset.fk; renderFilters(); renderGrid(); });
   $("#tabGrid").textContent = t("tabGrid");
   $("#tabCal").textContent = t("tabCal");
   $("#tabRank").textContent = t("tabRank");
